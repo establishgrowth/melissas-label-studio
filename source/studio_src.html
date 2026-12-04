@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Melissa's Botanicals — Label Studio</title>
+<style>
+@font-face{font-family:"MBBook";src:url(data:font/otf;base64,__FONT_BOOK__) format("opentype");}
+@font-face{font-family:"MBObl";src:url(data:font/otf;base64,__FONT_OBL__) format("opentype");}
+:root{
+  --bg:#f5f3ee;--surface:#fff;--ink:#1c1a16;--ink-2:#5a564c;--ink-3:#9a947f;--line:#e6e1d5;--line-2:#d6cfbe;
+  --accent:#9b2c2c;--accent-2:#7e2222;--accent-soft:#f6eae8;--ok:#2d6a44;--ok-soft:#e7f1ea;--warn:#8a5a12;--warn-soft:#fbf1de;
+  --shadow:0 1px 2px rgba(28,26,22,.04),0 10px 30px rgba(28,26,22,.07);--r:18px;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:30;background:rgba(245,243,238,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.top img{height:44px;display:block}
+.top .name{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);border-left:1px solid var(--line-2);padding-left:16px}
+.top .grow{flex:1}
+.top .new{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+
+.wrap{max-width:1160px;margin:0 auto;padding:30px 24px 140px;display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:32px;align-items:start}
+.solo .wrap{grid-template-columns:minmax(0,760px);justify-content:center}
+.solo .side{display:none}
+@media (max-width:980px){.wrap{grid-template-columns:1fr;padding:16px 16px 140px;gap:18px}.side{order:-1}.side .stick{position:static}}
+
+.steps{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
+.steps .st{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3)}
+.steps .st .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;background:var(--line);color:var(--ink-2)}
+.steps .st.on{color:var(--ink)}.steps .st.on .n{background:var(--ink);color:#fff}
+.steps .st.done .n{background:var(--accent);color:#fff}
+.steps .bar{width:18px;height:1px;background:var(--line-2);align-self:center}
+@media (max-width:600px){.steps .st .lbl{display:none}.steps .st.on .lbl{display:inline}}
+
+h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;letter-spacing:-.01em;margin:0 0 8px}
+.lede{color:var(--ink-2);margin:0 0 26px;max-width:560px;font-size:15.5px}
+@media (max-width:600px){h1{font-size:27px}}
+.screen{display:none;animation:in .3s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.tile{position:relative;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,border-color .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.tile.sel{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft),var(--shadow)}
+.tile.soon{cursor:default;background:transparent;box-shadow:none;opacity:.6}
+.tile.soon:hover{transform:none;border-color:var(--line)}
+.tile .ic{width:46px;height:46px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+.tile.soon .ic{background:var(--line);color:var(--ink-3)}
+.tile .t{font-weight:600;font-size:16.5px}
+.tile .d{color:var(--ink-2);font-size:13.5px;margin-top:4px}
+.tile .tag{position:absolute;top:16px;right:16px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--line);color:var(--ink-2)}
+.big2{grid-template-columns:1fr 1fr}
+.big2 .tile{text-align:center;padding:30px 18px}
+.big2 .tile .ic{margin:0 auto 14px}
+.big2 .tile .t{font-size:26px;font-family:var(--serif);font-weight:500}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;margin-bottom:16px}
+.card h3{margin:0 0 2px;font-size:15px;font-weight:600}
+.card .sub{margin:0 0 16px;color:var(--ink-2);font-size:13px}
+.paper{display:flex;align-items:center;gap:14px}
+.paper .sheet{width:36px;height:46px;border:1px solid var(--line-2);border-radius:3px;background:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;padding:5px 3px;flex-shrink:0}
+.paper .sheet i{background:var(--accent-soft);border-radius:1px}
+.paper .n{font-weight:600}.paper .m{font-size:12.5px;color:var(--ink-2)}
+
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:15px 16px 15px 46px;border:1.5px solid var(--line-2);border-radius:14px;background:#fff}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%)}
+.results{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:#fff;max-height:340px;overflow:auto}
+.results button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:0;background:none;padding:13px 16px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.results button:last-child{border-bottom:0}
+.results button:hover{background:var(--bg)}
+.results .code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink-3)}
+.results .empty{padding:16px;color:var(--ink-3);font-size:13.5px}
+.linkbtn{border:0;background:none;color:var(--accent);font-size:13.5px;font-weight:500;cursor:pointer;padding:6px 0;margin-top:12px;text-decoration:underline;text-underline-offset:3px}
+
+.status{display:flex;gap:14px;align-items:flex-start;border-radius:14px;padding:16px 18px;margin-top:16px}
+.status .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:#fff}
+.status.ok{background:var(--ok-soft)}.status.ok .dot{background:var(--ok)}
+.status.warn{background:var(--warn-soft)}.status.warn .dot{background:var(--warn)}
+.status.bad{background:var(--accent-soft)}.status.bad .dot{background:var(--accent)}
+.status .h{font-weight:600}
+.status .p{font-size:13.5px;color:var(--ink-2)}
+.status .code{font-family:ui-monospace,Menlo,monospace;font-weight:600;letter-spacing:.04em}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sizer{display:flex;align-items:center;gap:12px}
+.sizer input[type=range]{flex:1;accent-color:var(--accent);height:28px}
+.sizer .a-small{font-size:12px;color:var(--ink-3)}.sizer .a-big{font-size:20px;color:var(--ink-3)}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:600px){.grid3{grid-template-columns:1fr}}
+@media (max-width:600px){.grid2{grid-template-columns:1fr}}
+.f{margin-bottom:16px}.f:last-child{margin-bottom:0}
+.f label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:7px}
+.f label .opt{font-weight:400;color:var(--ink-3)}
+.f input,.f textarea{width:100%;font:inherit;font-size:15.5px;padding:12px 14px;border:1px solid var(--line-2);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.f textarea{min-height:110px;resize:vertical;line-height:1.45}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.f.italic input{font-style:italic}
+.f .help{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+.f.err input,.f.err textarea{border-color:var(--accent)}
+.f .msg{font-size:12.5px;margin-top:6px;color:var(--accent);display:none}
+.f.err .msg{display:block}
+.f.note .msg{display:block;color:var(--ink-3)}
+.meter{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:var(--ink-2)}
+.meter .track{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter .fill{height:100%;background:var(--ok);border-radius:6px;transition:width .2s,background .2s}
+.meter.over .fill{background:var(--accent)}
+.meter.over{color:var(--accent);font-weight:600}
+.remember{display:none;align-items:center;gap:8px;font-size:13px;color:var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:12px;margin-bottom:16px}
+.remember.on{display:flex}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.btn{border:1px solid var(--line-2);background:var(--surface);padding:14px 24px;border-radius:13px;font-size:15px;font-weight:500;cursor:pointer;transition:transform .1s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:#000}
+.btn.primary:disabled{background:var(--line-2);border-color:var(--line-2);cursor:not-allowed}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink-2)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.accent:hover{background:var(--accent-2)}
+.btn.wide{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px}
+
+.stick{position:sticky;top:90px}
+.pv{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.pv-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.pv-h .t{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.pv-h .s{font-size:12px;color:var(--ink-3)}
+.stage{padding:30px 16px;background:radial-gradient(ellipse at center,#fcfbf8 0%,#ece7dc 100%)}
+.stage svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 18px rgba(28,26,22,.14))}
+.zoom{display:flex;justify-content:center;padding:10px 0 0}
+.zoom button{border:1px solid var(--line);background:var(--surface);border-radius:999px;font-size:12px;padding:6px 12px;cursor:pointer}
+.facts{padding:14px 18px;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:13px;border-top:1px solid var(--line)}
+.facts dt{color:var(--ink-3)}.facts dd{margin:0;font-weight:500}
+@media (max-width:600px){.facts{display:none}.stage{padding:18px 10px}}
+
+.done-card{text-align:center;padding:34px 24px}
+.done-card .big{width:64px;height:64px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;margin:0 auto 16px}
+.tips{text-align:left;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.tips .row{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:14px}
+.tips .num{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0}
+.checklist{list-style:none;padding:0;margin:0 0 18px;text-align:left}
+.checklist li{display:flex;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.checklist li .i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:#fff;font-size:11px}
+.checklist li.ok .i{background:var(--ok)}.checklist li.no .i{background:var(--accent)}.checklist li.na .i{background:var(--ink-3)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;transition:all .25s;pointer-events:none;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+.results:empty{display:none}
+/* home */
+.home-hero{padding:18px 0 8px}
+.home-hero h1{font-size:40px}
+@media (max-width:600px){.home-hero h1{font-size:31px}}
+.home-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media (max-width:640px){.home-cards{grid-template-columns:1fr}}
+.hc{position:relative;text-align:left;border:1.5px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow);padding:26px;cursor:pointer;min-height:210px;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.hc:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.hc.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.hc .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:auto}
+.hc.dark .ic{background:rgba(255,255,255,.1);color:#fff}
+.hc .t{font-family:var(--serif);font-size:28px;font-weight:500;margin-top:26px;line-height:1.1}
+.hc .d{font-size:14px;color:var(--ink-2);margin-top:6px}
+.hc.dark .d{color:rgba(255,255,255,.7)}
+.hc .count{position:absolute;top:24px;right:24px;font-size:13px;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px}
+.hc.dark .count{background:rgba(255,255,255,.12);color:#fff}
+.recent{margin-top:34px}
+.recent h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0 0 12px}
+/* library */
+.lib-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.lib-tools .search{flex:1;min-width:220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lc{text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);padding:0;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s}
+.lc:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.lc .thumb{background:radial-gradient(ellipse at center,#fcfbf8 0%,#ece7dc 100%);padding:16px 14px}
+.lc .thumb svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 10px rgba(28,26,22,.12))}
+.lc .meta{padding:12px 16px 14px}
+.lc .nm{font-weight:600;font-size:15px}
+.lc .sm{font-size:12.5px;color:var(--ink-3);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lc .pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--ink-2)}
+.lc .pill.nobc{background:var(--warn-soft);color:var(--warn)}
+.empty-lib{text-align:center;padding:50px 20px;border:1.5px dashed var(--line-2);border-radius:20px;color:var(--ink-2)}
+.empty-lib .t{font-family:var(--serif);font-size:24px;color:var(--ink);margin-bottom:6px}
+.lib-foot{margin-top:26px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--ink-3)}
+.lib-foot button{border:0;background:none;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:12.5px;padding:0}
+.where{display:inline-flex;align-items:center;gap:6px}
+.where i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.where.local i{background:var(--warn)}
+/* view */
+.view-stage{border-radius:22px;background:radial-gradient(ellipse at center,#fcfbf8 0%,#e9e3d6 100%);padding:44px 28px;border:1px solid var(--line)}
+.view-stage svg{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 26px rgba(28,26,22,.16))}
+@media (max-width:600px){.view-stage{padding:22px 12px}}
+.view-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:22px 0 6px;flex-wrap:wrap}
+.view-head .sm{color:var(--ink-3);font-size:13.5px}
+.view-actions{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:18px}
+@media (max-width:600px){.view-actions{grid-template-columns:1fr}}
+.view-more{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.danger{color:var(--accent)!important}
+.found{margin-top:16px;border:1.5px solid var(--ok);background:var(--ok-soft);border-radius:20px;padding:20px}
+.found-h{font-family:var(--serif);font-size:22px}
+.found-p{color:var(--ink-2);font-size:14px;margin:2px 0 14px}
+.found-card{width:100%;max-width:420px;cursor:pointer}
+.found-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.saved-chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ok);background:var(--ok-soft);padding:8px 14px;border-radius:999px;margin-bottom:16px}
+.saved-chip.err{color:var(--accent);background:var(--accent-soft)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(28,26,22,.4);display:none;align-items:center;justify-content:center;z-index:70;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:var(--surface);border-radius:20px;padding:26px;max-width:400px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal .box h3{margin:0 0 6px;font-family:var(--serif);font-weight:500;font-size:22px}
+.modal .box p{margin:0 0 20px;color:var(--ink-2);font-size:14px}
+.modal .row{display:flex;gap:10px;justify-content:flex-end}
+.top .lib{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+.top img{cursor:pointer}
+@media (max-width:600px){.top .lib{font-size:12.5px;padding:7px 12px}}
+@media (max-width:600px){.top .name{display:none}.top .new{font-size:12.5px;padding:7px 12px}.top img{height:40px}}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body class="solo">
+<div class="top"><div class="top-in">
+  <img src="data:image/svg+xml;base64,__LOGO_SVG__" alt="Melissa's Botanicals" id="homeLogo" title="Home">
+  <div class="name">Label Studio</div>
+  <div class="grow"></div>
+  <button class="lib hidden" id="libBtn">Saved labels</button>
+  <button class="new hidden" id="newBtn">New label</button>
+</div></div>
+
+<div class="wrap">
+<main>
+  <div class="steps" id="steps"></div>
+
+  <!-- HOME -->
+  <section class="screen on" data-s="home">
+    <div class="home-hero">
+      <h1>Label Studio</h1>
+      <p class="lede">Find a label you've already made, or create a new one.</p>
+    </div>
+    <div class="home-cards">
+      <button class="hc dark" id="goLib">
+        <span class="count" id="homeCount">0</span>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+        <div class="t">Find a label</div>
+        <div class="d">Search every label that's been made. Tap one to print it again.</div>
+      </button>
+      <button class="hc" id="goNew">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="t">Create new label</div>
+        <div class="d">Type it in, or start from a photo of a label.</div>
+      </button>
+    </div>
+    <div class="recent hidden" id="recentWrap"><h3>Recently made</h3><div class="lib-grid" id="recentGrid"></div></div>
+  </section>
+
+  <!-- METHOD -->
+  <section class="screen" data-s="method">
+    <h1>Create a new label.</h1>
+    <p class="lede">How do you want to start?</p>
+    <div class="tiles">
+      <button class="tile" id="mType">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></div>
+        <div class="t">Type it in</div>
+        <div class="d">Pick the product type, then type what goes on the label.</div>
+      </button>
+      <div class="tile soon">
+        <span class="tag">Coming soon</span>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+        <div class="t">From a photo</div>
+        <div class="d">Take a picture of a label and copy it</div>
+      </div>
+    </div>
+    <div class="nav"><button class="btn ghost" data-back="home">Back</button><span></span></div>
+  </section>
+
+  <!-- PRODUCT TYPE -->
+  <section class="screen" data-s="ptype">
+    <h1>What are you labeling?</h1>
+    <p class="lede">Pick the product. Each one has its own label template, so you never pick a label size.</p>
+    <div class="tiles">
+      <button class="tile" id="ptOil"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7.3 6 11a6 6 0 0 1-12 0c0-3.7 3-7 6-11z"/></svg></div><div class="t">Essential oil</div><div class="d">5ml and 15ml bottles. Singles and formulas.</div></button>
+      <div class="tile soon"><span class="tag">Template coming</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">Honey</div><div class="d">1oz, 2oz and 4oz. Same small label as the oils.</div></div>
+      <div class="tile soon"><span class="tag">Template coming</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">Moisturizer</div><div class="d">1oz, 2oz and 4oz. Same small label as the oils.</div></div>
+      <div class="tile soon"><span class="tag">Template coming</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h6v13H9z"/><path d="M11 8V5h2v3M13 5h3"/></svg></div><div class="t">Hydrosol</div><div class="d">6" × 2" label.</div></div>
+      <div class="tile soon"><span class="tag">Template coming</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h8v11H8z"/><path d="M12 10V6M10 6h5l1 1"/></svg></div><div class="t">Lotion</div><div class="d">1oz, 2oz or 4oz. Each size has its own label.</div></div>
+    </div>
+    <div class="nav"><button class="btn ghost" data-back="method">Back</button><span></span></div>
+  </section>
+
+  <!-- 1 -->
+  <section class="screen" data-s="1">
+    <h1>Single oil or formula?</h1>
+    <p class="lede">A single is one pure oil. A formula is a blend or remedy.</p>
+    <div class="tiles">
+      <button class="tile" data-kind="single">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7.3 6 11a6 6 0 0 1-12 0c0-3.7 3-7 6-11z"/></svg></div>
+        <div class="t">Single oil</div>
+        <div class="d">One essential oil, like Cardamom or Helichrysum</div>
+      </button>
+      <button class="tile" data-kind="formula">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3c2 3 4 5.2 4 8a4 4 0 0 1-8 0c0-2.8 2-5 4-8z"/><path d="M16 9c1.7 2.4 3.3 4.2 3.3 6.4a3.3 3.3 0 0 1-6.6 0c0-.7.2-1.4.5-2"/></svg></div>
+        <div class="t">Formula</div>
+        <div class="d">A blend, like Purification &amp; Immune Formula</div>
+      </button>
+    </div>
+    <div class="nav"><button class="btn ghost" data-back="ptype">Back</button><span></span></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="screen" data-s="2">
+    <h1>Which bottle?</h1>
+    <p class="lede">Pick the size. The label prints on the same sheets either way.</p>
+    <div class="tiles big2">
+      <button class="tile" data-size="5ml">
+        <div class="ic"><svg width="16" height="22" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="8" height="5" rx="1"/><rect x="2" y="7" width="12" height="15" rx="2"/></svg></div>
+        <div class="t">5ml</div>
+      </button>
+      <button class="tile" data-size="15ml">
+        <div class="ic"><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="1" width="8" height="5" rx="1"/><rect x="2" y="6" width="16" height="19" rx="2.5"/></svg></div>
+        <div class="t">15ml</div>
+      </button>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <div class="paper">
+        <div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div><div class="n">Paper: OnlineLabels OL875</div><div class="m">2.625" × 1" weatherproof matte · 30 labels per sheet · inkjet printer</div></div>
+      </div>
+    </div>
+    <div class="nav"><button class="btn ghost" data-back="1">Back</button><span></span></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="screen" data-s="3">
+    <h1>Find the product.</h1>
+    <p class="lede">Search the UPC list. The barcode comes from this list and nowhere else, so it's always right.</p>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a947f" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" placeholder="Start typing, e.g. Cardamom" autocomplete="off">
+    </div>
+    <div class="results" id="results"></div>
+    <button class="linkbtn" id="notListed">My product isn't on the list</button>
+    <div id="pickStatus"></div>
+    <div class="nav"><button class="btn ghost" data-back="2">Back</button><button class="btn primary" id="n3" disabled>Continue</button></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="screen" data-s="4">
+    <h1>What goes on the label.</h1>
+    <p class="lede">Type it exactly as it should print. The preview updates as you go.</p>
+    <div class="remember" id="remember"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Filled in from your saved label. Anything you change is saved when you finish.</span></div>
+    <div class="card">
+      <h3>Front of the label</h3>
+      <p class="sub">The middle, under the logo.</p>
+      <div class="grid2">
+        <div class="f" id="f-line1"><label id="nameLabel">Product name</label><input id="line1" autocomplete="off"><div class="msg" id="m-line1"></div></div>
+        <div class="f" id="f-line2"><label>Second line <span class="opt">optional</span></label><input id="line2" autocomplete="off"><div class="msg" id="m-line2"></div></div>
+      </div>
+      <div class="f hidden" id="f-nsize"><label>Name size <span class="opt" id="nsizeVal">Best fit</span></label>
+        <div class="sizer"><span class="a-small">A</span><input type="range" id="nsize" min="7" max="15" step="0.1"><span class="a-big">A</span><button class="btn sm" id="nsizeAuto" type="button">Best fit</button></div>
+        <div class="help">Slide to make the name smaller or bigger. It always stays inside the label.</div></div>
+      <div class="f italic" id="f-botanical"><label id="botLabel">Botanical name</label><input id="botanical" autocomplete="off" placeholder="e.g. Elettaria cardamomum"><div class="help" id="botHelp">The Latin name. First word capitalized, second lowercase. Prints in italics.</div><div class="msg" id="m-botanical"></div></div>
+      <div class="f" id="f-origin"><label>Where it's from <span class="opt">optional</span></label>
+        <div class="grid3">
+          <div><input id="oDist" autocomplete="off" placeholder="Distiller, e.g. SAPAD"></div>
+          <div><input id="oRegion" autocomplete="off" placeholder="Region, e.g. Provence"></div>
+          <div><input id="oCountry" autocomplete="off" placeholder="Country, e.g. France"></div>
+        </div>
+        <input type="hidden" id="origin">
+        <div class="help" id="originHelp">Fill in any of the three. They print on one line under the botanical name, like “SAPAD, Provence, France”.</div>
+        <div class="msg" id="m-origin"></div></div>
+    </div>
+    <div class="card">
+      <h3>Side panel</h3>
+      <p class="sub">The left side. The safety warning, website and address are always printed, so you don't type them.</p>
+      <div class="f" id="f-uses"><label>“Uses:” text <span class="opt">optional</span></label><textarea id="uses" placeholder="Uses: ..."></textarea></div>
+      <div class="f" id="f-eo"><label>“100% Pure” line <span class="opt">optional</span></label><input id="eo" autocomplete="off" placeholder="100% Pure Therapeutic Essential Oils."><div class="help">Leave it blank to use the standard line.</div></div>
+      <div class="meter" id="meter"><span id="meterTxt">Side panel space</span><div class="track"><div class="fill" id="meterFill"></div></div><span id="meterPct"></span></div>
+    </div>
+    <div class="nav"><button class="btn ghost" data-back="3">Back</button><button class="btn primary" id="n4">Looks good</button></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="screen" data-s="5">
+    <h1>Ready to print.</h1>
+    <p class="lede">Download the sheet, then print it on the OL875 labels.</p>
+    <div class="saved-chip" id="savedChip"></div>
+    <div class="card">
+      <ul class="checklist" id="checklist"></ul>
+      <button class="btn accent wide" id="dlSheet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download full sheet (30 labels)</span></button>
+      <button class="btn wide" id="dlSingle" style="margin-top:10px"><span>Download one label to check it</span></button>
+      <div class="tips">
+        <div class="row"><span class="num">1</span><span>Open the PDF and print it at <b>100%</b> or <b>“Actual size.”</b> Never “Fit to page.”</span></div>
+        <div class="row"><span class="num">2</span><span>Print one test on plain paper first. Hold it against a label sheet up to a window to check it lines up.</span></div>
+        <div class="row"><span class="num">3</span><span>Load the OL875 sheet and print. Inkjet printers only.</span></div>
+      </div>
+    </div>
+    <div class="nav"><button class="btn ghost" data-back="4">Back</button><button class="btn" id="again">Make another label</button></div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="screen" data-s="lib">
+    <h1>Saved labels</h1>
+    <p class="lede">Every label that's been made. Tap one to print it again.</p>
+    <div class="lib-tools">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a947f" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="libQ" placeholder="Search saved labels" autocomplete="off">
+      </div>
+      <div class="chips" id="libChips">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="5ml">5ml</button>
+        <button class="chip" data-f="15ml">15ml</button>
+        <button class="chip" data-f="single">Singles</button>
+        <button class="chip" data-f="formula">Formulas</button>
+      </div>
+    </div>
+    <div class="lib-grid" id="libGrid"></div>
+    <div class="lib-foot">
+      <span class="where" id="whereNote"><i></i><span id="whereTxt"></span></span>
+      <button id="backupBtn">Download a backup</button>
+      <button id="restoreBtn">Restore from a backup</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <!-- VIEW -->
+  <section class="screen" data-s="view">
+    <button class="btn ghost" id="viewBack" style="padding-left:0">← Saved labels</button>
+    <div class="view-stage"><svg id="viewSvg" viewBox="-4 -4 197 80" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <div class="view-head">
+      <div><h1 id="viewName" style="margin:0"></h1><div class="sm" id="viewMeta"></div></div>
+    </div>
+    <div id="viewStatus"></div>
+    <div class="view-actions">
+      <button class="btn accent wide" id="vSheet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download full sheet (30)</span></button>
+      <button class="btn wide" id="vSingle"><span>Download one label</span></button>
+    </div>
+    <div class="view-more">
+      <button class="btn" id="vEdit">Edit this label</button>
+      <button class="btn ghost danger" id="vDelete">Remove from saved labels</button>
+    </div>
+  </section>
+</main>
+
+<aside class="side"><div class="stick">
+  <div class="pv">
+    <div class="pv-h"><span class="t">Preview</span><span class="s">Actual layout · 2.625" × 1"</span></div>
+    <div class="stage"><svg id="pv" viewBox="-4 -4 197 80" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <dl class="facts">
+      <dt>Type</dt><dd id="fkind">—</dd>
+      <dt>Size</dt><dd id="fsize">—</dd>
+      <dt>Barcode</dt><dd id="fupc">—</dd>
+    </dl>
+  </div>
+</div></aside>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box"><h3 id="mTitle"></h3><p id="mBody"></p><div class="row"><button class="btn ghost" id="mNo">Cancel</button><button class="btn accent" id="mYes">Remove</button></div></div></div>
+
+<script id="upcdata" type="application/json">__UPC__</script>
+<script>__PDFLIB__</script>
+<script>__FONTKIT__</script>
+<script>
+"use strict";
+/* ================= assets ================= */
+const B64 = {book:"__FONT_BOOK__", obl:"__FONT_OBL__", logoSvg:"__LOGO_SVG__"};
+function b64bytes(s){ const bin=atob(s); const u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u; }
+const FONTBYTES = {book:b64bytes(B64.book), obl:b64bytes(B64.obl)};
+const FK = {book:fontkit.create(FONTBYTES.book), obl:fontkit.create(FONTBYTES.obl)};
+function textWidth(key, text, size){ const f=FK[key]; let w=0; for(const g of f.glyphsForString(text)) w+=g.advanceWidth; return w/f.unitsPerEm*size; }
+
+/* ================= locked layout (mirrors label_builder.py) =================
+   Measured from the real template: "Cardamom 5ml - No Barcode - Avery 94200.pdf" (Dec 2026). */
+const C = {
+  LABEL_W:189, LABEL_H:72, SINGLE_MARGIN:12,
+  SHEET_LEFT:15.82-1.13, SHEET_TOP:36, PITCH_X:196.81, PITCH_Y:72, COLS:3, ROWS:10,   // OnlineLabels OL875
+  // side panel
+  LEFT_X0:9, LEFT_W:54, SIDE_STD:4.5, SIDE_SMALL:3.5, SIDE_FIRST_BASE:12, LEAD_K:5.25/4.5,
+  GAP_EO:1.6, GAP_SAFETY:2.35, GAP_USES:1.6, SIDE_BOTTOM:68, SIDE_AVAIL:65,
+  // center column
+  CX:103.44, LOGO_BOTTOM:40.53, NAME:9.68, NAME_MIN:6.0, NAME_MAX_W:77, NAME_ASC:0.879, NAME_LEAD:0.98,
+  BOT:4.74, BOT_GAP:5.93, ORIGIN:4.5, ORIGIN_GAP:5.0, SIZE:6.0, SIZE_BASE:67.2, CENTER_LAST:61.0,   // size line pinned near the bottom (Dec 2026)
+  // formula labels: one big name, 1-2 lines, centered between the logo and the size line
+  F_TOP:43.2, F_BOTTOM:58.4, F_MAX_W:77, F_MIN:7, F_CAP:15, CAP_K:0.74, F_LEAD:1.08,
+  // barcode (unchanged)
+  BC_X0:166.7, BC_BAR_H:14, BC_GUARD_EXT:2.4, BC_LEN:54, BC_DIGIT:4.0, BC_END:3.2   // narrower, pushed to the right edge (Dec 2026)
+};
+const LOGO = __LOGO_PATHS__;
+const FIXED_SAFETY = "Use undiluted. Use olive oil to remove from skin. Keep away from children. Avoid contact with eyes.";
+const FIXED_ADDRESS = ["MelissasBotanicals.com","Minneapolis,","MN 55438"];
+const DEFAULT_EO = "100% Pure Therapeutic Essential Oils.";
+const L_CODES=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+
+function checkDigit(first11){ const d=[...first11].map(Number); let s=0; for(let i=0;i<11;i++) s+= (i%2===0?3:1)*d[i]; return (10-s%10)%10; }
+function upcValid(u){ return /^\d{12}$/.test(u) && checkDigit(u.slice(0,11))===+u[11]; }
+function upcModules(u){
+  const left=[...u.slice(0,6)].map(c=>L_CODES[+c]).join('');
+  const right=[...u.slice(6)].map(c=>[...L_CODES[+c]].map(b=>b==='0'?'1':'0').join('')).join('');
+  const p='101'+left+'01010'+right+'101';
+  const g=Array(95).fill(false); for(let i=0;i<3;i++)g[i]=true; for(let i=45;i<50;i++)g[i]=true; for(let i=92;i<95;i++)g[i]=true;
+  for(let i=3;i<10;i++)g[i]=true; for(let i=85;i<92;i++)g[i]=true;
+  return {p,g};
+}
+function wrap(key,text,size,maxw){ const words=text.split(/\s+/).filter(Boolean); const lines=[]; let cur=''; for(const w of words){ const t=(cur+' '+w).trim(); if(textWidth(key,t,size)<=maxw||!cur) cur=t; else {lines.push(cur); cur=w;} } if(cur) lines.push(cur); return lines; }
+function sideAt(spec,size){
+  const k=size/C.SIDE_STD, lead=size*C.LEAD_K;
+  const paras=[], gaps=[];
+  if(spec.uses){ paras.push(wrap('book',spec.uses,size,C.LEFT_W)); gaps.push(C.GAP_USES*k); }
+  paras.push(wrap('book',spec.eo||DEFAULT_EO,size,C.LEFT_W)); gaps.push(C.GAP_EO*k);
+  paras.push(wrap('book',FIXED_SAFETY,size,C.LEFT_W)); gaps.push(C.GAP_SAFETY*k);
+  paras.push(FIXED_ADDRESS.slice());
+  const n=paras.reduce((a,p)=>a+p.length,0);
+  const span=(n-1)*lead+gaps.slice(0,paras.length-1).reduce((a,b)=>a+b,0);   // first baseline -> last baseline
+  return {size,lead,paras,gaps,span,height:span+size*0.95};
+}
+function sideLayout(spec){
+  const std=sideAt(spec,C.SIDE_STD);
+  if(C.SIDE_FIRST_BASE+std.span+C.SIDE_STD*0.25<=C.SIDE_BOTTOM) return Object.assign(std,{first:C.SIDE_FIRST_BASE,fits:true,mode:'standard',avail:C.SIDE_BOTTOM-C.SIDE_FIRST_BASE+C.SIDE_STD*0.8});
+  const sm=sideAt(spec,C.SIDE_SMALL);
+  const first=(C.LABEL_H-sm.height)/2+C.SIDE_SMALL*0.8;
+  return Object.assign(sm,{first,fits:sm.height<=C.SIDE_AVAIL,mode:'small',avail:C.SIDE_AVAIL});
+}
+function centerLayout(spec){
+  const names=[spec.line1,spec.line2].filter(Boolean);
+  const maxW=names.length?Math.max(...names.map(t=>textWidth('book',t,1))):0;
+  let s=C.NAME; if(maxW*s>C.NAME_MAX_W) s=C.NAME_MAX_W/maxW;
+  const bottomFor=s=>{ let b=C.LOGO_BOTTOM+C.NAME_ASC*s+(names.length>1?C.NAME_LEAD*s:0); let gap=C.BOT_GAP;
+    if(spec.botanical){ b+=gap; gap=C.ORIGIN_GAP; } if(spec.origin){ b+=gap; } return b; };
+  if(bottomFor(s)>C.CENTER_LAST){ const fixed=bottomFor(0)-C.LOGO_BOTTOM; const per=C.NAME_ASC+(names.length>1?C.NAME_LEAD:0); s=Math.min(s,(C.CENTER_LAST-C.LOGO_BOTTOM-fixed)/per); }
+  s=Math.floor(s*100)/100;
+  return {nameSize:s, fits:s>=C.NAME_MIN, shrunk:s<C.NAME-0.005, names};
+}
+function barcodeOps(ops,spec){
+  if(spec.upc){
+    const {p,g}=upcModules(spec.upc); const m=C.BC_LEN/95; const yb=C.LABEL_H-(C.LABEL_H-C.BC_LEN)/2; const x0=C.BC_X0;
+    let i=0; while(i<95){ if(p[i]==='1'){ let j=i; while(j<95&&p[j]==='1'&&g[j]===g[i]) j++; const ext=g[i]?C.BC_GUARD_EXT:0; ops.push({t:'rect',x0,y0:yb-j*m,x1:x0+C.BC_BAR_H+ext,y1:yb-i*m}); i=j; } else i++; }
+    const dx=x0+C.BC_BAR_H+0.6;
+    const put=(str,u,s)=>{ const w=textWidth('book',str,s); ops.push({t:'text',x:dx+s*0.74,y:yb-u*m+w/2,s,f:'book',str,rot:90}); };
+    put(spec.upc.slice(1,6),24,C.BC_DIGIT); put(spec.upc.slice(6,11),71,C.BC_DIGIT); put(spec.upc[0],-4.5,C.BC_END); put(spec.upc[11],99.5,C.BC_END);
+  }
+}
+function formulaOptions(text){
+  const words=text.split(/\s+/).filter(Boolean); const opts=[];
+  if(!words.length) return opts;
+  const H=C.F_BOTTOM-C.F_TOP;
+  const add=lines=>{ const w=Math.max(...lines.map(l=>textWidth('book',l,1))); const n=lines.length;
+    opts.push({lines, max:Math.min(C.F_MAX_W/w, H/(C.CAP_K+(n-1)*C.F_LEAD))}); };
+  add([words.join(' ')]);
+  if(words.length>1){ let best=null; for(let i=1;i<words.length;i++){ const a=words.slice(0,i).join(' '), b=words.slice(i).join(' '); const mx=Math.max(textWidth('book',a,1),textWidth('book',b,1)); if(!best||mx<best.mx) best={a,b,mx}; } add([best.a,best.b]); }
+  return opts;
+}
+function formulaLayout(spec){
+  const opts=formulaOptions(spec.line1||'');
+  if(!opts.length) return {lines:[],size:C.F_CAP,max:C.F_CAP,fits:true};
+  const maxAll=Math.min(C.F_CAP, Math.max(...opts.map(o=>o.max)));
+  let size = (typeof spec.nameSize==='number' && spec.nameSize>0) ? Math.min(spec.nameSize, maxAll) : maxAll;
+  size=Math.floor(size*100)/100;
+  // the fewest lines that fit at this size
+  const ok=opts.filter(o=>o.max>=size-1e-6); const pick=ok.length?ok[0]:opts.reduce((a,b)=>a.max>=b.max?a:b);
+  return {lines:pick.lines, size, max:Math.floor(maxAll*100)/100, fits:maxAll>=C.F_MIN, auto:!(typeof spec.nameSize==='number' && spec.nameSize>0)};
+}
+/* returns drawing ops in label coordinates (points, y down) */
+function layoutLabel(spec){
+  const ops=[]; const S=sideLayout(spec);
+  let y=S.first;
+  S.paras.forEach((p,pi)=>{ p.forEach((line,li)=>{ ops.push({t:'text',x:C.LEFT_X0,y,s:S.size,f:'book',str:line}); if(li<p.length-1) y+=S.lead; }); if(pi<S.paras.length-1) y+=S.lead+S.gaps[pi]; });
+  for(const v of LOGO) ops.push({t:'vec',d:v.d,fill:v.fill,stroke:v.stroke,w:v.width});
+  const centered=(str,f,s,base)=>ops.push({t:'text',x:C.CX-textWidth(f,str,s)/2,y:base,s,f,str});
+  if(spec.kind==='formula'){
+    const F=formulaLayout(spec); const s=Math.max(F.size,C.F_MIN); const n=F.lines.length;
+    const blockH=C.CAP_K*s+(n-1)*C.F_LEAD*s; let b=C.F_TOP+((C.F_BOTTOM-C.F_TOP)-blockH)/2+C.CAP_K*s;
+    F.lines.forEach((l,i)=>{ if(i) b+=C.F_LEAD*s; centered(l,'book',s,b); });
+    centered(spec.size,'book',C.SIZE,C.SIZE_BASE);
+    barcodeOps(ops,spec);
+    return {ops, side:S, center:{fits:F.fits, shrunk:false, formula:F}, nameSize:s};
+  }
+  const Z=centerLayout(spec); const ns=Math.max(Z.nameSize,C.NAME_MIN);
+  let base=C.LOGO_BOTTOM+C.NAME_ASC*ns;
+  Z.names.forEach((t,i)=>{ if(i) base+=C.NAME_LEAD*ns; centered(t,'book',ns,base); });
+  let gap=C.BOT_GAP;
+  if(spec.botanical){ base+=gap; centered(spec.botanical,'obl',C.BOT,base); gap=C.ORIGIN_GAP; }
+  if(spec.origin){ base+=gap; centered(spec.origin,'book',C.ORIGIN,base); }
+  centered(spec.size,'book',C.SIZE,C.SIZE_BASE);
+  barcodeOps(ops,spec);
+  return {ops, side:S, center:Z, nameSize:ns};
+}
+
+/* ================= PDF ================= */
+async function makePdf(spec, mode){
+  const {PDFDocument, rgb, degrees} = PDFLib;
+  const doc = await PDFDocument.create();
+  doc.registerFontkit(fontkit);
+  const feats={liga:false,kern:false,calt:false,clig:false,dlig:false};
+  const fonts={book:await doc.embedFont(FONTBYTES.book,{subset:false,features:feats}), obl:await doc.embedFont(FONTBYTES.obl,{subset:false,features:feats})};
+  doc.setTitle(`${[spec.line1,spec.line2].filter(Boolean).join(' ')} ${spec.size}`); doc.setCreator("Melissa's Botanicals Label Studio"); doc.setProducer("Label Studio");
+  const L = layoutLabel(spec);
+  const black=rgb(0,0,0); const c3=a=>rgb(a[0],a[1],a[2]);
+  const draw=(page,H,ox,oy,guide)=>{
+    if(guide){ const w=C.LABEL_W,h=C.LABEL_H,r=0.12*Math.min(w,h),k=r*0.5523;
+      const d=`M ${r} 0 L ${w-r} 0 C ${w-r+k} 0 ${w} ${r-k} ${w} ${r} L ${w} ${h-r} C ${w} ${h-r+k} ${w-r+k} ${h} ${w-r} ${h} L ${r} ${h} C ${r-k} ${h} 0 ${h-r+k} 0 ${h-r} L 0 ${r} C 0 ${r-k} ${r-k} 0 ${r} 0 Z`;
+      page.drawSvgPath(d,{x:ox,y:H-oy,borderColor:rgb(.75,.75,.75),borderWidth:0.3}); }
+    for(const o of L.ops){
+      if(o.t==='text') page.drawText(o.str,{x:ox+o.x,y:H-(oy+o.y),size:o.s,font:fonts[o.f],color:black,rotate:degrees(o.rot||0)});
+      else if(o.t==='rect') page.drawRectangle({x:ox+o.x0,y:H-(oy+o.y1),width:o.x1-o.x0,height:o.y1-o.y0,color:black,borderWidth:0});
+      else if(o.t==='vec'){ if(o.fill) page.drawSvgPath(o.d,{x:ox,y:H-oy,color:c3(o.fill)}); else page.drawSvgPath(o.d,{x:ox,y:H-oy,borderColor:c3(o.stroke),borderWidth:o.w}); }
+    }
+  };
+  if(mode==='single'){
+    const W=C.LABEL_W+2*C.SINGLE_MARGIN, H=C.LABEL_H+2*C.SINGLE_MARGIN; const page=doc.addPage([W,H]);
+    draw(page,H,C.SINGLE_MARGIN,C.SINGLE_MARGIN,true);
+  } else {
+    const H=792; const page=doc.addPage([612,H]);
+    for(let r=0;r<C.ROWS;r++) for(let c=0;c<C.COLS;c++) draw(page,H,C.SHEET_LEFT+c*C.PITCH_X,C.SHEET_TOP+r*C.PITCH_Y,false);
+  }
+  return await doc.save();
+}
+window.MB = {layoutLabel, makePdf, upcValid, textWidth, C};   /* used by tests */
+
+/* ================= data ================= */
+const ROWS = JSON.parse(document.getElementById('upcdata').textContent);
+const norm = s => String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+const KNOWN = {"810043580043":"This code fails its check digit on the UPC sheet, so a barcode can't be made from it until the number is confirmed."};
+const st = {step:'home', kind:null, size:null, title:null, upc:'', upcState:null, badCode:null, editingId:null, viewId:null, nameSize:null};
+/* Formulas on the UPC sheet (everything else is a single oil). Edit this list to reclassify a product. */
+const FORMULAS = new Set(['Acne Amplified','Acne Solution','Addiction Solution','Breathe Easy','Cold Sore Formula','Compound Help','Diffuser Blend Formula No. 22','Diffuser Blend Formula No. 55','Dry Brush Formula','Earache Formula','Eczema Relief','Facial Rejuvenation Serum','Hair & Scalp Formula','Happy Mouth Drops','Herp Aid','Menstrual Cramp Relief','Purification & Immune Formula','Scar Solution','Sinus & Allergy Relief','Sleep Formula','Stress Relief','Teething Formula','Wart Formula','Yeast Balance']);
+const kindOf = title => FORMULAS.has(title) ? 'formula' : 'single';
+const $ = id => document.getElementById(id);
+let ls=null; try{ ls=window.localStorage; ls.setItem('mb_t','1'); ls.removeItem('mb_t'); }catch(e){ ls=null; }
+const FIELDS=['line1','line2','botanical','oDist','oRegion','oCountry','uses','eo'];
+const ORIGIN_PARTS=['oDist','oRegion','oCountry'];
+function joinOrigin(){ return ORIGIN_PARTS.map(k=>$(k).value.replace(/\s+/g,' ').trim().replace(/^,+|,+$/g,'').trim()).filter(Boolean).join(', '); }
+function splitOrigin(s){ const p=String(s||'').split(',').map(x=>x.trim()).filter(Boolean); if(p.length>=3) return [p[0],p.slice(1,-1).join(', '),p[p.length-1]]; if(p.length===2) return ['',p[0],p[1]]; if(p.length===1) return ['','',p[0]]; return ['','','']; }
+
+function lookupUpc(title,size){
+  const codes=new Set(); ROWS.forEach(r=>{ if(r[0]===title && norm(r[1])===size) codes.add(r[2]); });
+  const c=[...codes];
+  if(!c.length) return {state:'gone'};
+  if(c.length>1) return {state:'multi'};
+  if(!upcValid(c[0])) return {state:'invalid', bad:c[0]};
+  return {state:'ok', upc:c[0]};
+}
+
+/* ================= saved labels (archive) ================= */
+const LOCAL_KEY='mb_label_archive_v1';
+const Archive = {
+  mode:'loading', loaded:false, slow:false, err:null, db:null, recs:new Map(), listeners:[],
+  on(f){ this.listeners.push(f); }, emit(){ this.listeners.forEach(f=>{ try{f();}catch(e){console.error(e);} }); },
+  list(){ return [...this.recs.values()].sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))); },
+  async init(){
+    let db=null;
+    if(window.claude && window.claude.use){ try{ db=await Promise.race([window.claude.use('db'), new Promise(r=>setTimeout(()=>r(null),6000))]); }catch(e){ db=null; } }
+    if(db){
+      this.db=db; this.mode='shared'; this.emit();
+      const timer=setTimeout(()=>{ if(!this.loaded){ this.slow=true; this.emit(); } },10000);
+      db.collection('labels').onSnapshot(snap=>{
+        if(!snap.metadata.fromCache){ this.loaded=true; this.slow=false; clearTimeout(timer); }
+        const m=new Map(); snap.docs.forEach(d=>{ const v=d.data(); if(v) m.set(d.id, Object.assign({}, v, {id:d.id})); });
+        this.recs=m; this.emit();
+      }, e=>{ clearTimeout(timer); this.loaded=true; this.err=(e&&e.code)||'error'; this.emit(); });
+    } else {
+      this.mode = ls ? 'local' : 'memory';
+      if(ls){ try{ const o=JSON.parse(ls.getItem(LOCAL_KEY)||'{}'); for(const k in o) this.recs.set(k, Object.assign({}, o[k], {id:k})); }catch(e){} }
+      this.loaded=true; this.emit();
+    }
+  },
+  saveLocal(){ if(!ls) return; const o={}; this.recs.forEach((v,k)=>{ const c=Object.assign({},v); delete c.id; o[k]=c; }); ls.setItem(LOCAL_KEY, JSON.stringify(o)); },
+  async put(id, rec){
+    const body=Object.assign({},rec); delete body.id;
+    if(this.mode==='shared') await this.db.doc('labels/'+id).set(body);
+    else { this.recs.set(id, Object.assign({}, body, {id})); try{ this.saveLocal(); }catch(e){ throw {code:'local_full'}; } this.emit(); }
+  },
+  async remove(id){
+    if(this.mode==='shared') await this.db.doc('labels/'+id).delete();
+    else { this.recs.delete(id); this.saveLocal(); this.emit(); }
+  }
+};
+function saveErrorText(e){
+  const c=e&&e.code;
+  if(c==='invalid_argument') return 'You can see saved labels but can\'t save here. Ask whoever shared this page to give you Contributor (or Editor) access.';
+  if(c==='quota_exceeded') return 'Saved labels is full. Remove a few old ones and try again.';
+  if(c==='local_full') return 'This browser is out of space for saved labels. Download a backup, then remove a few.';
+  return 'Couldn\'t save this label right now. Try again in a moment.';
+}
+function makeId(size, title, line1, line2){
+  const base=(size+'-'+(title ? title : 'x-'+[line1,line2].filter(Boolean).join(' '))).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,120);
+  return base || ('label-'+Date.now().toString(36));
+}
+function findSaved(title,size){ if(!title) return null; for(const r of Archive.recs.values()) if(r.title===title && r.size===size) return r; return null; }
+function recSpec(r, upc){ const f=r.kind==='formula'; return {line1:r.line1||'',line2:f?'':(r.line2||''),botanical:f?'':(r.botanical||''),origin:f?'':(r.origin||''),uses:r.uses||'',eo:r.eo||'',size:r.size||'5ml',upc:upc||'',kind:r.kind||'single',nameSize:f&&typeof r.nameSize==='number'?r.nameSize:null}; }
+function recUpc(r){ if(!r.title) return {state:'none'}; return lookupUpc(r.title, r.size); }
+function displayName(r){ return [r.line1,r.line2].filter(Boolean).join(' ') || r.title || 'Untitled label'; }
+function niceDate(iso){ if(!iso) return ''; const d=new Date(iso); if(isNaN(d)) return ''; return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); }
+
+/* ================= navigation ================= */
+const STEP_NAMES=['Type','Size','Product','Details','Print'];
+function renderSteps(){
+  const box=$('steps'); box.innerHTML=''; box.classList.toggle('hidden', typeof st.step!=='number');
+  if(typeof st.step!=='number') return;
+  STEP_NAMES.forEach((n,i)=>{ const k=i+1; if(i){ const b=document.createElement('span'); b.className='bar'; box.appendChild(b); }
+    const s=document.createElement('div'); s.className='st'+(k===st.step?' on':'')+(k<st.step?' done':'');
+    const c=document.createElement('span'); c.className='n'; c.textContent=k<st.step?'✓':k; const l=document.createElement('span'); l.className='lbl'; l.textContent=n;
+    s.append(c,l); box.appendChild(s); });
+}
+function go(n){
+  st.step=n; document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.dataset.s===String(n)));
+  document.body.classList.toggle('solo', !(n===4||n===5));
+  $('newBtn').classList.toggle('hidden', n==='home'||n==='method');
+  $('libBtn').classList.toggle('hidden', n==='home'||n==='lib');
+  $('libBtn').textContent='Find a label';
+  renderSteps(); window.scrollTo({top:0,behavior:'smooth'}); $('toast').classList.remove('on');
+  if(n==='home') renderHome();
+  if(n==='lib') renderLib();
+  if(n===3){ $('q').value=st.title||''; search(); if(st.upcState) showPick(); setTimeout(()=>$('q').focus(),60); }
+  if(n===4) enterDetails();
+  if(n===5){ renderChecklist(); saveCurrent(); }
+  render();
+}
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{ const v=b.dataset.back; go(isNaN(+v)?v:+v); });
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{ if(st.kind!==b.dataset.kind){ st.title=null; st.upc=''; st.upcState=null; st.nameSize=null; $('pickStatus').innerHTML=''; } st.kind=b.dataset.kind; document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('sel',x===b)); setTimeout(()=>go(2),160); });
+document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{ if(st.size!==b.dataset.size){ st.title=null; st.upc=''; st.upcState=null; $('pickStatus').innerHTML=''; } st.size=b.dataset.size; document.querySelectorAll('[data-size]').forEach(x=>x.classList.toggle('sel',x===b)); setTimeout(()=>go(3),160); });
+
+/* ================= product search ================= */
+function titlesForSize(){ const m=new Map(); ROWS.forEach(r=>{ if(norm(r[1])===st.size && (!st.kind || kindOf(r[0])===st.kind)){ if(!m.has(r[0])) m.set(r[0],new Set()); m.get(r[0]).add(r[2]); } }); return m; }
+function search(){
+  const q=norm($('q').value), m=titlesForSize(), box=$('results'); box.innerHTML='';
+  if(st.title && q===norm(st.title)) return;
+  const list=[...m.keys()].filter(t=>!q||norm(t).includes(q)).sort((a,b)=>{ const as=norm(a).startsWith(q)?0:1, bs=norm(b).startsWith(q)?0:1; return as-bs||a.localeCompare(b); });
+  if(!list.length){ const e=document.createElement('div'); e.className='empty'; e.textContent=`No ${st.kind==='formula'?'formula':'single oil'} on the UPC list matches “${$('q').value}” in ${st.size}.`; box.appendChild(e); return; }
+  list.slice(0,60).forEach(t=>{ const b=document.createElement('button'); const n=document.createElement('span'); n.textContent=t; if(findSaved(t,st.size)){ const s=document.createElement('span'); s.className='code'; s.style.color='var(--ok)'; s.textContent=' · saved'; n.appendChild(s); } const c=document.createElement('span'); c.className='code'; c.textContent=[...m.get(t)].join(', '); b.append(n,c); b.onclick=()=>pick(t); box.appendChild(b); });
+}
+$('q').addEventListener('input',search);
+function pick(title){
+  const r=lookupUpc(title, st.size);
+  st.title=title; st.upcState=r.state==='gone'?'multi':r.state; st.upc=r.upc||''; st.badCode=r.bad||null;
+  if(st.editingId){ const e=Archive.recs.get(st.editingId); if(!e || e.title!==title || e.size!==st.size) st.editingId=null; }
+  $('q').value=title; $('results').innerHTML=''; showPick();
+}
+$('notListed').onclick=()=>{ st.title=null; st.upc=''; st.upcState='none'; $('results').innerHTML=''; showPick(); };
+function statusBox(kind,head,body,code){
+  const d=document.createElement('div'); d.className='status '+kind;
+  const dot=document.createElement('div'); dot.className='dot'; dot.innerHTML= kind==='ok' ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg>';
+  const t=document.createElement('div'); t.style.flex='1'; const h=document.createElement('div'); h.className='h'; h.textContent=head; t.appendChild(h);
+  if(code){ const c=document.createElement('div'); c.className='code'; c.textContent=code; t.appendChild(c); }
+  const p=document.createElement('div'); p.className='p'; p.textContent=body; t.appendChild(p);
+  d.append(dot,t); d._body=t; return d;
+}
+function showPick(){
+  const box=$('pickStatus'); box.innerHTML='';
+  if(st.upcState==='ok') box.appendChild(statusBox('ok',`${st.title} · ${st.size}`,'Found on the UPC list. The barcode will be made from this number.',st.upc));
+  else if(st.upcState==='invalid') box.appendChild(statusBox('bad',`${st.title} · ${st.size}`,(KNOWN[st.badCode]||'This number fails its check digit, so a barcode can\'t be made from it.')+' You can still make the label without a barcode.',st.badCode));
+  else if(st.upcState==='multi') box.appendChild(statusBox('bad',`${st.title} · ${st.size}`,'The UPC list has more than one number for this, so no barcode can be made until the list is fixed. You can still make the label without a barcode.'));
+  else if(st.upcState==='none') box.appendChild(statusBox('warn','Not on the UPC list','No barcode can be made for a product that isn\'t on the UPC list. The label will print without one. To get a barcode, add the product to the UPC list first.'));
+  const saved = findSaved(st.title, st.size);
+  if(saved && saved.id!==st.editingId){
+    const wrap=document.createElement('div'); wrap.className='found';
+    const h=document.createElement('div'); h.className='found-h'; h.textContent='This label already exists';
+    const p=document.createElement('div'); p.className='found-p'; p.textContent=`It was made ${niceDate(saved.updatedAt)}. Print it as it is, or make changes to it.`;
+    const card=labelCard(saved); card.classList.add('found-card');
+    const row=document.createElement('div'); row.className='found-row';
+    const b1=document.createElement('button'); b1.className='btn accent'; b1.textContent='Open this label'; b1.onclick=()=>openSaved(saved.id);
+    const b2=document.createElement('button'); b2.className='btn'; b2.textContent='Make changes'; b2.onclick=()=>{ st.editingId=saved.id; lastPrefill=null; go(4); };
+    row.append(b1,b2); wrap.append(h,p,card,row); box.appendChild(wrap);
+    $('n3').classList.add('hidden');
+  } else $('n3').classList.remove('hidden');
+  $('n3').disabled = !st.upcState;
+  render();
+}
+$('n3').onclick=()=>go(4);
+
+/* ================= details ================= */
+function titleToName(t){ const m=/^([^,()]+),\s*([^,()]+)$/.exec(t); return m ? `${m[2].trim()} ${m[1].trim()}` : t; }
+function fitsName(s){ return textWidth('book',s,C.NAME)<=C.NAME_MAX_W; }
+function oneLineSize(s){ return Math.min(C.NAME, C.NAME_MAX_W/textWidth('book',s,1)); }
+function splitName(full){
+  if(oneLineSize(full)>=7.6) return [full,''];
+  const w=full.split(' '); let best=null;
+  for(let i=1;i<w.length;i++){ const a=w.slice(0,i).join(' '), b=w.slice(i).join(' '); const mx=Math.max(textWidth('book',a,1),textWidth('book',b,1)); if(!best||mx<best.mx) best={a,b,mx}; }
+  return best?[best.a,best.b]:[full,''];
+}
+let lastPrefill=null;
+function enterDetails(){
+  const key=[st.editingId||'', st.title||'(none)', st.size, st.kind].join('|');
+  if(lastPrefill!==key){
+    lastPrefill=key;
+    let rec = st.editingId ? Archive.recs.get(st.editingId) : null;
+    if(!rec){ rec=findSaved(st.title, st.size); if(rec) st.editingId=rec.id; }
+    FIELDS.forEach(f=>{ $(f).value=''; { const w=$('f-'+f); if(w) delete w.dataset.touched; } delete $('f-origin').dataset.touched; });
+    if(rec){ FIELDS.forEach(f=>{ if(typeof rec[f]==='string') $(f).value=rec[f]; }); if(!ORIGIN_PARTS.some(k=>rec[k]) && rec.origin){ splitOrigin(rec.origin).forEach((v,i)=>$(ORIGIN_PARTS[i]).value=v); } }
+    else if(st.title){ if(st.kind==='formula'){ $('line1').value=st.title; } else { const [a,b]=splitName(titleToName(st.title)); $('line1').value=a; $('line2').value=b; } }
+    st.nameSize = rec && typeof rec.nameSize==='number' ? rec.nameSize : null;
+    $('remember').classList.toggle('on',!!rec);
+  }
+  const single = st.kind==='single';
+  ['f-line2','f-botanical','f-origin'].forEach(id=>$(id).classList.toggle('hidden',!single));
+  $('f-nsize').classList.toggle('hidden',single);
+  $('nameLabel').textContent = single ? 'Product name' : 'Formula name';
+  if(!single){ $('line2').value=''; $('botanical').value=''; ORIGIN_PARTS.forEach(k=>$(k).value=''); }
+  $('botLabel').innerHTML=''; $('botLabel').append(single?'Botanical name':'Botanical or ingredients line ');
+  if(!single){ const o=document.createElement('span'); o.className='opt'; o.textContent='optional'; $('botLabel').appendChild(o); }
+  $('botHelp').textContent = single ? 'The Latin name. First word capitalized, second lowercase. Prints in italics.' : 'Prints in italics under the name. Leave blank if the formula doesn\'t have one.';
+}
+FIELDS.forEach(f=>$(f).addEventListener('input',()=>{ $('remember').classList.remove('on'); render(); }));
+function spec(){ $('origin').value=joinOrigin(); const v=f=>$(f).value.replace(/\s+/g,' ').trim(); return {line1:v('line1'),line2:v('line2'),botanical:v('botanical'),origin:v('origin'),uses:v('uses'),eo:v('eo'),size:st.size||'5ml',upc:st.upcState==='ok'?st.upc:'',kind:st.kind||'single',nameSize:st.kind==='formula'?st.nameSize:null}; }
+function problems(sp){
+  const P={}; const L=layoutLabel(sp);
+  if(!sp.line1) P.line1='Type the product name.';
+  if(sp.kind==='formula'){ if(sp.line1 && !L.center.fits) P.line1='This name is too long for the label. Shorten it.'; return {P, L, sideOver:!L.side.fits}; }
+  if(sp.line1 && !L.center.fits) P.line1 = sp.line2 ? 'Too much text in the middle of the label. Put the name on one line, or leave out the origin.' : 'This name is too long for the label. Shorten it.';
+  else if(sp.line1 && L.center.shrunk) P.line1='Long name: it prints a little smaller than usual so it fits.';
+  if(sp.botanical && textWidth('obl',sp.botanical,C.BOT)>C.NAME_MAX_W+4) P.botanical='This is too wide for the label. Shorten it.';
+  if(st.kind==='single' && !sp.botanical) P.botanical='Type the botanical name. It isn\'t filled in automatically so it\'s never guessed.';
+  if(sp.origin && textWidth('book',sp.origin,C.ORIGIN)>C.NAME_MAX_W+4) P.origin='This is too wide for the label. Shorten one of the three parts.';
+  return {P, L, sideOver:!L.side.fits};
+}
+function renderMeter(L){
+  const S=L.side; const pct = S.mode==='standard' ? Math.round((S.span+S.size*1.05)/(C.SIDE_BOTTOM-C.SIDE_FIRST_BASE+S.size*0.8)*100) : Math.round(S.height/S.avail*100);
+  $('meterFill').style.width=Math.min(100,pct)+'%';
+  $('meter').classList.toggle('over',pct>100);
+  $('meterTxt').textContent = pct>100 ? 'Too long. Shorten the Uses text.' : (S.mode==='small' ? 'Side panel space (smaller text, because of the Uses text)' : 'Side panel space');
+  $('meterPct').textContent = Math.min(pct,999)+'%';
+}
+
+/* ================= drawing a label in the page ================= */
+const NS='http://www.w3.org/2000/svg';
+function drawLabelSvg(svg, sp, note){
+  svg.textContent='';
+  const L=layoutLabel(sp);
+  const add=(tag,attrs,text)=>{ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; svg.appendChild(e); return e; };
+  add('rect',{x:0,y:0,width:C.LABEL_W,height:C.LABEL_H,rx:8.64,fill:'#fff',stroke:'#d6cfbe','stroke-width':0.35});
+  for(const o of L.ops){
+    if(o.t==='text'){ const a={x:o.x,y:o.y,'font-size':o.s,'font-family':o.f==='obl'?'MBObl':'MBBook',fill:'#111',style:'font-kerning:none;font-variant-ligatures:none'}; if(o.rot) a.transform=`rotate(-${o.rot} ${o.x} ${o.y})`; add('text',a,o.str); }
+    else if(o.t==='rect') add('rect',{x:o.x0,y:o.y0,width:o.x1-o.x0,height:o.y1-o.y0,fill:'#111'});
+    else if(o.t==='path') add('path',{d:o.d,fill:'none',stroke:'#111','stroke-width':o.w,'stroke-linecap':'round'});
+    else if(o.t==='vec'){ const col=c=>`rgb(${c.map(v=>Math.round(v*255)).join(',')})`; if(o.fill) add('path',{d:o.d,fill:col(o.fill)}); else add('path',{d:o.d,fill:'none',stroke:col(o.stroke),'stroke-width':o.w}); }
+  }
+  if(!sp.upc && note) add('text',{x:162,y:37,'font-size':3.6,'font-family':'MBBook',fill:'#c9c2b0','text-anchor':'middle'},'no barcode');
+  return L;
+}
+function render(){
+  const sp=spec(); const {P,L}=problems(sp);
+  drawLabelSvg($('pv'), sp, typeof st.step==='number' && st.step>=3);
+  $('fkind').textContent = st.kind==='single'?'Single oil':st.kind==='formula'?'Formula':'—';
+  $('fsize').textContent = st.size||'—';
+  $('fupc').textContent = st.upcState==='ok'?st.upc:st.upcState?'None':'—';
+  if(st.step===4){
+    ['line1','line2','botanical','origin'].forEach(k=>{ const f=$('f-'+k); const msg=$('m-'+k); const isNote = P[k] && /smaller than usual/.test(P[k]); const show = P[k] && !isNote && ($(k).value.trim()||f.dataset.touched); f.classList.toggle('err',!!show); f.classList.toggle('note',!!isNote); if(msg) msg.textContent=P[k]||''; });
+    renderMeter(L); renderSizer(L);
+  }
+}
+$('nsize').addEventListener('input',()=>{ st.nameSize=+$('nsize').value; $('remember').classList.remove('on'); render(); });
+$('nsizeAuto').onclick=()=>{ st.nameSize=null; render(); };
+function renderSizer(L){
+  if(st.kind!=='formula' || !L.center.formula) return;
+  const F=L.center.formula; const r=$('nsize');
+  r.min=String(C.F_MIN); r.max=String(Math.max(C.F_MIN,F.max)); r.value=String(F.size);
+  $('nsizeVal').textContent = F.auto ? 'Best fit' : (Math.round(F.size/F.max*100)+'% of best fit');
+  $('nsizeAuto').disabled = F.auto;
+}
+['line1','line2','botanical'].forEach(k=>$(k).addEventListener('blur',()=>{ $('f-'+k).dataset.touched='1'; render(); }));
+ORIGIN_PARTS.forEach(k=>$(k).addEventListener('blur',()=>{ $('f-origin').dataset.touched='1'; render(); }));
+$('n4').onclick=()=>{
+  const sp=spec(); const {P,sideOver}=problems(sp);
+  const blocking=['line1','botanical','origin'].filter(k=>P[k] && !(k==='line1' && /smaller than usual/.test(P[k])));
+  if(blocking.length||sideOver){ blocking.forEach(k=>$('f-'+k).dataset.touched='1'); render(); toast(sideOver?'The side panel text is too long. Shorten the Uses text.':'A few things need fixing first. They\'re marked in red.'); const first=blocking[0]?$('f-'+blocking[0]):$('f-uses'); first.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  go(5);
+};
+
+/* ================= finish + save ================= */
+function renderChecklist(){
+  const sp=spec(); const {L}=problems(sp); const ul=$('checklist'); ul.innerHTML='';
+  const item=(cls,txt)=>{ const li=document.createElement('li'); li.className=cls; const i=document.createElement('span'); i.className='i'; i.textContent=cls==='ok'?'✓':cls==='no'?'!':'–'; const s=document.createElement('span'); s.textContent=txt; li.append(i,s); ul.appendChild(li); };
+  item('ok',`${[sp.line1,sp.line2].filter(Boolean).join(' ')} · ${sp.size} · ${st.kind==='single'?'single oil':'formula'}`);
+  item('ok','Locked layout: same logo, fonts and side panel as every label');
+  if(sp.upc) item('ok',`Barcode ${sp.upc} from the UPC list, check digit OK`); else item('na','No barcode on this label');
+  if(L.center.shrunk) item('no','The name prints a little smaller than usual because it is long');
+  if(L.side.mode==='small') item('na','Side panel uses the smaller text size, because this label has Uses text');
+  if(/\b(treat|treats|cure|cures|prevent|prevents|heal|heals)\b/i.test(sp.uses)) item('no','The Uses text says treats, cures, prevents or heals. Make sure you\'re OK with that wording.');
+  item('ok','Paper: OnlineLabels OL875, 30 per sheet');
+}
+function setSavedChip(ok, text){ const c=$('savedChip'); c.className='saved-chip'+(ok?'':' err'); c.textContent=(ok?'✓ ':'')+text; }
+async function saveCurrent(){
+  const sp=spec(); const now=new Date().toISOString();
+  let existing = st.editingId ? Archive.recs.get(st.editingId) : findSaved(st.title, st.size);
+  let id = existing ? existing.id : makeId(st.size, st.title, sp.line1, sp.line2);
+  if(!existing && Archive.recs.has(id)) existing = Archive.recs.get(id);
+  const rec={kind:st.kind, size:st.size, title:st.title||null, line1:sp.line1, line2:sp.line2, botanical:sp.botanical, origin:sp.origin, oDist:$('oDist').value.trim(), oRegion:$('oRegion').value.trim(), oCountry:$('oCountry').value.trim(), uses:sp.uses, eo:sp.eo, upc:sp.upc||'', nameSize:sp.nameSize==null?null:sp.nameSize,
+    createdAt:(existing&&existing.createdAt)||now, updatedAt:now, printedAt:(existing&&existing.printedAt)||null};
+  if(existing && ['kind','size','title',...FIELDS,'origin','upc','nameSize'].every(k=>(existing[k]||'')===(rec[k]||''))){ st.editingId=existing.id; setSavedChip(true,'Saved in Saved labels'); return; }
+  if(Archive.mode==='loading'){ setSavedChip(false,'Saved labels are still loading. It will be saved when you download.'); return; }
+  try{ await Archive.put(id, rec); st.editingId=id; setSavedChip(true, existing?'Updated in Saved labels':'Saved to Saved labels'); }
+  catch(e){ setSavedChip(false, saveErrorText(e)); }
+}
+function fileName(sp,mode){ const base=[sp.line1,sp.line2].filter(Boolean).join(' ')||'Label'; return (base+' '+sp.size+(mode==='sheet'?' OL875 sheet':' single')).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim()+'.pdf'; }
+let dlNs; function getDownloads(){ if(dlNs===undefined){ dlNs = (window.claude&&window.claude.use) ? Promise.race([window.claude.use('downloads'), new Promise(r=>setTimeout(()=>r(null),4000))]).catch(()=>null) : Promise.resolve(null); } return dlNs; }
+async function saveFile(name, blob, okMsg){
+  const dl=await getDownloads();
+  if(dl){ try{ await dl.save({filename:name,data:blob}); toast(okMsg); return true; }
+    catch(e){ if(e&&e.code==='declined'){ toast('Download cancelled.'); return false; } if(e&&e.code==='host_unavailable'){ toast('This app can\'t save files here. Open the page on a computer.'); return false; } } }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},4000); toast(okMsg); return true;
+}
+async function download(mode, btn, sp, recId){
+  const label=btn.querySelector('span:last-child'); const old=label.textContent;
+  btn.disabled=true; label.textContent='Making the PDF…';
+  try{
+    const bytes=await makePdf(sp,mode);
+    const ok=await saveFile(fileName(sp,mode), new Blob([bytes],{type:'application/pdf'}), 'Downloaded. Open it and print at 100%.');
+    const id = recId || st.editingId;
+    if(ok && mode==='sheet' && id && Archive.recs.has(id)){ const r=Object.assign({},Archive.recs.get(id)); r.printedAt=new Date().toISOString(); try{ await Archive.put(id,r); }catch(e){} }
+  }catch(e){ console.error(e); toast('Something went wrong making the PDF. Try again.'); }
+  btn.disabled=false; label.textContent=old;
+}
+$('dlSheet').onclick=()=>download('sheet',$('dlSheet'),spec());
+$('dlSingle').onclick=()=>download('single',$('dlSingle'),spec());
+function newLabel(){ Object.assign(st,{kind:null,size:null,title:null,upc:'',upcState:null,badCode:null,editingId:null,nameSize:null}); lastPrefill=null; document.querySelectorAll('.tile').forEach(t=>t.classList.remove('sel')); $('pickStatus').innerHTML=''; FIELDS.forEach(f=>{$(f).value=''; { const w=$('f-'+f); if(w) delete w.dataset.touched; } delete $('f-origin').dataset.touched;}); go('method'); }
+$('again').onclick=newLabel; $('newBtn').onclick=newLabel; $('goNew').onclick=newLabel; $('mType').onclick=()=>go('ptype'); $('ptOil').onclick=()=>go(1);
+$('goLib').onclick=()=>go('lib'); $('libBtn').onclick=()=>go('lib'); $('homeLogo').onclick=()=>go('home');
+
+/* ================= home + library ================= */
+function labelCard(r){
+  const b=document.createElement('button'); b.className='lc';
+  const th=document.createElement('div'); th.className='thumb';
+  const svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','-4 -4 197 80'); th.appendChild(svg);
+  const u=recUpc(r); drawLabelSvg(svg, recSpec(r, u.state==='ok'?u.upc:''), false);
+  const meta=document.createElement('div'); meta.className='meta';
+  const nm=document.createElement('div'); nm.className='nm'; nm.textContent=displayName(r);
+  const sm=document.createElement('div'); sm.className='sm';
+  const p1=document.createElement('span'); p1.className='pill'; p1.textContent=r.size; sm.appendChild(p1);
+  const p2=document.createElement('span'); p2.className='pill'; p2.textContent=r.kind==='formula'?'Formula':'Single oil'; sm.appendChild(p2);
+  if(u.state!=='ok'){ const p3=document.createElement('span'); p3.className='pill nobc'; p3.textContent='No barcode'; sm.appendChild(p3); }
+  const d=document.createElement('span'); d.textContent=r.printedAt?('Printed '+niceDate(r.printedAt)):('Saved '+niceDate(r.updatedAt)); sm.appendChild(d);
+  meta.append(nm,sm); b.append(th,meta); b.onclick=()=>openSaved(r.id); return b;
+}
+function renderHome(){
+  const list=Archive.list(); $('homeCount').textContent = Archive.mode==='loading'||(!Archive.loaded) ? '…' : String(list.length);
+  const g=$('recentGrid'); g.innerHTML='';
+  list.slice(0,3).forEach(r=>g.appendChild(labelCard(r)));
+  $('recentWrap').classList.toggle('hidden', !list.length);
+}
+let libFilter='all';
+document.querySelectorAll('#libChips .chip').forEach(c=>c.onclick=()=>{ libFilter=c.dataset.f; document.querySelectorAll('#libChips .chip').forEach(x=>x.classList.toggle('on',x===c)); renderLib(); });
+$('libQ').addEventListener('input',()=>renderLib());
+function renderLib(){
+  const g=$('libGrid'); g.innerHTML='';
+  const q=norm($('libQ').value);
+  const list=Archive.list().filter(r=>{
+    if(libFilter==='5ml'||libFilter==='15ml'){ if(r.size!==libFilter) return false; }
+    if(libFilter==='single'||libFilter==='formula'){ if(r.kind!==libFilter) return false; }
+    if(q && !norm([displayName(r), r.title, r.botanical, r.origin].join(' ')).includes(q)) return false;
+    return true; });
+  const where=$('whereNote'), wt=$('whereTxt');
+  where.classList.toggle('local', Archive.mode!=='shared');
+  wt.textContent = Archive.mode==='shared' ? (Archive.err ? 'Saved labels can\'t be reached right now.' : Archive.slow ? 'Can\'t reach saved labels yet. Still trying…' : 'Shared: everyone with this page sees the same saved labels.')
+    : Archive.mode==='local' ? 'Saved on this computer only. Download a backup to move them to another computer.'
+    : Archive.mode==='memory' ? 'This browser can\'t keep saved labels. Download a backup before you close it.' : 'Loading saved labels…';
+  if(!Archive.loaded && !Archive.recs.size){ const e=document.createElement('div'); e.className='empty-lib'; e.style.gridColumn='1/-1'; e.textContent='Loading saved labels…'; g.appendChild(e); return; }
+  if(!list.length){
+    const e=document.createElement('div'); e.className='empty-lib'; e.style.gridColumn='1/-1';
+    const t=document.createElement('div'); t.className='t'; t.textContent = Archive.recs.size ? 'Nothing matches that search.' : 'No saved labels yet.';
+    const p=document.createElement('div'); p.textContent = Archive.recs.size ? 'Try a different word, or clear the filters.' : 'Every label you make is saved here automatically.';
+    e.append(t,p); if(!Archive.recs.size){ const b=document.createElement('button'); b.className='btn primary'; b.style.marginTop='16px'; b.textContent='Make a label'; b.onclick=newLabel; e.appendChild(b); }
+    g.appendChild(e); return; }
+  list.forEach(r=>g.appendChild(labelCard(r)));
+}
+function openSaved(id){
+  const r=Archive.recs.get(id); if(!r){ toast('That label isn\'t in Saved labels anymore.'); go('lib'); return; }
+  st.viewId=id; go('view');
+  const u=recUpc(r); const sp=recSpec(r, u.state==='ok'?u.upc:'');
+  drawLabelSvg($('viewSvg'), sp, false);
+  $('viewName').textContent=displayName(r);
+  $('viewMeta').textContent=[r.size, r.kind==='formula'?'Formula':'Single oil', u.state==='ok'?('UPC '+u.upc):'No barcode', r.printedAt?('Last printed '+niceDate(r.printedAt)):('Saved '+niceDate(r.updatedAt))].join(' · ');
+  const vs=$('viewStatus'); vs.innerHTML='';
+  const LL=layoutLabel(sp); const bad=!LL.side.fits || !LL.center.fits;
+  if(bad) vs.appendChild(statusBox('bad','This label needs a quick fix', !LL.side.fits ? 'The Uses text is too long for the label template. Tap “Edit this label” and shorten it.' : 'There\'s too much text in the middle for the label template. Tap “Edit this label” and put the name on one line, or leave out the origin.'));
+  $('vSheet').disabled=bad; $('vSingle').disabled=bad;
+  if(r.title && u.state==='ok' && r.upc && r.upc!==u.upc) vs.appendChild(statusBox('warn','The UPC list changed',`This label was saved with ${r.upc}. The UPC list now says ${u.upc}, so the new number is used.`));
+  else if(r.title && u.state!=='ok') vs.appendChild(statusBox('bad','No barcode right now', u.state==='invalid' ? 'The number for this product on the UPC list fails its check digit, so it prints without a barcode until that\'s fixed.' : 'This product no longer has exactly one number on the UPC list, so it prints without a barcode until the list is fixed.'));
+  $('vSheet').onclick=()=>download('sheet',$('vSheet'),sp,id);
+  $('vSingle').onclick=()=>download('single',$('vSingle'),sp,id);
+  $('vEdit').onclick=()=>editSaved(id);
+  $('vDelete').onclick=()=>confirmBox('Remove this label?',`“${displayName(r)} ${r.size}” will be removed from Saved labels. Labels you've already printed aren't affected.`, async()=>{ try{ await Archive.remove(id); toast('Removed.'); go('lib'); }catch(e){ toast(saveErrorText(e)); } });
+}
+$('viewBack').onclick=()=>go('lib');
+function editSaved(id){
+  const r=Archive.recs.get(id); if(!r) return;
+  st.kind=r.kind||'single'; st.size=r.size; st.title=r.title||null; st.editingId=id; st.nameSize=typeof r.nameSize==='number'?r.nameSize:null;
+  if(r.title){ const u=lookupUpc(r.title,r.size); st.upcState=u.state==='gone'?'multi':u.state; st.upc=u.upc||''; st.badCode=u.bad||null; }
+  else { st.upcState='none'; st.upc=''; }
+  document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('sel',x.dataset.kind===st.kind));
+  document.querySelectorAll('[data-size]').forEach(x=>x.classList.toggle('sel',x.dataset.size===st.size));
+  lastPrefill=null; go(4);
+}
+function confirmBox(title, body, onYes){
+  $('mTitle').textContent=title; $('mBody').textContent=body; $('modal').classList.add('on');
+  $('mNo').onclick=()=>$('modal').classList.remove('on');
+  $('mYes').onclick=()=>{ $('modal').classList.remove('on'); onYes(); };
+}
+
+/* backup / restore */
+$('backupBtn').onclick=async()=>{
+  const labels=Archive.list().map(r=>{ const c=Object.assign({},r); return c; });
+  const data=JSON.stringify({app:'mb-label-studio',version:1,exportedAt:new Date().toISOString(),labels},null,1);
+  await saveFile('Saved labels backup '+new Date().toISOString().slice(0,10)+'.json', new Blob([data],{type:'application/json'}), 'Backup downloaded.');
+};
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  let obj; try{ obj=JSON.parse(await f.text()); }catch(err){ toast('That file isn\'t a Saved labels backup.'); return; }
+  const arr=obj&&Array.isArray(obj.labels)?obj.labels:null; if(!arr){ toast('That file isn\'t a Saved labels backup.'); return; }
+  let n=0;
+  for(const x of arr){
+    if(!x || typeof x!=='object') continue;
+    if(!['5ml','15ml'].includes(x.size) || !['single','formula'].includes(x.kind) || typeof x.line1!=='string' || !x.line1) continue;
+    const rec={kind:x.kind,size:x.size,title:typeof x.title==='string'?x.title:null};
+    FIELDS.forEach(k=>rec[k]=typeof x[k]==='string'?x[k].slice(0,600):'');
+    rec.nameSize = typeof x.nameSize==='number' && x.nameSize>0 && x.nameSize<40 ? x.nameSize : null;
+    rec.origin = typeof x.origin==='string' ? x.origin.slice(0,200) : ['oDist','oRegion','oCountry'].map(k=>rec[k]).filter(Boolean).join(', ');
+    rec.upc=typeof x.upc==='string'?x.upc.replace(/\D/g,'').slice(0,12):'';
+    ['createdAt','updatedAt','printedAt'].forEach(k=>rec[k]=typeof x[k]==='string'?x[k].slice(0,40):null);
+    const id = (typeof x.id==='string' && /^[A-Za-z0-9_.~:@+-]{1,150}$/.test(x.id) && x.id!=='.' && x.id!=='..') ? x.id : makeId(rec.size,rec.title,rec.line1,rec.line2);
+    try{ await Archive.put(id,rec); n++; }catch(err){ toast(saveErrorText(err)); break; }
+  }
+  toast(n?`Restored ${n} label${n===1?'':'s'}.`:'No labels found in that backup.');
+};
+
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2800); }
+Archive.on(()=>{ if(st.step==='home') renderHome(); if(st.step==='lib') renderLib(); if(st.step===3 && st.upcState) showPick(); });
+renderSteps(); render(); renderHome(); Archive.init();
+</script>
+</body>
+</html>
