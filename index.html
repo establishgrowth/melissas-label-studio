@@ -195,6 +195,8 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
 .lc .nm{font-weight:600;font-size:15px}
 .lc .sm{font-size:12.5px;color:var(--ink-3);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .lc .pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--ink-2)}
+.lc .thumb img{width:100%;height:auto;display:block;background:#fff;border-radius:3px;box-shadow:0 4px 10px rgba(28,26,22,.12)}
+.lc .pill.fin{background:var(--accent-soft);color:var(--accent)}
 .lc .pill.nobc{background:var(--warn-soft);color:var(--warn)}
 .empty-lib{text-align:center;padding:50px 20px;border:1.5px dashed var(--line-2);border-radius:20px;color:var(--ink-2)}
 .empty-lib .t{font-family:var(--serif);font-size:24px;color:var(--ink);margin-bottom:6px}
@@ -314,7 +316,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
       <div class="seg-pills" id="lotSizes"></div>
     </div>
     <div id="lotResult" style="margin-top:22px"></div>
-    <div class="nav"><button class="btn ghost" data-back="ptype">Back</button><span></span></div>
+    <div class="nav"><button class="btn ghost" id="lotBack" data-back="ptype">Back</button><span></span></div>
   </section>
 
   <!-- 1 -->
@@ -430,7 +432,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
   <!-- LIBRARY -->
   <section class="screen" data-s="lib">
     <h1>Saved labels</h1>
-    <p class="lede">Every label that's been made. Tap one to print it again.</p>
+    <p class="lede">Every label that's been made, plus the finished lotion labels. Tap one to print it again.</p>
     <div class="lib-tools">
       <div class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a947f" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -442,6 +444,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
         <button class="chip" data-f="15ml">15ml</button>
         <button class="chip" data-f="single">Singles</button>
         <button class="chip" data-f="formula">Formulas</button>
+        <button class="chip" data-f="lotion">Lotions</button>
       </div>
     </div>
     <div class="lib-grid" id="libGrid"></div>
@@ -761,7 +764,7 @@ function go(n){
   $('libBtn').textContent='Find a label';
   renderSteps(); window.scrollTo({top:0,behavior:'smooth'}); $('toast').classList.remove('on');
   if(n==='home') renderHome();
-  if(n==='lotion') renderLotion();
+  if(n==='lotion'){ $('lotBack').dataset.back=LOT.from||'ptype'; renderLotion(); }
   if(n==='lib') renderLib();
   if(n===3){ $('q').value=st.title||''; search(); if(st.upcState) showPick(); setTimeout(()=>$('q').focus(),60); }
   if(n===4) enterDetails();
@@ -991,8 +994,22 @@ function labelCard(r){
   const d=document.createElement('span'); d.textContent=r.printedAt?('Printed '+niceDate(r.printedAt)):('Saved '+niceDate(r.updatedAt)); sm.appendChild(d);
   meta.append(nm,sm); b.append(th,meta); b.onclick=()=>openSaved(r.id); return b;
 }
+function fixedItems(){
+  const out=[]; FIXED_LOTIONS.forEach(p=>['1oz','2oz','4oz'].forEach(s=>{ if(p.sizes[s]) out.push({p,s,it:p.sizes[s]}); })); return out;
+}
+function fixedCard(x){
+  const b=document.createElement('button'); b.className='lc';
+  const th=document.createElement('div'); th.className='thumb'; const im=document.createElement('img'); im.alt=x.p.name+' '+x.s; im.loading='lazy'; im.src=x.it.img; th.appendChild(im);
+  const meta=document.createElement('div'); meta.className='meta';
+  const nm=document.createElement('div'); nm.className='nm'; nm.textContent=x.p.name;
+  const sm=document.createElement('div'); sm.className='sm';
+  [[x.s,'pill'],['Lotion','pill'],['Finished design','pill fin']].forEach(([s,c])=>{ const q=document.createElement('span'); q.className=c; q.textContent=s; sm.appendChild(q); });
+  meta.append(nm,sm); b.append(th,meta);
+  b.onclick=()=>{ LOT.prod=x.p.id; LOT.size=x.s; LOT.from='lib'; go('lotion'); };
+  return b;
+}
 function renderHome(){
-  const list=Archive.list(); $('homeCount').textContent = Archive.mode==='loading'||(!Archive.loaded) ? '…' : String(list.length);
+  const list=Archive.list(); $('homeCount').textContent = Archive.mode==='loading'||(!Archive.loaded) ? '…' : String(list.length+fixedItems().length);
   const g=$('recentGrid'); g.innerHTML='';
   list.slice(0,3).forEach(r=>g.appendChild(labelCard(r)));
   $('recentWrap').classList.toggle('hidden', !list.length);
@@ -1003,7 +1020,12 @@ $('libQ').addEventListener('input',()=>renderLib());
 function renderLib(){
   const g=$('libGrid'); g.innerHTML='';
   const q=norm($('libQ').value);
+  const fixed=fixedItems().filter(x=>{
+    if(libFilter!=='all' && libFilter!=='lotion') return false;
+    if(q && !norm([x.p.name, x.p.d, x.s, 'lotion'].join(' ')).includes(q)) return false;
+    return true; });
   const list=Archive.list().filter(r=>{
+    if(libFilter==='lotion') return false;
     if(libFilter==='5ml'||libFilter==='15ml'){ if(r.size!==libFilter) return false; }
     if(libFilter==='single'||libFilter==='formula'){ if(r.kind!==libFilter) return false; }
     if(q && !norm([displayName(r), r.title, r.botanical, r.origin].join(' ')).includes(q)) return false;
@@ -1013,7 +1035,9 @@ function renderLib(){
   wt.textContent = Archive.mode==='shared' ? (Archive.err ? 'Saved labels can\'t be reached right now.' : Archive.slow ? 'Can\'t reach saved labels yet. Still trying…' : 'Shared: everyone with this page sees the same saved labels.')
     : Archive.mode==='local' ? 'Saved on this computer only. Download a backup to move them to another computer.'
     : Archive.mode==='memory' ? 'This browser can\'t keep saved labels. Download a backup before you close it.' : 'Loading saved labels…';
-  if(!Archive.loaded && !Archive.recs.size){ const e=document.createElement('div'); e.className='empty-lib'; e.style.gridColumn='1/-1'; e.textContent='Loading saved labels…'; g.appendChild(e); return; }
+  fixed.forEach(x=>g.appendChild(fixedCard(x)));
+  if(!Archive.loaded && !Archive.recs.size){ if(libFilter==='lotion') return; const e=document.createElement('div'); e.className='empty-lib'; e.style.gridColumn='1/-1'; e.textContent='Loading saved labels…'; g.appendChild(e); return; }
+  if(!list.length && fixed.length) return;
   if(!list.length){
     const e=document.createElement('div'); e.className='empty-lib'; e.style.gridColumn='1/-1';
     const t=document.createElement('div'); t.className='t'; t.textContent = Archive.recs.size ? 'Nothing matches that search.' : 'No saved labels yet.';
@@ -1123,7 +1147,7 @@ function renderLotion(){
   [['1','Open the PDF and print at 100% or “Actual size”. Never “Fit to page.”'],['2','Print one test on plain paper first and hold it against a label sheet.'],['3','Load the '+it.sheet.split(' · ')[0]+' sheet and print. Inkjet printers only.']].forEach(([n,txt])=>{ const r=document.createElement('div'); r.className='row'; const a=document.createElement('span'); a.className='num'; a.textContent=n; const b=document.createElement('span'); b.textContent=txt; r.append(a,b); tips.appendChild(r); });
   card.append(pv,ul,btn,tips); res.appendChild(card);
 }
-$('ptLotion').onclick=()=>{ LOT.prod=null; LOT.size=null; go('lotion'); };
+$('ptLotion').onclick=()=>{ LOT.prod=null; LOT.size=null; LOT.from='ptype'; go('lotion'); };
 function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2800); }
 Archive.on(()=>{ if(st.step==='home') renderHome(); if(st.step==='lib') renderLib(); if(st.step===3 && st.upcState) showPick(); });
 renderSteps(); render(); renderHome(); Archive.init();
