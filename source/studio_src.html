@@ -298,7 +298,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
     <p class="lede">Pick the product. Each one has its own label template, so you never pick a label size.</p>
     <div class="tiles">
       <button class="tile" id="ptOil"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7.3 6 11a6 6 0 0 1-12 0c0-3.7 3-7 6-11z"/></svg></div><div class="t">Essential oil</div><div class="d">5ml and 15ml bottles. Singles and formulas.</div></button>
-      <div class="tile soon"><span class="tag">Template coming</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">Honey</div><div class="d">1oz, 2oz and 4oz. Same small label as the oils.</div></div>
+      <button class="tile" id="ptHoney"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">Honey</div><div class="d">1oz, 2oz, 4oz and 6oz. Same small label as the oils, without the side panel.</div></button>
       <div class="tile soon"><span class="tag">Template coming</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">Moisturizer</div><div class="d">1oz, 2oz and 4oz. Same small label as the oils.</div></div>
       <div class="tile soon"><span class="tag">Template coming</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h6v13H9z"/><path d="M11 8V5h2v3M13 5h3"/></svg></div><div class="t">Hydrosol</div><div class="d">6" × 2" label.</div></div>
       <button class="tile" id="ptLotion"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h8v11H8z"/><path d="M12 10V6M10 6h5l1 1"/></svg></div><div class="t">Lotion</div><div class="d">P*!N-Less, P*!N-Less Extra Strength and Facial Rejuvenation. 1oz, 2oz or 4oz.</div></button>
@@ -340,17 +340,21 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
 
   <!-- 2 -->
   <section class="screen" data-s="2">
-    <h1>Which bottle?</h1>
+    <h1 id="sizeH">Which bottle?</h1>
     <p class="lede">Pick the size. The label prints on the same sheets either way.</p>
     <div class="tiles big2">
-      <button class="tile" data-size="5ml">
+      <button class="tile ok5" data-size="5ml">
         <div class="ic"><svg width="16" height="22" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="8" height="5" rx="1"/><rect x="2" y="7" width="12" height="15" rx="2"/></svg></div>
         <div class="t">5ml</div>
       </button>
-      <button class="tile" data-size="15ml">
+      <button class="tile ok5" data-size="15ml">
         <div class="ic"><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="1" width="8" height="5" rx="1"/><rect x="2" y="6" width="16" height="19" rx="2.5"/></svg></div>
         <div class="t">15ml</div>
       </button>
+      <button class="tile hk hidden" data-size="1oz"><div class="ic"><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="8" width="12" height="13" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">1oz</div></button>
+      <button class="tile hk hidden" data-size="2oz"><div class="ic"><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="8" width="12" height="13" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">2oz</div></button>
+      <button class="tile hk hidden" data-size="4oz"><div class="ic"><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="8" width="12" height="13" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">4oz</div></button>
+      <button class="tile hk hidden" data-size="6oz"><div class="ic"><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="8" width="12" height="13" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">6oz</div></button>
     </div>
     <div class="card" style="margin-top:18px">
       <div class="paper">
@@ -358,7 +362,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
         <div><div class="n">Paper: OnlineLabels OL875</div><div class="m">2.625" × 1" weatherproof matte · 30 labels per sheet · inkjet printer</div></div>
       </div>
     </div>
-    <div class="nav"><button class="btn ghost" data-back="1">Back</button><span></span></div>
+    <div class="nav"><button class="btn ghost" id="sizeBack" data-back="1">Back</button><span></span></div>
   </section>
 
   <!-- 3 -->
@@ -391,6 +395,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
         <div class="sizer"><span class="a-small">A</span><input type="range" id="nsize" min="7" max="15" step="0.1"><span class="a-big">A</span><button class="btn sm" id="nsizeAuto" type="button">Best fit</button></div>
         <div class="help">Slide to make the name smaller or bigger. It always stays inside the label.</div></div>
       <div class="f italic" id="f-botanical"><label id="botLabel">Botanical name</label><input id="botanical" autocomplete="off" placeholder="e.g. Elettaria cardamomum"><div class="help" id="botSrc"></div><div class="help" id="botHelp">The Latin name. First word capitalized, second lowercase. Prints in italics.</div><div class="msg" id="m-botanical"></div></div>
+      <div class="f hidden" id="f-hlayout"><label>Layout</label><div class="seg-pills" id="hlPills"><button type="button" class="chip" data-hl="center">Centered</button><button type="button" class="chip" data-hl="oil">Like the oil label</button></div><div class="help">Centered puts the logo and words in the middle. “Like the oil label” keeps them where they sit on the oil labels.</div></div>
       <div class="f" id="f-origin"><label>Where it's from <span class="opt">optional</span></label>
         <div class="grid3">
           <div><input id="oDist" autocomplete="off" placeholder="Distiller, e.g. SAPAD"></div>
@@ -401,11 +406,13 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
         <div class="help" id="originHelp">Fill in any of the three. They print on one line under the botanical name, like “SAPAD, Provence, France”.</div>
         <div class="msg" id="m-origin"></div></div>
     </div>
-    <div class="card">
+    <div class="card" id="sideCard">
       <h3>Side panel</h3>
-      <p class="sub">The left side. The safety warning, website and address are always printed, so you don't type them.</p>
+      <p class="sub">The left side. The website and address are always printed, so you don't type them.</p>
+      <div class="f hidden" id="f-ingr"><label>Ingredients <span class="opt">optional</span></label><textarea id="ingr" placeholder="e.g. Lavender, Tea Tree, Eucalyptus in Jojoba"></textarea><div class="help" id="ingrSrc"></div><div class="help">Prints as “Ingredients: …” on the side panel. Change it any time.</div></div>
       <div class="f" id="f-uses"><label>“Uses:” text <span class="opt">optional</span></label><textarea id="uses" placeholder="Uses: ..."></textarea></div>
       <div class="f" id="f-eo"><label>“100% Pure” line <span class="opt">optional</span></label><input id="eo" autocomplete="off" placeholder="100% Pure Therapeutic Essential Oils."><div class="help">Leave it blank to use the standard line.</div></div>
+      <div class="f" id="f-dirs"><label>Directions</label><textarea id="dirs"></textarea><div class="help">Filled in with the standard directions. Change them for this product if you need to. <button class="linkbtn" id="dirsReset" type="button" style="padding:0">Put back the standard directions</button></div></div>
       <div class="meter" id="meter"><span id="meterTxt">Side panel space</span><div class="track"><div class="fill" id="meterFill"></div></div><span id="meterPct"></span></div>
     </div>
     <div class="nav"><button class="btn ghost" data-back="3">Back</button><button class="btn primary" id="n4">Looks good</button></div>
@@ -444,6 +451,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
         <button class="chip" data-f="15ml">15ml</button>
         <button class="chip" data-f="single">Singles</button>
         <button class="chip" data-f="formula">Formulas</button>
+        <button class="chip" data-f="honey">Honey</button>
         <button class="chip" data-f="lotion">Lotions</button>
       </div>
     </div>
@@ -539,8 +547,9 @@ function sideAt(spec,size){
   const k=size/C.SIDE_STD, lead=size*C.LEAD_K;
   const paras=[], gaps=[];
   if(spec.uses){ paras.push(wrap('book',spec.uses,size,C.LEFT_W)); gaps.push(C.GAP_USES*k); }
+  if(spec.ingr){ paras.push(wrap('book',/^ingredients\s*:/i.test(spec.ingr)?spec.ingr:'Ingredients: '+spec.ingr,size,C.LEFT_W)); gaps.push(C.GAP_USES*k); }
   paras.push(wrap('book',spec.eo||DEFAULT_EO,size,C.LEFT_W)); gaps.push(C.GAP_EO*k);
-  paras.push(wrap('book',FIXED_SAFETY,size,C.LEFT_W)); gaps.push(C.GAP_SAFETY*k);
+  paras.push(wrap('book',spec.dirs||FIXED_SAFETY,size,C.LEFT_W)); gaps.push(C.GAP_SAFETY*k);
   paras.push(FIXED_ADDRESS.slice());
   const n=paras.reduce((a,p)=>a+p.length,0);
   const span=(n-1)*lead+gaps.slice(0,paras.length-1).reduce((a,b)=>a+b,0);   // first baseline -> last baseline
@@ -594,9 +603,34 @@ function formulaLayout(spec){
   const ok=opts.filter(o=>o.max>=size-1e-6); const pick=ok.length?ok[0]:opts.reduce((a,b)=>a.max>=b.max?a:b);
   return {lines:pick.lines, size, max:Math.floor(maxAll*100)/100, fits:maxAll>=C.F_MIN, auto:!(typeof spec.nameSize==='number' && spec.nameSize>0)};
 }
+/* Honey: the oil label without the side panel, with bigger words to fill the space (Dec 2026).
+   HONEY_LAYOUT 'center' = logo and words centered on the label; 'oil' = they stay where they sit on the oil label. */
+const HONEY_LAYOUT='center';
+const HN = {LOGO_CX:103.81, NAME:14, NAME_MIN:7, NAME_ASC:0.879, NAME_LEAD:1.0, ITAL:6.2, ITAL_MIN:4.5, ITAL_GAP:7.4, SIZE:8.4, SIZE_BASE:67.2, RIGHT_LIMIT:160,
+  center:{CX:94.5}, oil:{CX:103.44}};
+function honeyLayout(spec, ops){
+  const which = spec.hlayout || HONEY_LAYOUT; const cx = HN[which].CX;
+  const maxW = 2*Math.min(cx-6, HN.RIGHT_LIMIT-cx);
+  const dx = cx - HN.LOGO_CX;
+  for(const v of LOGO) ops.push({t:'vec',d:v.d,fill:v.fill,stroke:v.stroke,w:v.width,dx});
+  const names=[spec.line1,spec.line2].filter(Boolean);
+  const w1=names.length?Math.max(...names.map(t=>textWidth('book',t,1))):0;
+  let s=HN.NAME; if(w1*s>maxW) s=maxW/w1;
+  const room = (spec.botanical ? 59.5-HN.ITAL_GAP : 59.5) - C.LOGO_BOTTOM;   // keep clear of the size line
+  const per = HN.NAME_ASC + (names.length>1?HN.NAME_LEAD:0) + 0.21;
+  s=Math.min(s, room/per); s=Math.floor(s*100)/100;
+  const centered=(str,f,sz,base)=>ops.push({t:'text',x:cx-textWidth(f,str,sz)/2,y:base,s:sz,f,str});
+  let base=C.LOGO_BOTTOM+HN.NAME_ASC*s;
+  names.forEach((t,i)=>{ if(i) base+=HN.NAME_LEAD*s; centered(t,'book',s,base); });
+  if(spec.botanical){ const iw=textWidth('obl',spec.botanical,1); const is=Math.max(HN.ITAL_MIN, Math.min(HN.ITAL, Math.floor(maxW/iw*100)/100)); base+=HN.ITAL_GAP; centered(spec.botanical,'obl',is,base); }
+  centered(spec.size,'book',HN.SIZE,HN.SIZE_BASE);
+  barcodeOps(ops,spec);
+  return {nameSize:s, fits:s>=HN.NAME_MIN, shrunk:false, names};
+}
 /* returns drawing ops in label coordinates (points, y down) */
 function layoutLabel(spec){
-  const ops=[]; const S=sideLayout(spec);
+  if(spec.kind==='honey'){ const ops=[]; const Z=honeyLayout(spec,ops); return {ops, side:{fits:true,mode:'none',paras:[]}, center:Z, nameSize:Z.nameSize}; }
+  const ops=[]; const S = spec.kind==='honey' ? {fits:true, mode:'none', paras:[], gaps:[], first:0} : sideLayout(spec);   // honey: same label, no side panel
   let y=S.first;
   S.paras.forEach((p,pi)=>{ p.forEach((line,li)=>{ ops.push({t:'text',x:C.LEFT_X0,y,s:S.size,f:'book',str:line}); if(li<p.length-1) y+=S.lead; }); if(pi<S.paras.length-1) y+=S.lead+S.gaps[pi]; });
   for(const v of LOGO) ops.push({t:'vec',d:v.d,fill:v.fill,stroke:v.stroke,w:v.width});
@@ -637,7 +671,7 @@ async function makePdf(spec, mode){
     for(const o of L.ops){
       if(o.t==='text') page.drawText(o.str,{x:ox+o.x,y:H-(oy+o.y),size:o.s,font:fonts[o.f],color:black,rotate:degrees(o.rot||0)});
       else if(o.t==='rect') page.drawRectangle({x:ox+o.x0,y:H-(oy+o.y1),width:o.x1-o.x0,height:o.y1-o.y0,color:black,borderWidth:0});
-      else if(o.t==='vec'){ if(o.fill) page.drawSvgPath(o.d,{x:ox,y:H-oy,color:c3(o.fill)}); else page.drawSvgPath(o.d,{x:ox,y:H-oy,borderColor:c3(o.stroke),borderWidth:o.w}); }
+      else if(o.t==='vec'){ const vx=ox+(o.dx||0); if(o.fill) page.drawSvgPath(o.d,{x:vx,y:H-oy,color:c3(o.fill)}); else page.drawSvgPath(o.d,{x:vx,y:H-oy,borderColor:c3(o.stroke),borderWidth:o.w}); }
     }
   };
   if(mode==='single'){
@@ -655,16 +689,21 @@ window.MB = {layoutLabel, makePdf, upcValid, textWidth, C};   /* used by tests *
 const ROWS = JSON.parse(document.getElementById('upcdata').textContent);
 const norm = s => String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
 const KNOWN = {"810043580043":"This code fails its check digit on the UPC sheet, so a barcode can't be made from it until the number is confirmed."};
-const st = {step:'home', kind:null, size:null, title:null, upc:'', upcState:null, badCode:null, editingId:null, viewId:null, nameSize:null};
+const st = {hlayout:HONEY_LAYOUT, step:'home', kind:null, size:null, title:null, upc:'', upcState:null, badCode:null, editingId:null, viewId:null, nameSize:null};
 /* Formulas on the UPC sheet (everything else is a single oil). Edit this list to reclassify a product. */
 const FORMULAS = new Set(['Acne Amplified','Acne Solution','Addiction Solution','Breathe Easy','Cold Sore Formula','Compound Help','Diffuser Blend Formula No. 22','Diffuser Blend Formula No. 55','Dry Brush Formula','Earache Formula','Eczema Relief','Facial Rejuvenation Serum','Hair & Scalp Formula','Happy Mouth Drops','Herp Aid','Menstrual Cramp Relief','Purification & Immune Formula','Scar Solution','Sinus & Allergy Relief','Sleep Formula','Stress Relief','Teething Formula','Wart Formula','Yeast Balance']);
-const kindOf = title => FORMULAS.has(title) ? 'formula' : 'single';
+const kindOf = title => FORMULAS.has(title) ? 'formula' : /honey/i.test(title) ? 'honey' : 'single';
+const KIND_NAME = {single:'Single oil', formula:'Formula', honey:'Honey'};
+const kindName = k => KIND_NAME[k] || 'Single oil';
 /* Genus & species from "Melissa's Botanicals — Master Product List" (Oct 21 2026). [name, ok|confirm, note] */
 const BOTANICALS = {"Anise": ["Pimpinella anisum", "ok", ""], "Basil ct Linalol": ["Ocimum basilicum ct linalool", "ok", ""], "Bergamot": ["Citrus bergamia", "ok", ""], "Cardamom": ["Elettaria cardamomum", "ok", ""], "Carrot Seed": ["Daucus carota", "ok", ""], "Cedar, Atlas": ["Cedrus atlantica", "ok", ""], "Chamomile, German": ["Matricaria chamomilla", "ok", ""], "Chamomile, Moroccan Blue": ["Tanacetum annuum", "ok", ""], "Chamomile, Roman": ["Chamaemelum nobile", "ok", ""], "Cinnamon, Bark": ["Cinnamomum verum", "ok", ""], "Cinnamon, Leaf": ["Cinnamomum verum", "ok", ""], "Cistus": ["Cistus ladanifer", "ok", ""], "Clary Sage": ["Salvia sclarea", "ok", ""], "Clove Bud": ["Syzygium aromaticum", "ok", ""], "Cocoa in Jojoba": ["Theobroma cacao in Simmondsia chinensis", "confirm", "The list says: extract in jojoba, label that way."], "Coffee": ["Coffea canephora", "confirm", "The list says: confirm Coffea canephora (robusta) vs C. arabica on the COA."], "Cypress": ["Cupressus sempervirens", "ok", ""], "Eucalyptus Citriodora": ["Corymbia citriodora", "ok", ""], "Eucalyptus Globulus": ["Eucalyptus globulus", "ok", ""], "Eucalyptus Radiata": ["Eucalyptus radiata", "ok", ""], "Fir, Balsam": ["Abies balsamea", "ok", ""], "Fir, Douglas": ["Pseudotsuga menziesii", "ok", ""], "Fir, Silver": ["Abies alba", "ok", ""], "Frankincense": ["Boswellia carterii", "confirm", "The list says: confirm the species on the COA (B. carterii, sacra or frereana)."], "Frankincense & Lavender Co-Distillation": ["Boswellia carterii + Lavandula angustifolia", "confirm", "The list says: confirm the Frankincense species on the COA."], "French Lavender": ["Lavandula angustifolia", "ok", ""], "French Peppermint": ["Mentha × piperita", "ok", ""], "Geranium, Rose": ["Pelargonium graveolens", "confirm", "The list says: confirm P. graveolens or P. × asperum."], "Ginger, Fresh": ["Zingiber officinale", "ok", ""], "Grapefruit": ["Citrus × paradisi", "ok", ""], "Helichrysum": ["Helichrysum italicum", "ok", ""], "Inula": ["Inula graveolens", "ok", ""], "Jasmine Grandiflorum": ["Jasminum grandiflorum", "ok", ""], "Jasmine Sambac": ["Jasminum sambac", "ok", ""], "Lavender Absolute": ["Lavandula angustifolia", "ok", ""], "Lavender, Reserve": ["Lavandula angustifolia", "ok", ""], "Lemon": ["Citrus limon", "ok", ""], "Lemon Verbena": ["Aloysia citriodora", "ok", ""], "Lemongrass": ["Cymbopogon flexuosus", "confirm", "The list says: confirm C. flexuosus or C. citratus."], "Lime, Sweet": ["Citrus limetta", "confirm", "The list says: confirm. The website says C. aurantiifolia (key lime)."], "Mandarin, Green": ["Citrus reticulata", "ok", ""], "Marjoram, Sweet": ["Origanum majorana", "ok", ""], "Melissa (Lemon Balm)": ["Melissa officinalis", "ok", ""], "Mugwort": ["Artemisia vulgaris", "confirm", "The list says: confirm. The website says Artemisia herba-alba (white wormwood)."], "Myrrh": ["Commiphora myrrha", "ok", ""], "Neroli": ["Citrus × aurantium", "ok", ""], "Niaouli/MQV": ["Melaleuca quinquenervia", "ok", ""], "Orange": ["Citrus sinensis", "ok", ""], "Oregano": ["Origanum vulgare", "confirm", "The list says: confirm O. vulgare or O. compactum."], "Palmarosa": ["Cymbopogon martinii", "ok", ""], "Patchouli": ["Pogostemon cablin", "ok", ""], "Petitgrain": ["Citrus × aurantium", "ok", ""], "Pine, Wild Scotch": ["Pinus sylvestris", "ok", ""], "Ravintsara": ["Cinnamomum camphora ct 1,8-cineole", "ok", ""], "Rose Absolute": ["Rosa damascena", "confirm", "The list says: confirm R. damascena or R. centifolia."], "Rose Otto": ["Rosa damascena", "ok", ""], "Rose, White": ["Rosa alba", "ok", ""], "Rosemary ct 1,8 Cineole": ["Salvia rosmarinus ct 1,8-cineole", "ok", ""], "Rosemary ct Verbenone": ["Salvia rosmarinus ct verbenone", "ok", ""], "Sage": ["Salvia officinalis", "ok", ""], "Sandalwood, Australian": ["Santalum spicatum", "ok", ""], "Spearmint": ["Mentha spicata", "ok", ""], "Spikenard": ["Nardostachys jatamansi", "ok", ""], "Spruce, Black": ["Picea mariana", "ok", ""], "Tea Tree": ["Melaleuca alternifolia", "ok", ""], "Thuja": ["Thuja occidentalis", "ok", ""], "Thyme ct Linalol": ["Thymus vulgaris ct linalool", "ok", ""], "Thyme ct Verbenone": ["Thymus vulgaris ct thymol", "confirm", "The list says: the UPC sheet says Verbenone but the website sells Thymol. Confirm which oil this is."], "Vetiver": ["Chrysopogon zizanioides", "ok", ""], "Wintergreen": ["Gaultheria fragrantissima", "confirm", "The list says: confirm G. fragrantissima or G. procumbens."], "Yarrow": ["Achillea millefolium", "ok", ""], "Ylang Ylang, Extra": ["Cananga odorata", "ok", ""], "Frankincense Hydrosol": ["Boswellia carterii", "ok", ""], "Geranium, Rose Hydrosol": ["Pelargonium graveolens", "ok", ""], "H2Rose": ["Rosa damascena + Rosa alba", "ok", ""], "Helichrysum Hydrosol": ["Helichrysum italicum", "ok", ""], "Lavender Hydrosol": ["Lavandula angustifolia", "ok", ""], "Neroli Hydrosol": ["Citrus × aurantium", "ok", ""], "Rose Otto Hydrosol": ["Rosa damascena", "ok", ""], "Rose, White Hydrosol": ["Rosa alba", "ok", ""]};
+/* Formula ingredients from "Melissa's Botanicals — Master Product List" (Oct 21 2026). [ingredients, ok|confirm|none, note] */
+const INGREDIENTS = {"Acne Amplified": ["Lavender, Yarrow, Frankincense, Clove, Thyme ct thymol & linalool, Blue Tansy, German Chamomile, Helichrysum, Tea Tree, Sandalwood, Rosemary (3 chemotypes), Foraha (Tamanu)", "confirm", "The Master Product List says “As Acne Solution + Foraha/Tamanu”, so this is the Acne Solution list with Foraha added."], "Acne Solution": ["Lavender, Yarrow, Frankincense, Clove, Thyme ct thymol & linalool, Blue Tansy, German Chamomile, Helichrysum, Tea Tree, Sandalwood, Rosemary (3 chemotypes)", "ok", ""], "Addiction Solution": ["Sweet Orange, Sweet Marjoram, Clary Sage, Rose Geranium, Bergamot, Lavender, Rose Otto, White Rose", "ok", ""], "Breathe Easy": ["Lemon, Peppermint, Lavender, Frankincense, Basil ct linalool, Grapefruit, Rosemary ct cineole", "ok", ""], "Cold Sore Formula": ["Melissa, Ravintsara, Tea Tree, Lavender, Rose Geranium, Lemongrass, Eucalyptus citriodora", "ok", ""], "Compound Help": ["Lavender, Tea Tree, Blue Tansy, Helichrysum, Frankincense", "ok", ""], "Dry Brush Formula": ["Lavender, Eucalyptus radiata, Tea Tree, Palmarosa", "ok", ""], "Earache Formula": ["Lavender, Helichrysum, Thyme ct linalool, Tea Tree, Blue Tansy, Oregano, flower essences", "ok", ""], "Eczema Relief": ["Lavender, Sandalwood, Blue Tansy, Helichrysum, Palmarosa, Carrot Seed, Calendula, Foraha, Niaouli", "ok", ""], "Facial Rejuvenation Serum": ["Frankincense, Helichrysum, Rose Geranium, Foraha, Cypress, Cistus, Lavender, Rosemary ct verbenone, Rose Otto, Lemon, Neroli, Carrot Seed, Rose Hip oil", "ok", ""], "Happy Mouth Drops": ["Rose Otto, Peppermint, Clove, Oregano, Cinnamon Bark, Tea Tree, Thyme ct linalool, Rose Hip oil, Sea Buckthorn oil", "ok", ""], "Herp Aid": ["Melissa, Ravintsara, Tea Tree, Lavender, Rose Geranium, Eucalyptus citriodora, Calendula, Foraha, Sandalwood, Peppermint", "ok", ""], "Menstrual Cramp Relief": ["Sweet Marjoram, Roman Chamomile, Lavender, Anise", "ok", ""], "Purification & Immune Formula": ["Lavender, Lemon, Rosemary ct cineole & ct verbenone, Eucalyptus radiata, Tea Tree, Clove, Cinnamon Bark, Frankincense, Myrrh", "ok", ""], "Scar Solution": ["Cistus, Lavender, Helichrysum, Frankincense, Artemisia, Neroli, Galbanum, Carrot Seed, Tamanu, Rosa damascena, Sage", "ok", ""], "Sinus & Allergy Relief": ["Rosemary ct verbenone & cineole, Peppermint, Thyme ct linalool & thymol, Eucalyptus radiata, Frankincense in vegetable oil", "ok", ""], "Sleep Formula": ["Lavender, Spikenard, Green Mandarin, Vetiver, Roman Chamomile, Clary Sage, Orange, Lemon", "ok", ""], "Stress Relief": ["Sweet Marjoram, Clary Sage, Rose Geranium, Bergamot, Lavender", "ok", ""], "Wart Formula": ["Clove, Lavender, Thyme ct linalool & thymol, Helichrysum, Tea Tree, Oregano, Thuja, Palmarosa, Sandalwood, Lemon", "ok", ""], "Yeast Balance": ["Lavender, Tea Tree, Blue Tansy, Thyme ct linalool & thymol, Helichrysum, Sandalwood, Foraha", "ok", ""], "Diffuser Blend Formula No. 22": ["", "none", "The Master Product List has no recipe for this yet. Type the ingredients in."], "Diffuser Blend Formula No. 55": ["", "none", "The Master Product List has no recipe for this yet. Type the ingredients in."], "Hair & Scalp Formula": ["", "none", "The Master Product List has no recipe for this yet. Type the ingredients in."], "Teething Formula": ["", "none", "The Master Product List has no recipe for this yet. Type the ingredients in."]};
+const ingrFor = title => title && INGREDIENTS[title] ? INGREDIENTS[title] : null;
 const botFor = title => { if(!title) return null; const k=Object.keys(BOTANICALS).find(x=>x.toLowerCase()===String(title).toLowerCase()); return k?BOTANICALS[k]:null; };
 const $ = id => document.getElementById(id);
 let ls=null; try{ ls=window.localStorage; ls.setItem('mb_t','1'); ls.removeItem('mb_t'); }catch(e){ ls=null; }
-const FIELDS=['line1','line2','botanical','oDist','oRegion','oCountry','uses','eo'];
+const FIELDS=['line1','line2','botanical','oDist','oRegion','oCountry','uses','eo','ingr','dirs'];
 const ORIGIN_PARTS=['oDist','oRegion','oCountry'];
 function joinOrigin(){ return ORIGIN_PARTS.map(k=>$(k).value.replace(/\s+/g,' ').trim().replace(/^,+|,+$/g,'').trim()).filter(Boolean).join(', '); }
 function splitOrigin(s){ const p=String(s||'').split(',').map(x=>x.trim()).filter(Boolean); if(p.length>=3) return [p[0],p.slice(1,-1).join(', '),p[p.length-1]]; if(p.length===2) return ['',p[0],p[1]]; if(p.length===1) return ['','',p[0]]; return ['','','']; }
@@ -724,7 +763,7 @@ function makeId(size, title, line1, line2){
   return base || ('label-'+Date.now().toString(36));
 }
 function findSaved(title,size){ if(!title) return null; for(const r of Archive.recs.values()) if(r.title===title && r.size===size) return r; return null; }
-function recSpec(r, upc){ const f=r.kind==='formula'; return {line1:r.line1||'',line2:f?'':(r.line2||''),botanical:f?'':(r.botanical||''),origin:f?'':(r.origin||''),uses:r.uses||'',eo:r.eo||'',size:r.size||'5ml',upc:upc||'',kind:r.kind||'single',nameSize:f&&typeof r.nameSize==='number'?r.nameSize:null}; }
+function recSpec(r, upc){ const f=r.kind==='formula'; return {line1:r.line1||'',line2:f?'':(r.line2||''),botanical:f?'':(r.botanical||''),origin:f?'':(r.origin||''),uses:r.uses||'',eo:r.eo||'',ingr:f?(r.ingr||''):'',dirs:r.dirs||'',size:r.size||'5ml',upc:upc||'',kind:r.kind||'single',hlayout:r.hlayout||null,nameSize:f&&typeof r.nameSize==='number'?r.nameSize:null}; }
 function recUpc(r){ if(!r.title) return {state:'none'}; return lookupUpc(r.title, r.size); }
 function displayName(r){ return [r.line1,r.line2].filter(Boolean).join(' ') || r.title || 'Untitled label'; }
 function niceDate(iso){ if(!iso) return ''; const d=new Date(iso); if(isNaN(d)) return ''; return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); }
@@ -749,6 +788,7 @@ function go(n){
   if(n==='home') renderHome();
   if(n==='lotion'){ $('lotBack').dataset.back=LOT.from||'ptype'; renderLotion(); }
   if(n==='lib') renderLib();
+  if(n===2){ const h=st.kind==='honey'; document.querySelectorAll('.tile.hk').forEach(x=>x.classList.toggle('hidden',!h)); document.querySelectorAll('.tile.ok5').forEach(x=>x.classList.toggle('hidden',h)); $('sizeH').textContent=h?'Which jar?':'Which bottle?'; $('sizeBack').dataset.back=h?'ptype':'1'; }
   if(n===3){ $('q').value=st.title||''; search(); if(st.upcState) showPick(); setTimeout(()=>$('q').focus(),60); }
   if(n===4) enterDetails();
   if(n===5){ renderChecklist(); saveCurrent(); }
@@ -764,7 +804,7 @@ function search(){
   const q=norm($('q').value), m=titlesForSize(), box=$('results'); box.innerHTML='';
   if(st.title && q===norm(st.title)) return;
   const list=[...m.keys()].filter(t=>!q||norm(t).includes(q)).sort((a,b)=>{ const as=norm(a).startsWith(q)?0:1, bs=norm(b).startsWith(q)?0:1; return as-bs||a.localeCompare(b); });
-  if(!list.length){ const e=document.createElement('div'); e.className='empty'; e.textContent=`No ${st.kind==='formula'?'formula':'single oil'} on the UPC list matches “${$('q').value}” in ${st.size}.`; box.appendChild(e); return; }
+  if(!list.length){ const e=document.createElement('div'); e.className='empty'; e.textContent=`No ${kindName(st.kind).toLowerCase()} product on the UPC list matches “${$('q').value}” in ${st.size}.`; box.appendChild(e); return; }
   list.slice(0,60).forEach(t=>{ const b=document.createElement('button'); const n=document.createElement('span'); n.textContent=t; if(findSaved(t,st.size)){ const s=document.createElement('span'); s.className='code'; s.style.color='var(--ok)'; s.textContent=' · saved'; n.appendChild(s); } const c=document.createElement('span'); c.className='code'; c.textContent=[...m.get(t)].join(', '); b.append(n,c); b.onclick=()=>pick(t); box.appendChild(b); });
 }
 $('q').addEventListener('input',search);
@@ -825,21 +865,29 @@ function enterDetails(){
     if(!rec){ rec=findSaved(st.title, st.size); if(rec) st.editingId=rec.id; }
     FIELDS.forEach(f=>{ $(f).value=''; { const w=$('f-'+f); if(w) delete w.dataset.touched; } delete $('f-origin').dataset.touched; });
     if(rec){ FIELDS.forEach(f=>{ if(typeof rec[f]==='string') $(f).value=rec[f]; }); if(!ORIGIN_PARTS.some(k=>rec[k]) && rec.origin){ splitOrigin(rec.origin).forEach((v,i)=>$(ORIGIN_PARTS[i]).value=v); } }
-    else if(st.title){ if(st.kind==='formula'){ $('line1').value=st.title; } else { const [a,b]=splitName(titleToName(st.title)); $('line1').value=a; $('line2').value=b; const bt=botFor(st.title); if(bt) $('botanical').value=bt[0]; } }
+    else if(st.title){ if(st.kind==='formula'){ $('line1').value=st.title; const ig=ingrFor(st.title); if(ig&&ig[0]) $('ingr').value=ig[0]; } else { const [a,b]=splitName(titleToName(st.title)); $('line1').value=a; $('line2').value=b; const bt=botFor(st.title); if(bt) $('botanical').value=bt[0]; } }
     st.nameSize = rec && typeof rec.nameSize==='number' ? rec.nameSize : null;
+    st.hlayout = rec && rec.hlayout ? rec.hlayout : HONEY_LAYOUT;
     $('remember').classList.toggle('on',!!rec);
   }
-  const single = st.kind==='single';
+  const single = st.kind==='single', honey = st.kind==='honey';
   ['f-line2','f-botanical','f-origin'].forEach(id=>$(id).classList.toggle('hidden',!single));
-  $('f-nsize').classList.toggle('hidden',single);
-  $('nameLabel').textContent = single ? 'Product name' : 'Formula name';
-  if(!single){ $('line2').value=''; $('botanical').value=''; ORIGIN_PARTS.forEach(k=>$(k).value=''); }
-  $('botLabel').innerHTML=''; $('botLabel').append(single?'Botanical name':'Botanical or ingredients line ');
+  if(honey){ $('f-line2').classList.remove('hidden'); $('f-botanical').classList.remove('hidden'); }
+  $('sideCard').classList.toggle('hidden',honey);
+  $('f-hlayout').classList.toggle('hidden',!honey);
+  $('f-ingr').classList.toggle('hidden',st.kind!=='formula'); if(st.kind!=='formula') $('ingr').value='';
+  if(!$('dirs').value.trim()) $('dirs').value=FIXED_SAFETY;
+  if(honey){ $('uses').value=''; $('eo').value=''; ORIGIN_PARTS.forEach(k=>$(k).value=''); }
+  $('f-nsize').classList.toggle('hidden',single||honey);
+  $('nameLabel').textContent = st.kind==='formula' ? 'Formula name' : 'Product name';
+  $('botanical').placeholder = honey ? 'e.g. Raw wildflower honey' : 'e.g. Elettaria cardamomum';
+  if(st.kind==='formula'){ $('line2').value=''; $('botanical').value=''; ORIGIN_PARTS.forEach(k=>$(k).value=''); }
+  $('botLabel').innerHTML=''; $('botLabel').append(single?'Botanical name':honey?'Italic line under the name ':'Botanical or ingredients line ');
   if(!single){ const o=document.createElement('span'); o.className='opt'; o.textContent='optional'; $('botLabel').appendChild(o); }
-  $('botHelp').textContent = single ? 'The Latin name. First word capitalized, second lowercase. Prints in italics.' : 'Prints in italics under the name. Leave blank if the formula doesn\'t have one.';
+  $('botHelp').textContent = honey ? 'Optional. Prints in italics under the name. Leave blank if you don\'t need it.' : single ? 'The Latin name. First word capitalized, second lowercase. Prints in italics.' : 'Prints in italics under the name. Leave blank if the formula doesn\'t have one.';
 }
 FIELDS.forEach(f=>$(f).addEventListener('input',()=>{ $('remember').classList.remove('on'); render(); }));
-function spec(){ $('origin').value=joinOrigin(); const v=f=>$(f).value.replace(/\s+/g,' ').trim(); return {line1:v('line1'),line2:v('line2'),botanical:v('botanical'),origin:v('origin'),uses:v('uses'),eo:v('eo'),size:st.size||'5ml',upc:st.upcState==='ok'?st.upc:'',kind:st.kind||'single',nameSize:st.kind==='formula'?st.nameSize:null}; }
+function spec(){ $('origin').value=joinOrigin(); const v=f=>$(f).value.replace(/\s+/g,' ').trim(); return {line1:v('line1'),line2:v('line2'),botanical:v('botanical'),origin:v('origin'),uses:st.kind==='honey'?'':v('uses'),eo:st.kind==='honey'?'':v('eo'),ingr:st.kind==='formula'?v('ingr'):'',dirs:(st.kind==='honey'||v('dirs')===FIXED_SAFETY)?'':v('dirs'),size:st.size||'5ml',upc:st.upcState==='ok'?st.upc:'',kind:st.kind||'single',nameSize:st.kind==='formula'?st.nameSize:null,hlayout:st.kind==='honey'?st.hlayout:null}; }
 function problems(sp){
   const P={}; const L=layoutLabel(sp);
   if(!sp.line1) P.line1='Type the product name.';
@@ -852,10 +900,10 @@ function problems(sp){
   return {P, L, sideOver:!L.side.fits};
 }
 function renderMeter(L){
-  const S=L.side; const pct = S.mode==='standard' ? Math.round((S.span+S.size*1.05)/(C.SIDE_BOTTOM-C.SIDE_FIRST_BASE+S.size*0.8)*100) : Math.round(S.height/S.avail*100);
+  const S=L.side; if(S.mode==='none') return; const pct = S.mode==='standard' ? Math.round((S.span+S.size*1.05)/(C.SIDE_BOTTOM-C.SIDE_FIRST_BASE+S.size*0.8)*100) : Math.round(S.height/S.avail*100);
   $('meterFill').style.width=Math.min(100,pct)+'%';
   $('meter').classList.toggle('over',pct>100);
-  $('meterTxt').textContent = pct>100 ? 'Too long. Shorten the Uses text.' : (S.mode==='small' ? 'Side panel space (smaller text, because of the Uses text)' : 'Side panel space');
+  $('meterTxt').textContent = pct>100 ? 'Too long. Shorten the side panel text.' : (S.mode==='small' ? 'Side panel space (smaller text, so everything fits)' : 'Side panel space');
   $('meterPct').textContent = Math.min(pct,999)+'%';
 }
 
@@ -870,7 +918,7 @@ function drawLabelSvg(svg, sp, note){
     if(o.t==='text'){ const a={x:o.x,y:o.y,'font-size':o.s,'font-family':o.f==='obl'?'MBObl':'MBBook',fill:'#111',style:'font-kerning:none;font-variant-ligatures:none'}; if(o.rot) a.transform=`rotate(-${o.rot} ${o.x} ${o.y})`; add('text',a,o.str); }
     else if(o.t==='rect') add('rect',{x:o.x0,y:o.y0,width:o.x1-o.x0,height:o.y1-o.y0,fill:'#111'});
     else if(o.t==='path') add('path',{d:o.d,fill:'none',stroke:'#111','stroke-width':o.w,'stroke-linecap':'round'});
-    else if(o.t==='vec'){ const col=c=>`rgb(${c.map(v=>Math.round(v*255)).join(',')})`; if(o.fill) add('path',{d:o.d,fill:col(o.fill)}); else add('path',{d:o.d,fill:'none',stroke:col(o.stroke),'stroke-width':o.w}); }
+    else if(o.t==='vec'){ const col=c=>`rgb(${c.map(v=>Math.round(v*255)).join(',')})`; const tr=o.dx?{transform:`translate(${o.dx} 0)`}:{}; if(o.fill) add('path',Object.assign({d:o.d,fill:col(o.fill)},tr)); else add('path',Object.assign({d:o.d,fill:'none',stroke:col(o.stroke),'stroke-width':o.w},tr)); }
   }
   if(!sp.upc && note) add('text',{x:162,y:37,'font-size':3.6,'font-family':'MBBook',fill:'#c9c2b0','text-anchor':'middle'},'no barcode');
   return L;
@@ -878,17 +926,27 @@ function drawLabelSvg(svg, sp, note){
 function render(){
   const sp=spec(); const {P,L}=problems(sp);
   drawLabelSvg($('pv'), sp, typeof st.step==='number' && st.step>=3);
-  $('fkind').textContent = st.kind==='single'?'Single oil':st.kind==='formula'?'Formula':'—';
+  $('fkind').textContent = st.kind?kindName(st.kind):'—';
   $('fsize').textContent = st.size||'—';
   $('fupc').textContent = st.upcState==='ok'?st.upc:st.upcState?'None':'—';
   if(st.step===4){
     ['line1','line2','botanical','origin'].forEach(k=>{ const f=$('f-'+k); const msg=$('m-'+k); const isNote = P[k] && /smaller than usual/.test(P[k]); const show = P[k] && !isNote && ($(k).value.trim()||f.dataset.touched); f.classList.toggle('err',!!show); f.classList.toggle('note',!!isNote); if(msg) msg.textContent=P[k]||''; });
     renderMeter(L); renderSizer(L); renderBotSrc();
+    document.querySelectorAll('[data-hl]').forEach(b=>b.classList.toggle('on',b.dataset.hl===st.hlayout));
   }
 }
 $('nsize').addEventListener('input',()=>{ st.nameSize=+$('nsize').value; $('remember').classList.remove('on'); render(); });
 $('nsizeAuto').onclick=()=>{ st.nameSize=null; render(); };
-function renderBotSrc(){
+document.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{ st.hlayout=b.dataset.hl; $('remember').classList.remove('on'); render(); });
+$('dirsReset').onclick=()=>{ $('dirs').value=FIXED_SAFETY; render(); };
+function renderIngrSrc(){
+  const el=$('ingrSrc'); el.className='help'; el.textContent=''; if(st.kind!=='formula') return;
+  const ig=ingrFor(st.title); const v=$('ingr').value.replace(/\s+/g,' ').trim(); if(!ig) return;
+  if(ig[1]==='none'){ el.className='help warnnote'; el.textContent=ig[2]; return; }
+  if(v===ig[0]){ if(ig[1]==='confirm'){ el.className='help warnnote'; el.textContent='From the Master Product List, check it. '+ig[2]; } else el.textContent='From the Master Product List.'; }
+  else if(v) el.textContent='Changed from the Master Product List.';
+}
+function renderBotSrc(){ renderIngrSrc();
   const el=$('botSrc'); const bt=st.kind==='single'?botFor(st.title):null; const v=$('botanical').value.trim();
   el.className='help'; el.textContent='';
   if(!bt) return;
@@ -907,7 +965,7 @@ ORIGIN_PARTS.forEach(k=>$(k).addEventListener('blur',()=>{ $('f-origin').dataset
 $('n4').onclick=()=>{
   const sp=spec(); const {P,sideOver}=problems(sp);
   const blocking=['line1','botanical','origin'].filter(k=>P[k] && !(k==='line1' && /smaller than usual/.test(P[k])));
-  if(blocking.length||sideOver){ blocking.forEach(k=>$('f-'+k).dataset.touched='1'); render(); toast(sideOver?'The side panel text is too long. Shorten the Uses text.':'A few things need fixing first. They\'re marked in red.'); const first=blocking[0]?$('f-'+blocking[0]):$('f-uses'); first.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  if(blocking.length||sideOver){ blocking.forEach(k=>$('f-'+k).dataset.touched='1'); render(); toast(sideOver?'The side panel text is too long. Shorten the Uses, Ingredients or Directions text.':'A few things need fixing first. They\'re marked in red.'); const first=blocking[0]?$('f-'+blocking[0]):$('sideCard'); first.scrollIntoView({behavior:'smooth',block:'center'}); return; }
   go(5);
 };
 
@@ -915,13 +973,15 @@ $('n4').onclick=()=>{
 function renderChecklist(){
   const sp=spec(); const {L}=problems(sp); const ul=$('checklist'); ul.innerHTML='';
   const item=(cls,txt)=>{ const li=document.createElement('li'); li.className=cls; const i=document.createElement('span'); i.className='i'; i.textContent=cls==='ok'?'✓':cls==='no'?'!':'–'; const s=document.createElement('span'); s.textContent=txt; li.append(i,s); ul.appendChild(li); };
-  item('ok',`${[sp.line1,sp.line2].filter(Boolean).join(' ')} · ${sp.size} · ${st.kind==='single'?'single oil':'formula'}`);
-  item('ok','Locked layout: same logo, fonts and side panel as every label');
+  item('ok',`${[sp.line1,sp.line2].filter(Boolean).join(' ')} · ${sp.size} · ${kindName(st.kind).toLowerCase()}`);
+  item('ok', st.kind==='honey' ? 'Locked layout: same logo, fonts and barcode as the oil labels, without the side panel' : 'Locked layout: same logo, fonts and side panel as every label');
   if(sp.upc) item('ok',`Barcode ${sp.upc} from the UPC list, check digit OK`); else item('na','No barcode on this label');
   if(L.center.shrunk) item('no','The name prints a little smaller than usual because it is long');
   { const bt=st.kind==='single'?botFor(st.title):null; if(bt && bt[1]==='confirm' && sp.botanical===bt[0]) item('no','Botanical name is marked “confirm” on the Master Product List. '+bt[2]); }
-  if(L.side.mode==='small') item('na','Side panel uses the smaller text size, because this label has Uses text');
-  if(/\b(treat|treats|cure|cures|prevent|prevents|heal|heals)\b/i.test(sp.uses)) item('no','The Uses text says treats, cures, prevents or heals. Make sure you\'re OK with that wording.');
+  if(L.side.mode==='small') item('na','Side panel uses the smaller text size, because it has more text than usual');
+  if(sp.dirs) item('no','Directions changed from the standard wording. Proofread them.');
+  if(st.kind==='formula'){ const ig=ingrFor(st.title); item(sp.ingr?'ok':'no', sp.ingr?(ig&&sp.ingr===ig[0]?'Ingredients from the Master Product List, printed on the side panel':'Ingredients printed on the side panel (typed or changed)'):'No ingredients on this formula'); if(ig&&ig[1]==='confirm'&&sp.ingr===ig[0]) item('no','Ingredients: '+ig[2]); }
+  if(/\b(treat|treats|cure|cures|prevent|prevents|heal|heals)\b/i.test(sp.uses+' '+sp.dirs)) item('no','The Uses or Directions text says treats, cures, prevents or heals. Make sure you\'re OK with that wording.');
   item('ok','Paper: OnlineLabels OL875, 30 per sheet');
 }
 function setSavedChip(ok, text){ const c=$('savedChip'); c.className='saved-chip'+(ok?'':' err'); c.textContent=(ok?'✓ ':'')+text; }
@@ -930,9 +990,9 @@ async function saveCurrent(){
   let existing = st.editingId ? Archive.recs.get(st.editingId) : findSaved(st.title, st.size);
   let id = existing ? existing.id : makeId(st.size, st.title, sp.line1, sp.line2);
   if(!existing && Archive.recs.has(id)) existing = Archive.recs.get(id);
-  const rec={kind:st.kind, size:st.size, title:st.title||null, line1:sp.line1, line2:sp.line2, botanical:sp.botanical, origin:sp.origin, oDist:$('oDist').value.trim(), oRegion:$('oRegion').value.trim(), oCountry:$('oCountry').value.trim(), uses:sp.uses, eo:sp.eo, upc:sp.upc||'', nameSize:sp.nameSize==null?null:sp.nameSize,
+  const rec={kind:st.kind, size:st.size, title:st.title||null, line1:sp.line1, line2:sp.line2, botanical:sp.botanical, origin:sp.origin, oDist:$('oDist').value.trim(), oRegion:$('oRegion').value.trim(), oCountry:$('oCountry').value.trim(), hlayout:sp.hlayout||null, uses:sp.uses, ingr:sp.ingr, dirs:sp.dirs, eo:sp.eo, upc:sp.upc||'', nameSize:sp.nameSize==null?null:sp.nameSize,
     createdAt:(existing&&existing.createdAt)||now, updatedAt:now, printedAt:(existing&&existing.printedAt)||null};
-  if(existing && ['kind','size','title',...FIELDS,'origin','upc','nameSize'].every(k=>(existing[k]||'')===(rec[k]||''))){ st.editingId=existing.id; setSavedChip(true,'Saved in Saved labels'); return; }
+  if(existing && ['kind','size','title',...FIELDS,'origin','upc','nameSize','hlayout'].every(k=>(existing[k]||'')===(rec[k]||''))){ st.editingId=existing.id; setSavedChip(true,'Saved in Saved labels'); return; }
   if(Archive.mode==='loading'){ setSavedChip(false,'Saved labels are still loading. It will be saved when you download.'); return; }
   try{ await Archive.put(id, rec); st.editingId=id; setSavedChip(true, existing?'Updated in Saved labels':'Saved to Saved labels'); }
   catch(e){ setSavedChip(false, saveErrorText(e)); }
@@ -959,7 +1019,7 @@ async function download(mode, btn, sp, recId){
 $('dlSheet').onclick=()=>download('sheet',$('dlSheet'),spec());
 $('dlSingle').onclick=()=>download('single',$('dlSingle'),spec());
 function newLabel(){ Object.assign(st,{kind:null,size:null,title:null,upc:'',upcState:null,badCode:null,editingId:null,nameSize:null}); lastPrefill=null; document.querySelectorAll('.tile').forEach(t=>t.classList.remove('sel')); $('pickStatus').innerHTML=''; FIELDS.forEach(f=>{$(f).value=''; { const w=$('f-'+f); if(w) delete w.dataset.touched; } delete $('f-origin').dataset.touched;}); go('method'); }
-$('again').onclick=newLabel; $('newBtn').onclick=newLabel; $('goNew').onclick=newLabel; $('mType').onclick=()=>go('ptype'); $('ptOil').onclick=()=>go(1);
+$('again').onclick=newLabel; $('newBtn').onclick=newLabel; $('goNew').onclick=newLabel; $('mType').onclick=()=>go('ptype'); $('ptOil').onclick=()=>go(1); $('ptHoney').onclick=()=>{ if(st.kind!=='honey'){ st.title=null; st.upc=''; st.upcState=null; st.size=null; st.nameSize=null; $('pickStatus').innerHTML=''; } st.kind='honey'; go(2); };
 $('goLib').onclick=()=>go('lib'); $('libBtn').onclick=()=>go('lib'); $('homeLogo').onclick=()=>go('home');
 
 /* ================= home + library ================= */
@@ -972,7 +1032,7 @@ function labelCard(r){
   const nm=document.createElement('div'); nm.className='nm'; nm.textContent=displayName(r);
   const sm=document.createElement('div'); sm.className='sm';
   const p1=document.createElement('span'); p1.className='pill'; p1.textContent=r.size; sm.appendChild(p1);
-  const p2=document.createElement('span'); p2.className='pill'; p2.textContent=r.kind==='formula'?'Formula':'Single oil'; sm.appendChild(p2);
+  const p2=document.createElement('span'); p2.className='pill'; p2.textContent=kindName(r.kind); sm.appendChild(p2);
   if(u.state!=='ok'){ const p3=document.createElement('span'); p3.className='pill nobc'; p3.textContent='No barcode'; sm.appendChild(p3); }
   const d=document.createElement('span'); d.textContent=r.printedAt?('Printed '+niceDate(r.printedAt)):('Saved '+niceDate(r.updatedAt)); sm.appendChild(d);
   meta.append(nm,sm); b.append(th,meta); b.onclick=()=>openSaved(r.id); return b;
@@ -1010,7 +1070,7 @@ function renderLib(){
   const list=Archive.list().filter(r=>{
     if(libFilter==='lotion') return false;
     if(libFilter==='5ml'||libFilter==='15ml'){ if(r.size!==libFilter) return false; }
-    if(libFilter==='single'||libFilter==='formula'){ if(r.kind!==libFilter) return false; }
+    if(libFilter==='single'||libFilter==='formula'||libFilter==='honey'){ if(r.kind!==libFilter) return false; }
     if(q && !norm([displayName(r), r.title, r.botanical, r.origin].join(' ')).includes(q)) return false;
     return true; });
   const where=$('whereNote'), wt=$('whereTxt');
@@ -1035,10 +1095,10 @@ function openSaved(id){
   const u=recUpc(r); const sp=recSpec(r, u.state==='ok'?u.upc:'');
   drawLabelSvg($('viewSvg'), sp, false);
   $('viewName').textContent=displayName(r);
-  $('viewMeta').textContent=[r.size, r.kind==='formula'?'Formula':'Single oil', u.state==='ok'?('UPC '+u.upc):'No barcode', r.printedAt?('Last printed '+niceDate(r.printedAt)):('Saved '+niceDate(r.updatedAt))].join(' · ');
+  $('viewMeta').textContent=[r.size, kindName(r.kind), u.state==='ok'?('UPC '+u.upc):'No barcode', r.printedAt?('Last printed '+niceDate(r.printedAt)):('Saved '+niceDate(r.updatedAt))].join(' · ');
   const vs=$('viewStatus'); vs.innerHTML='';
   const LL=layoutLabel(sp); const bad=!LL.side.fits || !LL.center.fits;
-  if(bad) vs.appendChild(statusBox('bad','This label needs a quick fix', !LL.side.fits ? 'The Uses text is too long for the label template. Tap “Edit this label” and shorten it.' : 'There\'s too much text in the middle for the label template. Tap “Edit this label” and put the name on one line, or leave out the origin.'));
+  if(bad) vs.appendChild(statusBox('bad','This label needs a quick fix', !LL.side.fits ? 'The side panel text is too long for the label template. Tap “Edit this label” and shorten it.' : 'There\'s too much text in the middle for the label template. Tap “Edit this label” and put the name on one line, or leave out the origin.'));
   $('vSheet').disabled=bad; $('vSingle').disabled=bad;
   if(r.title && u.state==='ok' && r.upc && r.upc!==u.upc) vs.appendChild(statusBox('warn','The UPC list changed',`This label was saved with ${r.upc}. The UPC list now says ${u.upc}, so the new number is used.`));
   else if(r.title && u.state!=='ok') vs.appendChild(statusBox('bad','No barcode right now', u.state==='invalid' ? 'The number for this product on the UPC list fails its check digit, so it prints without a barcode until that\'s fixed.' : 'This product no longer has exactly one number on the UPC list, so it prints without a barcode until the list is fixed.'));
@@ -1050,7 +1110,7 @@ function openSaved(id){
 $('viewBack').onclick=()=>go('lib');
 function editSaved(id){
   const r=Archive.recs.get(id); if(!r) return;
-  st.kind=r.kind||'single'; st.size=r.size; st.title=r.title||null; st.editingId=id; st.nameSize=typeof r.nameSize==='number'?r.nameSize:null;
+  st.kind=r.kind||'single'; st.hlayout=r.hlayout||HONEY_LAYOUT; st.size=r.size; st.title=r.title||null; st.editingId=id; st.nameSize=typeof r.nameSize==='number'?r.nameSize:null;
   if(r.title){ const u=lookupUpc(r.title,r.size); st.upcState=u.state==='gone'?'multi':u.state; st.upc=u.upc||''; st.badCode=u.bad||null; }
   else { st.upcState='none'; st.upc=''; }
   document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('sel',x.dataset.kind===st.kind));
@@ -1077,9 +1137,10 @@ $('restoreFile').onchange=async e=>{
   let n=0;
   for(const x of arr){
     if(!x || typeof x!=='object') continue;
-    if(!['5ml','15ml'].includes(x.size) || !['single','formula'].includes(x.kind) || typeof x.line1!=='string' || !x.line1) continue;
+    if(!['5ml','15ml','1oz','2oz','4oz','6oz'].includes(x.size) || !['single','formula','honey'].includes(x.kind) || typeof x.line1!=='string' || !x.line1) continue;
     const rec={kind:x.kind,size:x.size,title:typeof x.title==='string'?x.title:null};
     FIELDS.forEach(k=>rec[k]=typeof x[k]==='string'?x[k].slice(0,600):'');
+    rec.hlayout = x.hlayout==='oil'||x.hlayout==='center' ? x.hlayout : null;
     rec.nameSize = typeof x.nameSize==='number' && x.nameSize>0 && x.nameSize<40 ? x.nameSize : null;
     rec.origin = typeof x.origin==='string' ? x.origin.slice(0,200) : ['oDist','oRegion','oCountry'].map(k=>rec[k]).filter(Boolean).join(', ');
     rec.upc=typeof x.upc==='string'?x.upc.replace(/\D/g,'').slice(0,12):'';
