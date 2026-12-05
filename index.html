@@ -94,6 +94,13 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
 .sizer{display:flex;align-items:center;gap:12px}
 .sizer input[type=range]{flex:1;accent-color:var(--accent);height:28px}
 .sizer .a-small{font-size:12px;color:var(--ink-3)}.sizer .a-big{font-size:20px;color:var(--ink-3)}
+.seg-pills{display:flex;gap:10px;flex-wrap:wrap}
+.seg-pills button{border:1.5px solid var(--line-2);background:var(--surface);border-radius:14px;padding:14px 26px;font-size:17px;font-family:var(--serif);cursor:pointer}
+.seg-pills button.sel{border-color:var(--accent);background:var(--accent-soft)}
+.seg-pills button.off{opacity:.45;cursor:not-allowed;border-style:dashed}
+#lotProducts .tile.soon{padding-top:48px}
+.fixed-prev{background:radial-gradient(ellipse at center,#fcfbf8 0%,#e9e3d6 100%);border-radius:18px;padding:26px;text-align:center}
+.fixed-prev img{max-width:100%;height:auto;border-radius:6px;box-shadow:0 10px 24px rgba(28,26,22,.16);background:#fff}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 @media (max-width:600px){.grid3{grid-template-columns:1fr}}
 @media (max-width:600px){.grid2{grid-template-columns:1fr}}
@@ -292,9 +299,22 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
       <div class="tile soon"><span class="tag">Template coming</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">Honey</div><div class="d">1oz, 2oz and 4oz. Same small label as the oils.</div></div>
       <div class="tile soon"><span class="tag">Template coming</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">Moisturizer</div><div class="d">1oz, 2oz and 4oz. Same small label as the oils.</div></div>
       <div class="tile soon"><span class="tag">Template coming</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h6v13H9z"/><path d="M11 8V5h2v3M13 5h3"/></svg></div><div class="t">Hydrosol</div><div class="d">6" × 2" label.</div></div>
-      <div class="tile soon"><span class="tag">Template coming</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h8v11H8z"/><path d="M12 10V6M10 6h5l1 1"/></svg></div><div class="t">Lotion</div><div class="d">1oz, 2oz or 4oz. Each size has its own label.</div></div>
+      <button class="tile" id="ptLotion"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h8v11H8z"/><path d="M12 10V6M10 6h5l1 1"/></svg></div><div class="t">Lotion</div><div class="d">P*!N-Less, P*!N-Less Extra Strength and Facial Rejuvenation. 1oz, 2oz or 4oz.</div></button>
     </div>
     <div class="nav"><button class="btn ghost" data-back="method">Back</button><span></span></div>
+  </section>
+
+  <!-- LOTION (finished designs) -->
+  <section class="screen" data-s="lotion">
+    <h1>Lotion labels</h1>
+    <p class="lede">These are finished designs. Pick the lotion and the bottle size, then download the print sheet.</p>
+    <div class="tiles" id="lotProducts"></div>
+    <div id="lotSizeWrap" class="hidden" style="margin-top:22px">
+      <h3 style="margin:0 0 10px;font-size:15px">Bottle size</h3>
+      <div class="seg-pills" id="lotSizes"></div>
+    </div>
+    <div id="lotResult" style="margin-top:22px"></div>
+    <div class="nav"><button class="btn ghost" data-back="ptype">Back</button><span></span></div>
   </section>
 
   <!-- 1 -->
@@ -741,6 +761,7 @@ function go(n){
   $('libBtn').textContent='Find a label';
   renderSteps(); window.scrollTo({top:0,behavior:'smooth'}); $('toast').classList.remove('on');
   if(n==='home') renderHome();
+  if(n==='lotion') renderLotion();
   if(n==='lib') renderLib();
   if(n===3){ $('q').value=st.title||''; search(); if(st.upcState) showPick(); setTimeout(()=>$('q').focus(),60); }
   if(n===4) enterDetails();
@@ -1062,6 +1083,47 @@ $('restoreFile').onchange=async e=>{
   toast(n?`Restored ${n} label${n===1?'':'s'}.`:'No labels found in that backup.');
 };
 
+/* ================= finished designs (lotions) ================= */
+const FIXED_LOTIONS = [
+  {id:'painless', name:'P*!N-Less Lotion', d:'Regular strength', sizes:{}},
+  {id:'painless-es', name:'P*!N-Less Lotion Extra Strength', d:'Extra Strength', sizes:{
+    '1oz':{file:'labels/lotion/painless-lotion-extra-strength-1oz.pdf', img:'labels/lotion/painless-lotion-extra-strength-1oz.png', sheet:'OnlineLabels OL250WJ · 4" × 1.5" · 12 per sheet', upc:'810043583251'},
+    '2oz':{file:'labels/lotion/painless-lotion-extra-strength-2oz.pdf', img:'labels/lotion/painless-lotion-extra-strength-2oz.png', sheet:'OnlineLabels OL700WJ · 4" × 1.75" · 12 per sheet', upc:'810043583268'},
+    '4oz':{file:'labels/lotion/painless-lotion-extra-strength-4oz.pdf', img:'labels/lotion/painless-lotion-extra-strength-4oz.png', sheet:'OnlineLabels OL2097WJ · 6" × 2" · 5 per sheet', upc:'810043583275'} }},
+  {id:'facial', name:'Facial Rejuvenation', d:'Facial Rejuvenation Moisturizer', sizes:{}}
+];
+const LOT = {prod:null, size:null};
+function renderLotion(){
+  const box=$('lotProducts'); box.innerHTML='';
+  FIXED_LOTIONS.forEach(p=>{
+    const ready=Object.keys(p.sizes).length>0;
+    const b=document.createElement(ready?'button':'div'); b.className='tile'+(ready?'':' soon')+(LOT.prod===p.id?' sel':'');
+    if(!ready){ const tg=document.createElement('span'); tg.className='tag'; tg.textContent='Label coming'; b.appendChild(tg); }
+    const tt=document.createElement('div'); tt.className='t'; tt.textContent=p.name; const dd=document.createElement('div'); dd.className='d'; dd.textContent=ready?Object.keys(p.sizes).join(' · '):'Send the finished PDFs to switch this on.';
+    b.append(tt,dd); if(ready) b.onclick=()=>{ LOT.prod=p.id; LOT.size=null; renderLotion(); };
+    box.appendChild(b);
+  });
+  const p=FIXED_LOTIONS.find(x=>x.id===LOT.prod);
+  $('lotSizeWrap').classList.toggle('hidden',!p);
+  const sz=$('lotSizes'); sz.innerHTML='';
+  if(p) ['1oz','2oz','4oz'].forEach(s=>{ const b=document.createElement('button'); b.textContent=s; const ok=!!p.sizes[s]; if(!ok) b.className='off'; if(LOT.size===s) b.className='sel'; if(ok) b.onclick=()=>{ LOT.size=s; renderLotion(); }; sz.appendChild(b); });
+  const res=$('lotResult'); res.innerHTML='';
+  const it=p&&LOT.size?p.sizes[LOT.size]:null;
+  if(!it) return;
+  const card=document.createElement('div'); card.className='card';
+  const pv=document.createElement('div'); pv.className='fixed-prev'; const im=document.createElement('img'); im.alt=p.name+' '+LOT.size; im.src=it.img; pv.appendChild(im);
+  const ul=document.createElement('ul'); ul.className='checklist'; ul.style.marginTop='18px';
+  [[p.name+' · '+LOT.size,'ok'],['Paper: '+it.sheet,'ok'],['Barcode '+it.upc+' (matches the UPC list)','ok'],['Finished design. Prints exactly as approved.','ok']].forEach(([txt,c])=>{ const li=document.createElement('li'); li.className=c; const i=document.createElement('span'); i.className='i'; i.textContent='✓'; const s=document.createElement('span'); s.textContent=txt; li.append(i,s); ul.appendChild(li); });
+  const btn=document.createElement('button'); btn.className='btn accent wide'; const sp=document.createElement('span'); sp.textContent='Download print sheet (PDF)'; btn.appendChild(sp);
+  btn.onclick=async()=>{ btn.disabled=true; const old=sp.textContent; sp.textContent='Getting the PDF…';
+    try{ const r=await fetch(it.file); if(!r.ok) throw new Error(r.status); const blob=await r.blob(); await saveFile(it.file.split('/').pop(), blob, 'Downloaded. Print at 100% on '+it.sheet.split(' · ')[0]+'.'); }
+    catch(e){ toast('This label sheet only downloads from the website. Open establishgrowth.github.io/melissas-label-studio'); }
+    btn.disabled=false; sp.textContent=old; };
+  const tips=document.createElement('div'); tips.className='tips';
+  [['1','Open the PDF and print at 100% or “Actual size”. Never “Fit to page.”'],['2','Print one test on plain paper first and hold it against a label sheet.'],['3','Load the '+it.sheet.split(' · ')[0]+' sheet and print. Inkjet printers only.']].forEach(([n,txt])=>{ const r=document.createElement('div'); r.className='row'; const a=document.createElement('span'); a.className='num'; a.textContent=n; const b=document.createElement('span'); b.textContent=txt; r.append(a,b); tips.appendChild(r); });
+  card.append(pv,ul,btn,tips); res.appendChild(card);
+}
+$('ptLotion').onclick=()=>{ LOT.prod=null; LOT.size=null; go('lotion'); };
 function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2800); }
 Archive.on(()=>{ if(st.step==='home') renderHome(); if(st.step==='lib') renderLib(); if(st.step===3 && st.upcState) showPick(); });
 renderSteps(); render(); renderHome(); Archive.init();
