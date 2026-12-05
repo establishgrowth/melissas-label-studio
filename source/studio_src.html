@@ -109,6 +109,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
 .f .msg{font-size:12.5px;margin-top:6px;color:var(--accent);display:none}
 .f.err .msg{display:block}
 .f.note .msg{display:block;color:var(--ink-3)}
+.help.warnnote{color:var(--warn);background:var(--warn-soft);padding:6px 10px;border-radius:8px}
 .meter{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:var(--ink-2)}
 .meter .track{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
 .meter .fill{height:100%;background:var(--ok);border-radius:6px;transition:width .2s,background .2s}
@@ -367,7 +368,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
       <div class="f hidden" id="f-nsize"><label>Name size <span class="opt" id="nsizeVal">Best fit</span></label>
         <div class="sizer"><span class="a-small">A</span><input type="range" id="nsize" min="7" max="15" step="0.1"><span class="a-big">A</span><button class="btn sm" id="nsizeAuto" type="button">Best fit</button></div>
         <div class="help">Slide to make the name smaller or bigger. It always stays inside the label.</div></div>
-      <div class="f italic" id="f-botanical"><label id="botLabel">Botanical name</label><input id="botanical" autocomplete="off" placeholder="e.g. Elettaria cardamomum"><div class="help" id="botHelp">The Latin name. First word capitalized, second lowercase. Prints in italics.</div><div class="msg" id="m-botanical"></div></div>
+      <div class="f italic" id="f-botanical"><label id="botLabel">Botanical name</label><input id="botanical" autocomplete="off" placeholder="e.g. Elettaria cardamomum"><div class="help" id="botSrc"></div><div class="help" id="botHelp">The Latin name. First word capitalized, second lowercase. Prints in italics.</div><div class="msg" id="m-botanical"></div></div>
       <div class="f" id="f-origin"><label>Where it's from <span class="opt">optional</span></label>
         <div class="grid3">
           <div><input id="oDist" autocomplete="off" placeholder="Distiller, e.g. SAPAD"></div>
@@ -488,7 +489,7 @@ const C = {
   GAP_EO:1.6, GAP_SAFETY:2.35, GAP_USES:1.6, SIDE_BOTTOM:68, SIDE_AVAIL:65,
   // center column
   CX:103.44, LOGO_BOTTOM:40.53, NAME:9.68, NAME_MIN:6.0, NAME_MAX_W:77, NAME_ASC:0.879, NAME_LEAD:0.98,
-  BOT:4.74, BOT_GAP:5.93, ORIGIN:4.5, ORIGIN_GAP:5.0, SIZE:6.0, SIZE_BASE:67.2, CENTER_LAST:61.0,   // size line pinned near the bottom (Dec 2026)
+  BOT:4.74, BOT_MIN:3.6, BOT_GAP:5.93, BOT_W:77, ORIGIN:4.5, ORIGIN_GAP:5.0, SIZE:6.0, SIZE_BASE:67.2, CENTER_LAST:61.0,   // size line pinned near the bottom (Dec 2026)
   // formula labels: one big name, 1-2 lines, centered between the logo and the size line
   F_TOP:43.2, F_BOTTOM:58.4, F_MAX_W:77, F_MIN:7, F_CAP:15, CAP_K:0.74, F_LEAD:1.08,
   // barcode (unchanged)
@@ -529,6 +530,8 @@ function sideLayout(spec){
   const first=(C.LABEL_H-sm.height)/2+C.SIDE_SMALL*0.8;
   return Object.assign(sm,{first,fits:sm.height<=C.SIDE_AVAIL,mode:'small',avail:C.SIDE_AVAIL});
 }
+/* long botanical names shrink to fit one line (never below BOT_MIN) */
+function botSize(spec){ const w=textWidth('obl',spec.botanical||'',1); return w? Math.max(C.BOT_MIN, Math.min(C.BOT, Math.floor(C.BOT_W/w*100)/100)) : C.BOT; }
 function centerLayout(spec){
   const names=[spec.line1,spec.line2].filter(Boolean);
   const maxW=names.length?Math.max(...names.map(t=>textWidth('book',t,1))):0;
@@ -587,7 +590,7 @@ function layoutLabel(spec){
   let base=C.LOGO_BOTTOM+C.NAME_ASC*ns;
   Z.names.forEach((t,i)=>{ if(i) base+=C.NAME_LEAD*ns; centered(t,'book',ns,base); });
   let gap=C.BOT_GAP;
-  if(spec.botanical){ base+=gap; centered(spec.botanical,'obl',C.BOT,base); gap=C.ORIGIN_GAP; }
+  if(spec.botanical){ base+=gap; centered(spec.botanical,'obl',botSize(spec),base); gap=C.ORIGIN_GAP; }
   if(spec.origin){ base+=gap; centered(spec.origin,'book',C.ORIGIN,base); }
   centered(spec.size,'book',C.SIZE,C.SIZE_BASE);
   barcodeOps(ops,spec);
@@ -633,6 +636,9 @@ const st = {step:'home', kind:null, size:null, title:null, upc:'', upcState:null
 /* Formulas on the UPC sheet (everything else is a single oil). Edit this list to reclassify a product. */
 const FORMULAS = new Set(['Acne Amplified','Acne Solution','Addiction Solution','Breathe Easy','Cold Sore Formula','Compound Help','Diffuser Blend Formula No. 22','Diffuser Blend Formula No. 55','Dry Brush Formula','Earache Formula','Eczema Relief','Facial Rejuvenation Serum','Hair & Scalp Formula','Happy Mouth Drops','Herp Aid','Menstrual Cramp Relief','Purification & Immune Formula','Scar Solution','Sinus & Allergy Relief','Sleep Formula','Stress Relief','Teething Formula','Wart Formula','Yeast Balance']);
 const kindOf = title => FORMULAS.has(title) ? 'formula' : 'single';
+/* Genus & species from "Melissa's Botanicals — Master Product List" (Oct 21 2026). [name, ok|confirm, note] */
+const BOTANICALS = {"Anise": ["Pimpinella anisum", "ok", ""], "Basil ct Linalol": ["Ocimum basilicum ct linalool", "ok", ""], "Bergamot": ["Citrus bergamia", "ok", ""], "Cardamom": ["Elettaria cardamomum", "ok", ""], "Carrot Seed": ["Daucus carota", "ok", ""], "Cedar, Atlas": ["Cedrus atlantica", "ok", ""], "Chamomile, German": ["Matricaria chamomilla", "ok", ""], "Chamomile, Moroccan Blue": ["Tanacetum annuum", "ok", ""], "Chamomile, Roman": ["Chamaemelum nobile", "ok", ""], "Cinnamon, Bark": ["Cinnamomum verum", "ok", ""], "Cinnamon, Leaf": ["Cinnamomum verum", "ok", ""], "Cistus": ["Cistus ladanifer", "ok", ""], "Clary Sage": ["Salvia sclarea", "ok", ""], "Clove Bud": ["Syzygium aromaticum", "ok", ""], "Cocoa in Jojoba": ["Theobroma cacao in Simmondsia chinensis", "confirm", "The list says: extract in jojoba, label that way."], "Coffee": ["Coffea canephora", "confirm", "The list says: confirm Coffea canephora (robusta) vs C. arabica on the COA."], "Cypress": ["Cupressus sempervirens", "ok", ""], "Eucalyptus Citriodora": ["Corymbia citriodora", "ok", ""], "Eucalyptus Globulus": ["Eucalyptus globulus", "ok", ""], "Eucalyptus Radiata": ["Eucalyptus radiata", "ok", ""], "Fir, Balsam": ["Abies balsamea", "ok", ""], "Fir, Douglas": ["Pseudotsuga menziesii", "ok", ""], "Fir, Silver": ["Abies alba", "ok", ""], "Frankincense": ["Boswellia carterii", "confirm", "The list says: confirm the species on the COA (B. carterii, sacra or frereana)."], "Frankincense & Lavender Co-Distillation": ["Boswellia carterii + Lavandula angustifolia", "confirm", "The list says: confirm the Frankincense species on the COA."], "French Lavender": ["Lavandula angustifolia", "ok", ""], "French Peppermint": ["Mentha × piperita", "ok", ""], "Geranium, Rose": ["Pelargonium graveolens", "confirm", "The list says: confirm P. graveolens or P. × asperum."], "Ginger, Fresh": ["Zingiber officinale", "ok", ""], "Grapefruit": ["Citrus × paradisi", "ok", ""], "Helichrysum": ["Helichrysum italicum", "ok", ""], "Inula": ["Inula graveolens", "ok", ""], "Jasmine Grandiflorum": ["Jasminum grandiflorum", "ok", ""], "Jasmine Sambac": ["Jasminum sambac", "ok", ""], "Lavender Absolute": ["Lavandula angustifolia", "ok", ""], "Lavender, Reserve": ["Lavandula angustifolia", "ok", ""], "Lemon": ["Citrus limon", "ok", ""], "Lemon Verbena": ["Aloysia citriodora", "ok", ""], "Lemongrass": ["Cymbopogon flexuosus", "confirm", "The list says: confirm C. flexuosus or C. citratus."], "Lime, Sweet": ["Citrus limetta", "confirm", "The list says: confirm. The website says C. aurantiifolia (key lime)."], "Mandarin, Green": ["Citrus reticulata", "ok", ""], "Marjoram, Sweet": ["Origanum majorana", "ok", ""], "Melissa (Lemon Balm)": ["Melissa officinalis", "ok", ""], "Mugwort": ["Artemisia vulgaris", "confirm", "The list says: confirm. The website says Artemisia herba-alba (white wormwood)."], "Myrrh": ["Commiphora myrrha", "ok", ""], "Neroli": ["Citrus × aurantium", "ok", ""], "Niaouli/MQV": ["Melaleuca quinquenervia", "ok", ""], "Orange": ["Citrus sinensis", "ok", ""], "Oregano": ["Origanum vulgare", "confirm", "The list says: confirm O. vulgare or O. compactum."], "Palmarosa": ["Cymbopogon martinii", "ok", ""], "Patchouli": ["Pogostemon cablin", "ok", ""], "Petitgrain": ["Citrus × aurantium", "ok", ""], "Pine, Wild Scotch": ["Pinus sylvestris", "ok", ""], "Ravintsara": ["Cinnamomum camphora ct 1,8-cineole", "ok", ""], "Rose Absolute": ["Rosa damascena", "confirm", "The list says: confirm R. damascena or R. centifolia."], "Rose Otto": ["Rosa damascena", "ok", ""], "Rose, White": ["Rosa alba", "ok", ""], "Rosemary ct 1,8 Cineole": ["Salvia rosmarinus ct 1,8-cineole", "ok", ""], "Rosemary ct Verbenone": ["Salvia rosmarinus ct verbenone", "ok", ""], "Sage": ["Salvia officinalis", "ok", ""], "Sandalwood, Australian": ["Santalum spicatum", "ok", ""], "Spearmint": ["Mentha spicata", "ok", ""], "Spikenard": ["Nardostachys jatamansi", "ok", ""], "Spruce, Black": ["Picea mariana", "ok", ""], "Tea Tree": ["Melaleuca alternifolia", "ok", ""], "Thuja": ["Thuja occidentalis", "ok", ""], "Thyme ct Linalol": ["Thymus vulgaris ct linalool", "ok", ""], "Thyme ct Verbenone": ["Thymus vulgaris ct thymol", "confirm", "The list says: the UPC sheet says Verbenone but the website sells Thymol. Confirm which oil this is."], "Vetiver": ["Chrysopogon zizanioides", "ok", ""], "Wintergreen": ["Gaultheria fragrantissima", "confirm", "The list says: confirm G. fragrantissima or G. procumbens."], "Yarrow": ["Achillea millefolium", "ok", ""], "Ylang Ylang, Extra": ["Cananga odorata", "ok", ""], "Frankincense Hydrosol": ["Boswellia carterii", "ok", ""], "Geranium, Rose Hydrosol": ["Pelargonium graveolens", "ok", ""], "H2Rose": ["Rosa damascena + Rosa alba", "ok", ""], "Helichrysum Hydrosol": ["Helichrysum italicum", "ok", ""], "Lavender Hydrosol": ["Lavandula angustifolia", "ok", ""], "Neroli Hydrosol": ["Citrus × aurantium", "ok", ""], "Rose Otto Hydrosol": ["Rosa damascena", "ok", ""], "Rose, White Hydrosol": ["Rosa alba", "ok", ""]};
+const botFor = title => { if(!title) return null; const k=Object.keys(BOTANICALS).find(x=>x.toLowerCase()===String(title).toLowerCase()); return k?BOTANICALS[k]:null; };
 const $ = id => document.getElementById(id);
 let ls=null; try{ ls=window.localStorage; ls.setItem('mb_t','1'); ls.removeItem('mb_t'); }catch(e){ ls=null; }
 const FIELDS=['line1','line2','botanical','oDist','oRegion','oCountry','uses','eo'];
@@ -795,7 +801,7 @@ function enterDetails(){
     if(!rec){ rec=findSaved(st.title, st.size); if(rec) st.editingId=rec.id; }
     FIELDS.forEach(f=>{ $(f).value=''; { const w=$('f-'+f); if(w) delete w.dataset.touched; } delete $('f-origin').dataset.touched; });
     if(rec){ FIELDS.forEach(f=>{ if(typeof rec[f]==='string') $(f).value=rec[f]; }); if(!ORIGIN_PARTS.some(k=>rec[k]) && rec.origin){ splitOrigin(rec.origin).forEach((v,i)=>$(ORIGIN_PARTS[i]).value=v); } }
-    else if(st.title){ if(st.kind==='formula'){ $('line1').value=st.title; } else { const [a,b]=splitName(titleToName(st.title)); $('line1').value=a; $('line2').value=b; } }
+    else if(st.title){ if(st.kind==='formula'){ $('line1').value=st.title; } else { const [a,b]=splitName(titleToName(st.title)); $('line1').value=a; $('line2').value=b; const bt=botFor(st.title); if(bt) $('botanical').value=bt[0]; } }
     st.nameSize = rec && typeof rec.nameSize==='number' ? rec.nameSize : null;
     $('remember').classList.toggle('on',!!rec);
   }
@@ -816,7 +822,7 @@ function problems(sp){
   if(sp.kind==='formula'){ if(sp.line1 && !L.center.fits) P.line1='This name is too long for the label. Shorten it.'; return {P, L, sideOver:!L.side.fits}; }
   if(sp.line1 && !L.center.fits) P.line1 = sp.line2 ? 'Too much text in the middle of the label. Put the name on one line, or leave out the origin.' : 'This name is too long for the label. Shorten it.';
   else if(sp.line1 && L.center.shrunk) P.line1='Long name: it prints a little smaller than usual so it fits.';
-  if(sp.botanical && textWidth('obl',sp.botanical,C.BOT)>C.NAME_MAX_W+4) P.botanical='This is too wide for the label. Shorten it.';
+  if(sp.botanical && textWidth('obl',sp.botanical,C.BOT_MIN)>C.BOT_W+1) P.botanical='This is too long for the label. Shorten it.';
   if(st.kind==='single' && !sp.botanical) P.botanical='Type the botanical name. It isn\'t filled in automatically so it\'s never guessed.';
   if(sp.origin && textWidth('book',sp.origin,C.ORIGIN)>C.NAME_MAX_W+4) P.origin='This is too wide for the label. Shorten one of the three parts.';
   return {P, L, sideOver:!L.side.fits};
@@ -853,11 +859,18 @@ function render(){
   $('fupc').textContent = st.upcState==='ok'?st.upc:st.upcState?'None':'—';
   if(st.step===4){
     ['line1','line2','botanical','origin'].forEach(k=>{ const f=$('f-'+k); const msg=$('m-'+k); const isNote = P[k] && /smaller than usual/.test(P[k]); const show = P[k] && !isNote && ($(k).value.trim()||f.dataset.touched); f.classList.toggle('err',!!show); f.classList.toggle('note',!!isNote); if(msg) msg.textContent=P[k]||''; });
-    renderMeter(L); renderSizer(L);
+    renderMeter(L); renderSizer(L); renderBotSrc();
   }
 }
 $('nsize').addEventListener('input',()=>{ st.nameSize=+$('nsize').value; $('remember').classList.remove('on'); render(); });
 $('nsizeAuto').onclick=()=>{ st.nameSize=null; render(); };
+function renderBotSrc(){
+  const el=$('botSrc'); const bt=st.kind==='single'?botFor(st.title):null; const v=$('botanical').value.trim();
+  el.className='help'; el.textContent='';
+  if(!bt) return;
+  if(v===bt[0]){ if(bt[1]==='confirm'){ el.className='help warnnote'; el.textContent='From the Master Product List, marked “confirm”. '+bt[2]+' Check it before printing.'; } else el.textContent='From the Master Product List.'; }
+  else if(v) el.textContent='The Master Product List says “'+bt[0]+'”.';
+}
 function renderSizer(L){
   if(st.kind!=='formula' || !L.center.formula) return;
   const F=L.center.formula; const r=$('nsize');
@@ -882,6 +895,7 @@ function renderChecklist(){
   item('ok','Locked layout: same logo, fonts and side panel as every label');
   if(sp.upc) item('ok',`Barcode ${sp.upc} from the UPC list, check digit OK`); else item('na','No barcode on this label');
   if(L.center.shrunk) item('no','The name prints a little smaller than usual because it is long');
+  { const bt=st.kind==='single'?botFor(st.title):null; if(bt && bt[1]==='confirm' && sp.botanical===bt[0]) item('no','Botanical name is marked “confirm” on the Master Product List. '+bt[2]); }
   if(L.side.mode==='small') item('na','Side panel uses the smaller text size, because this label has Uses text');
   if(/\b(treat|treats|cure|cures|prevent|prevents|heal|heals)\b/i.test(sp.uses)) item('no','The Uses text says treats, cures, prevents or heals. Make sure you\'re OK with that wording.');
   item('ok','Paper: OnlineLabels OL875, 30 per sheet');

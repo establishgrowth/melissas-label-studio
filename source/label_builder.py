@@ -65,6 +65,7 @@ LOGO_BOTTOM = 40.53                                # bottom of the drop in the l
 NAME_SIZE, NAME_MIN, NAME_MAX_W = 9.68, 6.0, 77.0
 NAME_ASC, NAME_LEAD = 0.879, 0.98                  # first name baseline = LOGO_BOTTOM + NAME_ASC*size
 BOTANICAL_SIZE, BOT_GAP = 4.74, 5.93
+BOT_MIN, BOT_W = 3.6, 77.0                       # long botanical names shrink to fit one line (not below 3.6)
 ORIGIN_SIZE, ORIGIN_GAP = 4.5, 5.0
 SIZE_SIZE, SIZE_BASE = 6.0, 67.2                   # size line pinned near the bottom (Dec 2026)
 # Formula labels: one big name (1-2 lines) centred between the logo and the size line; no botanical/origin.
@@ -373,7 +374,11 @@ def draw_label(page, ox, oy, spec, fonts, guide=False):
         centered(t, "book", ns, base)
     gap = BOT_GAP
     if spec.get("botanical"):
-        base += gap; centered(spec["botanical"], "obl", BOTANICAL_SIZE, base); gap = ORIGIN_GAP
+        base += gap
+        w = fonts.width("obl", spec["botanical"], 1)
+        bs = max(BOT_MIN, min(BOTANICAL_SIZE, int(BOT_W / w * 100) / 100)) if w else BOTANICAL_SIZE
+        centered(spec["botanical"], "obl", bs, base)
+        gap = ORIGIN_GAP
     if spec.get("origin"):
         base += gap; centered(spec["origin"], "book", ORIGIN_SIZE, base)
     centered(spec["size"], "book", SIZE_SIZE, SIZE_BASE)
