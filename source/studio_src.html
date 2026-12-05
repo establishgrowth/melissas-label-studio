@@ -978,17 +978,17 @@ function labelCard(r){
   meta.append(nm,sm); b.append(th,meta); b.onclick=()=>openSaved(r.id); return b;
 }
 function fixedItems(){
-  const out=[]; FIXED_LOTIONS.forEach(p=>['1oz','2oz','4oz'].forEach(s=>{ if(p.sizes[s]) out.push({p,s,it:p.sizes[s]}); })); return out;
+  return FIXED_LOTIONS.filter(p=>Object.keys(p.sizes).length).map(p=>{ const sizes=['1oz','2oz','4oz'].filter(s=>p.sizes[s]); return {p,sizes,it:p.sizes[sizes.includes('2oz')?'2oz':sizes[0]]}; });
 }
 function fixedCard(x){
   const b=document.createElement('button'); b.className='lc';
-  const th=document.createElement('div'); th.className='thumb'; const im=document.createElement('img'); im.alt=x.p.name+' '+x.s; im.loading='lazy'; im.src=x.it.img; th.appendChild(im);
+  const th=document.createElement('div'); th.className='thumb'; const im=document.createElement('img'); im.alt=x.p.name; im.loading='lazy'; im.src=x.it.img; th.appendChild(im);
   const meta=document.createElement('div'); meta.className='meta';
   const nm=document.createElement('div'); nm.className='nm'; nm.textContent=x.p.name;
   const sm=document.createElement('div'); sm.className='sm';
-  [[x.s,'pill'],['Lotion','pill'],['Finished design','pill fin']].forEach(([s,c])=>{ const q=document.createElement('span'); q.className=c; q.textContent=s; sm.appendChild(q); });
+  [[x.sizes.join(' · '),'pill'],['Lotion','pill'],['Finished design','pill fin']].forEach(([s,c])=>{ const q=document.createElement('span'); q.className=c; q.textContent=s; sm.appendChild(q); });
   meta.append(nm,sm); b.append(th,meta);
-  b.onclick=()=>{ LOT.prod=x.p.id; LOT.size=x.s; LOT.from='lib'; go('lotion'); };
+  b.onclick=()=>{ LOT.prod=x.p.id; LOT.size=null; LOT.from='lib'; go('lotion'); };
   return b;
 }
 function renderHome(){
@@ -1005,7 +1005,7 @@ function renderLib(){
   const q=norm($('libQ').value);
   const fixed=fixedItems().filter(x=>{
     if(libFilter!=='all' && libFilter!=='lotion') return false;
-    if(q && !norm([x.p.name, x.p.d, x.s, 'lotion'].join(' ')).includes(q)) return false;
+    if(q && !norm([x.p.name, x.p.d, x.sizes.join(' '), 'lotion pain'].join(' ')).includes(q)) return false;
     return true; });
   const list=Archive.list().filter(r=>{
     if(libFilter==='lotion') return false;
