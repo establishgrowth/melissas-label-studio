@@ -186,6 +186,10 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips.cats,.chips.sizes{width:100%}
+.chip .n{margin-left:6px;font-size:11px;opacity:.6}
+.lib-head{grid-column:1/-1;font-size:16px;font-weight:600;margin:14px 0 0}
+.lib-head:first-child{margin-top:0}
 .lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .lc{text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);padding:0;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s}
 .lc:hover{transform:translateY(-2px);border-color:var(--line-2)}
@@ -445,15 +449,11 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a947f" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="libQ" placeholder="Search saved labels" autocomplete="off">
       </div>
-      <div class="chips" id="libChips">
-        <button class="chip on" data-f="all">All</button>
-        <button class="chip" data-f="5ml">5ml</button>
-        <button class="chip" data-f="15ml">15ml</button>
-        <button class="chip" data-f="single">Singles</button>
-        <button class="chip" data-f="formula">Formulas</button>
-        <button class="chip" data-f="honey">Honey</button>
-        <button class="chip" data-f="lotion">Lotions</button>
-        <button class="chip" data-f="hydrosol">Hydrosols</button>
+      <div class="chips cats" id="libChips"></div>
+      <div class="chips sizes hidden" id="libSizes">
+        <button type="button" class="chip on" data-sz="all">Any size</button>
+        <button type="button" class="chip" data-sz="5ml">5ml</button>
+        <button type="button" class="chip" data-sz="15ml">15ml</button>
       </div>
     </div>
     <div class="lib-grid" id="libGrid"></div>
@@ -1075,37 +1075,75 @@ function renderHome(){
   list.slice(0,3).forEach(r=>g.appendChild(labelCard(r)));
   $('recentWrap').classList.toggle('hidden', !list.length);
 }
-let libFilter='all';
-document.querySelectorAll('#libChips .chip').forEach(c=>c.onclick=()=>{ libFilter=c.dataset.f; document.querySelectorAll('#libChips .chip').forEach(x=>x.classList.toggle('on',x===c)); renderLib(); });
+/* Find a label categories. Saved labels are sorted by kind, finished designs by section and product. */
+const LIB_CATS = [
+  {id:'single', name:'EO Singles', kind:'single'},
+  {id:'formula', name:'EO Formulas', kind:'formula'},
+  {id:'hydrosol', name:'Hydrosols', fixed:'hydrosol'},
+  {id:'honey', name:'Honey', kind:'honey'},
+  {id:'painless', name:'P*!N-Less Lotion', fixed:'lotion', prod:'painless'},
+  {id:'painless-es', name:'P*!N-Less Extra Strength', fixed:'lotion', prod:'painless-es'},
+  {id:'facial', name:'Facial Rejuvenation', fixed:'lotion', prod:'facial'},
+  {id:'moisturizer', name:'Moisturizer', kind:'moisturizer'}
+];
+const inCatSaved = (c,r) => !!c.kind && r.kind===c.kind;
+const inCatFixed = (c,x) => !!c.fixed && x.cat===c.fixed && (!c.prod || x.p.id===c.prod);
+let libFilter='all', libSize='all';
+function renderCats(){
+  const box=$('libChips'); box.innerHTML='';
+  const saved=Archive.list(), fixed=fixedItems();
+  [{id:'all', name:'All'}, ...LIB_CATS].forEach(c=>{
+    const n = c.id==='all' ? saved.length+fixed.length : saved.filter(r=>inCatSaved(c,r)).length+fixed.filter(x=>inCatFixed(c,x)).length;
+    const b=document.createElement('button'); b.type='button'; b.className='chip'+(libFilter===c.id?' on':''); b.dataset.f=c.id; b.setAttribute('aria-pressed',String(libFilter===c.id));
+    b.textContent=c.name; const k=document.createElement('span'); k.className='n'; k.textContent=n; b.appendChild(k);
+    b.onclick=()=>{ libFilter=c.id; libSize='all'; renderLib(); };
+    box.appendChild(b);
+  });
+  $('libSizes').classList.toggle('hidden', libFilter!=='single' && libFilter!=='formula');
+  document.querySelectorAll('#libSizes .chip').forEach(x=>x.classList.toggle('on',x.dataset.sz===libSize));
+}
+document.querySelectorAll('#libSizes .chip').forEach(c=>c.onclick=()=>{ libSize=c.dataset.sz; renderLib(); });
 $('libQ').addEventListener('input',()=>renderLib());
 function renderLib(){
+  renderCats();
   const g=$('libGrid'); g.innerHTML='';
   const q=norm($('libQ').value);
+  const cat=LIB_CATS.find(c=>c.id===libFilter);
+  const catName=(test)=>{ const c=LIB_CATS.find(test); return c?c.name:''; };
   const fixed=fixedItems().filter(x=>{
-    if(libFilter!=='all' && libFilter!==x.cat) return false;
-    if(q && !norm([x.p.name, x.p.d, x.sizes.join(' '), FIXED[x.cat].label].join(' ')).includes(q)) return false;
+    if(cat && !inCatFixed(cat,x)) return false;
+    if(q && !norm([x.p.name, x.p.d, x.sizes.join(' '), FIXED[x.cat].label, catName(c=>inCatFixed(c,x))].join(' ')).includes(q)) return false;
     return true; });
   const list=Archive.list().filter(r=>{
-    if(libFilter==='lotion'||libFilter==='hydrosol') return false;
-    if(libFilter==='5ml'||libFilter==='15ml'){ if(r.size!==libFilter) return false; }
-    if(libFilter==='single'||libFilter==='formula'||libFilter==='honey'){ if(r.kind!==libFilter) return false; }
-    if(q && !norm([displayName(r), r.title, r.botanical, r.origin].join(' ')).includes(q)) return false;
+    if(cat && !inCatSaved(cat,r)) return false;
+    if(libSize!=='all' && r.size!==libSize) return false;
+    if(q && !norm([displayName(r), r.title, r.botanical, r.origin, catName(c=>inCatSaved(c,r))].join(' ')).includes(q)) return false;
     return true; });
   const where=$('whereNote'), wt=$('whereTxt');
   where.classList.toggle('local', Archive.mode!=='shared');
   wt.textContent = Archive.mode==='shared' ? (Archive.err ? 'Saved labels can\'t be reached right now.' : Archive.slow ? 'Can\'t reach saved labels yet. Still trying…' : 'Shared: everyone with this page sees the same saved labels.')
     : Archive.mode==='local' ? 'Saved on this computer only. Download a backup to move them to another computer.'
     : Archive.mode==='memory' ? 'This browser can\'t keep saved labels. Download a backup before you close it.' : 'Loading saved labels…';
-  fixed.forEach(x=>g.appendChild(fixedCard(x)));
-  if(!Archive.loaded && !Archive.recs.size){ if(libFilter==='lotion'||libFilter==='hydrosol') return; const e=document.createElement('div'); e.className='empty-lib'; e.style.gridColumn='1/-1'; e.textContent='Loading saved labels…'; g.appendChild(e); return; }
-  if(!list.length && fixed.length) return;
-  if(!list.length){
+  const note=(title,text,button)=>{
     const e=document.createElement('div'); e.className='empty-lib'; e.style.gridColumn='1/-1';
-    const t=document.createElement('div'); t.className='t'; t.textContent = Archive.recs.size ? 'Nothing matches that search.' : 'No saved labels yet.';
-    const p=document.createElement('div'); p.textContent = Archive.recs.size ? 'Try a different word, or clear the filters.' : 'Every label you make is saved here automatically.';
-    e.append(t,p); if(!Archive.recs.size){ const b=document.createElement('button'); b.className='btn primary'; b.style.marginTop='16px'; b.textContent='Make a label'; b.onclick=newLabel; e.appendChild(b); }
-    g.appendChild(e); return; }
-  list.forEach(r=>g.appendChild(labelCard(r)));
+    if(title){ const t=document.createElement('div'); t.className='t'; t.textContent=title; e.appendChild(t); }
+    const p=document.createElement('div'); p.textContent=text; e.appendChild(p);
+    if(button){ const b=document.createElement('button'); b.className='btn primary'; b.style.marginTop='16px'; b.textContent='Make a label'; b.onclick=newLabel; e.appendChild(b); }
+    g.appendChild(e); };
+  /* "All" shows each category under its own heading; a chosen category shows just its cards. */
+  (cat?[cat]:LIB_CATS).forEach(c=>{
+    const f=fixed.filter(x=>inCatFixed(c,x)), l=list.filter(r=>inCatSaved(c,r));
+    if(!f.length && !l.length) return;
+    if(!cat){ const h=document.createElement('h2'); h.className='lib-head'; h.textContent=c.name; g.appendChild(h); }
+    f.forEach(x=>g.appendChild(fixedCard(x))); l.forEach(r=>g.appendChild(labelCard(r)));
+  });
+  const waiting = !Archive.loaded && !Archive.recs.size && (!cat || !!cat.kind);
+  if(waiting){ note('', 'Loading saved labels…'); return; }
+  if(g.firstChild) return;
+  if(q || libSize!=='all') note('Nothing matches.', 'Try a different word, size or category.');
+  else if(cat && cat.id==='moisturizer') note('No labels yet.', 'The moisturizer template is still coming.');
+  else if(cat && cat.fixed) note('No labels yet.', 'The finished design for this one hasn\'t been added.');
+  else note('No labels yet.', 'Every label you make is saved here automatically.', true);
 }
 function openSaved(id){
   const r=Archive.recs.get(id); if(!r){ toast('That label isn\'t in Saved labels anymore.'); go('lib'); return; }

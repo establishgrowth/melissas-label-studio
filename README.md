@@ -11,7 +11,7 @@ A simple tool for making print-ready product labels. Open it, pick the product, 
 4. Type the details. The preview updates as you type.
 5. **Download full sheet (30 labels)** and print it on **OnlineLabels OL875** sheets at **100% / "Actual size"** (never "Fit to page"). Test on plain paper first.
 
-**Find a label** lists every label already made. Tap one to print it again.
+**Find a label** lists every label already made, by category: EO Singles, EO Formulas, Hydrosols, Honey, each lotion, and Moisturizer. Tap one to print it again.
 
 Saved labels are kept in the browser on that computer. Use **Download a backup** / **Restore from a backup** (at the bottom of Find a label) to move them to another computer.
 
