@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +8,11 @@
 <style>
 @font-face{font-family:"MBBook";src:url(data:font/otf;base64,__FONT_BOOK__) format("opentype");}
 @font-face{font-family:"MBObl";src:url(data:font/otf;base64,__FONT_OBL__) format("opentype");}
+@font-face{font-family:"MBJostBook";src:url(data:font/ttf;base64,__FONT_JB__) format("truetype");}
+@font-face{font-family:"MBJostMed";src:url(data:font/ttf;base64,__FONT_JM__) format("truetype");}
+@font-face{font-family:"MBNunitoR";src:url(data:font/ttf;base64,__FONT_NR__) format("truetype");}
+@font-face{font-family:"MBNunitoM";src:url(data:font/ttf;base64,__FONT_NM__) format("truetype");}
+@font-face{font-family:"MBNunitoBI";src:url(data:font/ttf;base64,__FONT_NBI__) format("truetype");}
 :root{
   --bg:#f5f3ee;--surface:#fff;--ink:#1c1a16;--ink-2:#5a564c;--ink-3:#9a947f;--line:#e6e1d5;--line-2:#d6cfbe;
   --accent:#9b2c2c;--accent-2:#7e2222;--accent-soft:#f6eae8;--ok:#2d6a44;--ok-soft:#e7f1ea;--warn:#8a5a12;--warn-soft:#fbf1de;
@@ -94,6 +100,11 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
 .sizer{display:flex;align-items:center;gap:12px}
 .sizer input[type=range]{flex:1;accent-color:var(--accent);height:28px}
 .sizer .a-small{font-size:12px;color:var(--ink-3)}.sizer .a-big{font-size:20px;color:var(--ink-3)}
+.hprev{position:sticky;top:66px;z-index:8;margin:0 0 14px;background:var(--bg);padding:6px 0 8px}
+.hprev .stage{padding:16px 12px;border-radius:18px;border:1px solid var(--line)}
+@media (max-width:700px){.hprev{position:static}}
+.chips-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.linkbtn.inline{margin-top:6px;display:block}
 .seg-pills{display:flex;gap:10px;flex-wrap:wrap}
 .seg-pills button{border:1.5px solid var(--line-2);background:var(--surface);border-radius:14px;padding:14px 26px;font-size:17px;font-family:var(--serif);cursor:pointer}
 .seg-pills button.sel{border-color:var(--accent);background:var(--accent-soft)}
@@ -304,7 +315,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
       <button class="tile" id="ptOil"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7.3 6 11a6 6 0 0 1-12 0c0-3.7 3-7 6-11z"/></svg></div><div class="t">Essential oil</div><div class="d">5ml and 15ml bottles. Singles and formulas.</div></button>
       <button class="tile" id="ptHoney"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">Honey</div><div class="d">1oz, 2oz, 4oz and 6oz. Same small label as the oils, without the side panel.</div></button>
       <div class="tile soon"><span class="tag">Template coming</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M8 5h8v3H8z"/></svg></div><div class="t">Moisturizer</div><div class="d">1oz, 2oz and 4oz. Same small label as the oils.</div></div>
-      <button class="tile" id="ptHydrosol"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h6v13H9z"/><path d="M11 8V5h2v3M13 5h3"/></svg></div><div class="t">Hydrosol</div><div class="d">4oz bottles. Finished designs, 6" × 2" label.</div></button>
+      <button class="tile" id="ptHydrosol"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h6v13H9z"/><path d="M11 8V5h2v3M13 5h3"/></svg></div><div class="t">Hydrosol</div><div class="d">4oz bottles, 6" × 2" label. Print a finished design or edit one.</div></button>
       <button class="tile" id="ptLotion"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h8v11H8z"/><path d="M12 10V6M10 6h5l1 1"/></svg></div><div class="t">Lotion</div><div class="d">P*!N-Less, P*!N-Less Extra Strength and Facial Rejuvenation. 1oz, 2oz or 4oz.</div></button>
     </div>
     <div class="nav"><button class="btn ghost" data-back="method">Back</button><span></span></div>
@@ -440,6 +451,51 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
     <div class="nav"><button class="btn ghost" data-back="4">Back</button><button class="btn" id="again">Make another label</button></div>
   </section>
 
+  <!-- HYDROSOL EDITOR -->
+  <section class="screen" data-s="hydro">
+    <button class="btn ghost" id="hBackBtn" style="padding-left:0">← Back</button>
+    <h1 id="hTitle">Edit this hydrosol label.</h1>
+    <p class="lede">Change anything you like. The preview updates as you type, and the barcode always comes from the UPC list.</p>
+    <div class="hprev"><div class="stage"><svg id="hPv" viewBox="-4 -4 440 152" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
+    <div id="hBc"></div>
+    <div class="status warn hidden" id="hNote" style="margin-top:0;margin-bottom:14px;font-size:13.5px"></div>
+    <div class="card">
+      <h3>Front of the label</h3><p class="sub">The middle, under the logo.</p>
+      <div class="f"><label>Product name</label><input id="hName" autocomplete="off"><div class="msg" data-hmsg="hName"></div><div class="help">If you change the name of a hydrosol that has a barcode, you'll be asked if it's a new hydrosol. A new name doesn't get a new barcode.</div></div>
+      <div class="grid2">
+        <div class="f"><label>Badge <span class="opt">optional</span></label><input id="hBadge" autocomplete="off" placeholder="ORGANIC"><div class="chips-row"><button type="button" class="chip" data-hbadge="ORGANIC">Organic</button><button type="button" class="chip" data-hbadge="WILDCRAFTED">Wildcrafted</button><button type="button" class="chip" data-hbadge="">None</button></div></div>
+        <div class="f"><label>Line under the name <span class="opt">optional</span></label><input id="hSub1" autocomplete="off" placeholder="Medicinal Hydrosol"></div>
+      </div>
+      <div class="f"><label>Red line <span class="opt">optional</span></label><input id="hSub2" autocomplete="off" placeholder="Living Aromatic Water"><div class="help">Leave it blank to take this line and its two rules off.</div></div>
+      <div class="grid2">
+        <div class="f"><label>Size</label><input id="hSize" autocomplete="off"></div>
+        <div class="f"><label>Volume</label><input id="hVol" autocomplete="off"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Left side</h3><p class="sub">The website, address and aromatherapy guide line are always printed, so you don't type them.</p>
+      <div class="f"><label>Directions <span class="opt">optional</span></label><textarea id="hDirs"></textarea><button type="button" class="linkbtn inline" id="hDirsReset">Put back the standard directions</button></div>
+      <div class="f"><label>Ingredients <span class="opt">optional</span></label><textarea id="hIngr"></textarea><div class="help">“Ingredients:” is added for you. Put <b>*stars*</b> around a Latin name to print it in bold italics.</div></div>
+      <div class="f"><label>Where it's from <span class="opt">optional</span></label><input id="hOrigin" autocomplete="off" placeholder="Distiller · Region · Country"><div class="help">Put a · between the places. It prints between two rules.</div></div>
+      <div class="meter" id="hMeter"><span id="hMeterTxt">Left side space</span><div class="track"><div class="fill" id="hMeterFill"></div></div><span id="hMeterPct"></span></div>
+    </div>
+    <div class="card">
+      <h3>Right side</h3><p class="sub">Reads bottom to top, one line each. Up to 5 lines.</p>
+      <div class="f"><textarea id="hSide" style="min-height:130px"></textarea><div class="msg" data-hmsg="hSide"></div><button type="button" class="linkbtn inline" id="hSideReset">Put back the standard text</button></div>
+    </div>
+    <div class="card">
+      <button class="btn accent wide" id="hSheet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download full sheet (5 labels)</span></button>
+      <button class="btn wide" id="hSingle" style="margin-top:10px"><span>Download one label to check it</span></button>
+      <button class="btn ghost wide" id="hSaveBtn" style="margin-top:6px"><span>Save to Saved labels</span></button>
+      <div class="tips">
+        <div class="row"><span class="num">1</span><span>Open the PDF and print at <b>100%</b> or <b>“Actual size.”</b> Never “Fit to page.”</span></div>
+        <div class="row"><span class="num">2</span><span>Print one test on plain paper first and hold it against a label sheet.</span></div>
+        <div class="row"><span class="num">3</span><span>Load the OnlineLabels OL2097WJ sheet (6" × 2", 5 per sheet) and print. Inkjet printers only.</span></div>
+        <div class="row"><span class="num">!</span><span>Typed text prints in look-alike fonts (Nunito Sans and Jost). To print in the original Avenir and Futura, use the finished design's print sheet.</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- LIBRARY -->
   <section class="screen" data-s="lib">
     <h1>Saved labels</h1>
@@ -505,10 +561,10 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
 <script>
 "use strict";
 /* ================= assets ================= */
-const B64 = {book:"__FONT_BOOK__", obl:"__FONT_OBL__", logoSvg:"__LOGO_SVG__"};
+const B64 = {book:"__FONT_BOOK__", obl:"__FONT_OBL__", logoSvg:"__LOGO_SVG__", jb:"__FONT_JB__", jm:"__FONT_JM__", nr:"__FONT_NR__", nm:"__FONT_NM__", nbi:"__FONT_NBI__"};
 function b64bytes(s){ const bin=atob(s); const u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u; }
-const FONTBYTES = {book:b64bytes(B64.book), obl:b64bytes(B64.obl)};
-const FK = {book:fontkit.create(FONTBYTES.book), obl:fontkit.create(FONTBYTES.obl)};
+const FONTBYTES = {book:b64bytes(B64.book), obl:b64bytes(B64.obl), jb:b64bytes(B64.jb), jm:b64bytes(B64.jm), nr:b64bytes(B64.nr), nm:b64bytes(B64.nm), nbi:b64bytes(B64.nbi)};
+const FK = {}; for(const k in FONTBYTES) FK[k]=fontkit.create(FONTBYTES[k]);
 function textWidth(key, text, size){ const f=FK[key]; let w=0; for(const g of f.glyphsForString(text)) w+=g.advanceWidth; return w/f.unitsPerEm*size; }
 
 /* ================= locked layout (mirrors label_builder.py) =================
@@ -630,6 +686,7 @@ function honeyLayout(spec, ops){
 }
 /* returns drawing ops in label coordinates (points, y down) */
 function layoutLabel(spec){
+  if(spec.kind==='hydrosol') return hydroLayout(spec);
   if(spec.kind==='honey'){ const ops=[]; const Z=honeyLayout(spec,ops); return {ops, side:{fits:true,mode:'none',paras:[]}, center:Z, nameSize:Z.nameSize}; }
   const ops=[]; const S = spec.kind==='honey' ? {fits:true, mode:'none', paras:[], gaps:[], first:0} : sideLayout(spec);   // honey: same label, no side panel
   let y=S.first;
@@ -661,23 +718,27 @@ async function makePdf(spec, mode){
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const feats={liga:false,kern:false,calt:false,clig:false,dlig:false};
-  const fonts={book:await doc.embedFont(FONTBYTES.book,{subset:false,features:feats}), obl:await doc.embedFont(FONTBYTES.obl,{subset:false,features:feats})};
-  doc.setTitle(`${[spec.line1,spec.line2].filter(Boolean).join(' ')} ${spec.size}`); doc.setCreator("Melissa's Botanicals Label Studio"); doc.setProducer("Label Studio");
+  const fonts={}; for(const k of (spec.kind==='hydrosol'?['jb','jm','nr','nm','nbi']:['book','obl'])) fonts[k]=await doc.embedFont(FONTBYTES[k],{subset:false,features:feats});
+  const HYD=spec.kind==='hydrosol'; doc.setTitle(`${[spec.line1,spec.line2].filter(Boolean).join(' ')} ${HYD?'4oz':spec.size}`); doc.setCreator("Melissa's Botanicals Label Studio"); doc.setProducer("Label Studio");
   const L = layoutLabel(spec);
   const black=rgb(0,0,0); const c3=a=>rgb(a[0],a[1],a[2]);
   const draw=(page,H,ox,oy,guide)=>{
-    if(guide){ const w=C.LABEL_W,h=C.LABEL_H,r=0.12*Math.min(w,h),k=r*0.5523;
+    if(guide && HYD){ page.drawRectangle({x:ox,y:H-oy-HY.H,width:HY.W,height:HY.H,borderColor:rgb(.75,.75,.75),borderWidth:0.3}); }
+    else if(guide){ const w=C.LABEL_W,h=C.LABEL_H,r=0.12*Math.min(w,h),k=r*0.5523;
       const d=`M ${r} 0 L ${w-r} 0 C ${w-r+k} 0 ${w} ${r-k} ${w} ${r} L ${w} ${h-r} C ${w} ${h-r+k} ${w-r+k} ${h} ${w-r} ${h} L ${r} ${h} C ${r-k} ${h} 0 ${h-r+k} 0 ${h-r} L 0 ${r} C 0 ${r-k} ${r-k} 0 ${r} 0 Z`;
       page.drawSvgPath(d,{x:ox,y:H-oy,borderColor:rgb(.75,.75,.75),borderWidth:0.3}); }
     for(const o of L.ops){
-      if(o.t==='text') page.drawText(o.str,{x:ox+o.x,y:H-(oy+o.y),size:o.s,font:fonts[o.f],color:black,rotate:degrees(o.rot||0)});
+      if(o.t==='text') page.drawText(o.str,{x:ox+o.x,y:H-(oy+o.y),size:o.s,font:fonts[o.f],color:o.col?c3(o.col):black,rotate:degrees(o.rot||0)});
       else if(o.t==='rect') page.drawRectangle({x:ox+o.x0,y:H-(oy+o.y1),width:o.x1-o.x0,height:o.y1-o.y0,color:black,borderWidth:0});
       else if(o.t==='vec'){ const vx=ox+(o.dx||0); if(o.fill) page.drawSvgPath(o.d,{x:vx,y:H-oy,color:c3(o.fill)}); else page.drawSvgPath(o.d,{x:vx,y:H-oy,borderColor:c3(o.stroke),borderWidth:o.w}); }
     }
   };
   if(mode==='single'){
-    const W=C.LABEL_W+2*C.SINGLE_MARGIN, H=C.LABEL_H+2*C.SINGLE_MARGIN; const page=doc.addPage([W,H]);
+    const W=(HYD?HY.W:C.LABEL_W)+2*C.SINGLE_MARGIN, H=(HYD?HY.H:C.LABEL_H)+2*C.SINGLE_MARGIN; const page=doc.addPage([W,H]);
     draw(page,H,C.SINGLE_MARGIN,C.SINGLE_MARGIN,true);
+  } else if(HYD){
+    const H=792; const page=doc.addPage([612,H]);   // OnlineLabels OL2097: 6" x 2", 5 per sheet, left 1.25", top 0.5"
+    for(let r=0;r<5;r++) draw(page,H,90,36+r*144,false);
   } else {
     const H=792; const page=doc.addPage([612,H]);
     for(let r=0;r<C.ROWS;r++) for(let c=0;c<C.COLS;c++) draw(page,H,C.SHEET_LEFT+c*C.PITCH_X,C.SHEET_TOP+r*C.PITCH_Y,false);
@@ -694,7 +755,7 @@ const st = {hlayout:HONEY_LAYOUT, step:'home', kind:null, size:null, title:null,
 /* Formulas on the UPC sheet (everything else is a single oil). Edit this list to reclassify a product. */
 const FORMULAS = new Set(['Acne Amplified','Acne Solution','Addiction Solution','Breathe Easy','Cold Sore Formula','Compound Help','Diffuser Blend Formula No. 22','Diffuser Blend Formula No. 55','Dry Brush Formula','Earache Formula','Eczema Relief','Facial Rejuvenation Serum','Hair & Scalp Formula','Happy Mouth Drops','Herp Aid','Menstrual Cramp Relief','Purification & Immune Formula','Scar Solution','Sinus & Allergy Relief','Sleep Formula','Stress Relief','Teething Formula','Wart Formula','Yeast Balance']);
 const kindOf = title => FORMULAS.has(title) ? 'formula' : /honey/i.test(title) ? 'honey' : 'single';
-const KIND_NAME = {single:'Single oil', formula:'Formula', honey:'Honey'};
+const KIND_NAME = {single:'Single oil', formula:'Formula', honey:'Honey', hydrosol:'Hydrosol'};
 const kindName = k => KIND_NAME[k] || 'Single oil';
 /* Genus & species from "Melissa's Botanicals — Master Product List" (Oct 21 2026). [name, ok|confirm, note] */
 const BOTANICALS = {"Anise": ["Pimpinella anisum", "ok", ""], "Basil ct Linalol": ["Ocimum basilicum ct linalool", "ok", ""], "Bergamot": ["Citrus bergamia", "ok", ""], "Cardamom": ["Elettaria cardamomum", "ok", ""], "Carrot Seed": ["Daucus carota", "ok", ""], "Cedar, Atlas": ["Cedrus atlantica", "ok", ""], "Chamomile, German": ["Matricaria chamomilla", "ok", ""], "Chamomile, Moroccan Blue": ["Tanacetum annuum", "ok", ""], "Chamomile, Roman": ["Chamaemelum nobile", "ok", ""], "Cinnamon, Bark": ["Cinnamomum verum", "ok", ""], "Cinnamon, Leaf": ["Cinnamomum verum", "ok", ""], "Cistus": ["Cistus ladanifer", "ok", ""], "Clary Sage": ["Salvia sclarea", "ok", ""], "Clove Bud": ["Syzygium aromaticum", "ok", ""], "Cocoa in Jojoba": ["Theobroma cacao in Simmondsia chinensis", "confirm", "The list says: extract in jojoba, label that way."], "Coffee": ["Coffea canephora", "confirm", "The list says: confirm Coffea canephora (robusta) vs C. arabica on the COA."], "Cypress": ["Cupressus sempervirens", "ok", ""], "Eucalyptus Citriodora": ["Corymbia citriodora", "ok", ""], "Eucalyptus Globulus": ["Eucalyptus globulus", "ok", ""], "Eucalyptus Radiata": ["Eucalyptus radiata", "ok", ""], "Fir, Balsam": ["Abies balsamea", "ok", ""], "Fir, Douglas": ["Pseudotsuga menziesii", "ok", ""], "Fir, Silver": ["Abies alba", "ok", ""], "Frankincense": ["Boswellia carterii", "confirm", "The list says: confirm the species on the COA (B. carterii, sacra or frereana)."], "Frankincense & Lavender Co-Distillation": ["Boswellia carterii + Lavandula angustifolia", "confirm", "The list says: confirm the Frankincense species on the COA."], "French Lavender": ["Lavandula angustifolia", "ok", ""], "French Peppermint": ["Mentha × piperita", "ok", ""], "Geranium, Rose": ["Pelargonium graveolens", "confirm", "The list says: confirm P. graveolens or P. × asperum."], "Ginger, Fresh": ["Zingiber officinale", "ok", ""], "Grapefruit": ["Citrus × paradisi", "ok", ""], "Helichrysum": ["Helichrysum italicum", "ok", ""], "Inula": ["Inula graveolens", "ok", ""], "Jasmine Grandiflorum": ["Jasminum grandiflorum", "ok", ""], "Jasmine Sambac": ["Jasminum sambac", "ok", ""], "Lavender Absolute": ["Lavandula angustifolia", "ok", ""], "Lavender, Reserve": ["Lavandula angustifolia", "ok", ""], "Lemon": ["Citrus limon", "ok", ""], "Lemon Verbena": ["Aloysia citriodora", "ok", ""], "Lemongrass": ["Cymbopogon flexuosus", "confirm", "The list says: confirm C. flexuosus or C. citratus."], "Lime, Sweet": ["Citrus limetta", "confirm", "The list says: confirm. The website says C. aurantiifolia (key lime)."], "Mandarin, Green": ["Citrus reticulata", "ok", ""], "Marjoram, Sweet": ["Origanum majorana", "ok", ""], "Melissa (Lemon Balm)": ["Melissa officinalis", "ok", ""], "Mugwort": ["Artemisia vulgaris", "confirm", "The list says: confirm. The website says Artemisia herba-alba (white wormwood)."], "Myrrh": ["Commiphora myrrha", "ok", ""], "Neroli": ["Citrus × aurantium", "ok", ""], "Niaouli/MQV": ["Melaleuca quinquenervia", "ok", ""], "Orange": ["Citrus sinensis", "ok", ""], "Oregano": ["Origanum vulgare", "confirm", "The list says: confirm O. vulgare or O. compactum."], "Palmarosa": ["Cymbopogon martinii", "ok", ""], "Patchouli": ["Pogostemon cablin", "ok", ""], "Petitgrain": ["Citrus × aurantium", "ok", ""], "Pine, Wild Scotch": ["Pinus sylvestris", "ok", ""], "Ravintsara": ["Cinnamomum camphora ct 1,8-cineole", "ok", ""], "Rose Absolute": ["Rosa damascena", "confirm", "The list says: confirm R. damascena or R. centifolia."], "Rose Otto": ["Rosa damascena", "ok", ""], "Rose, White": ["Rosa alba", "ok", ""], "Rosemary ct 1,8 Cineole": ["Salvia rosmarinus ct 1,8-cineole", "ok", ""], "Rosemary ct Verbenone": ["Salvia rosmarinus ct verbenone", "ok", ""], "Sage": ["Salvia officinalis", "ok", ""], "Sandalwood, Australian": ["Santalum spicatum", "ok", ""], "Spearmint": ["Mentha spicata", "ok", ""], "Spikenard": ["Nardostachys jatamansi", "ok", ""], "Spruce, Black": ["Picea mariana", "ok", ""], "Tea Tree": ["Melaleuca alternifolia", "ok", ""], "Thuja": ["Thuja occidentalis", "ok", ""], "Thyme ct Linalol": ["Thymus vulgaris ct linalool", "ok", ""], "Thyme ct Verbenone": ["Thymus vulgaris ct thymol", "confirm", "The list says: the UPC sheet says Verbenone but the website sells Thymol. Confirm which oil this is."], "Vetiver": ["Chrysopogon zizanioides", "ok", ""], "Wintergreen": ["Gaultheria fragrantissima", "confirm", "The list says: confirm G. fragrantissima or G. procumbens."], "Yarrow": ["Achillea millefolium", "ok", ""], "Ylang Ylang, Extra": ["Cananga odorata", "ok", ""], "Frankincense Hydrosol": ["Boswellia carterii", "ok", ""], "Geranium, Rose Hydrosol": ["Pelargonium graveolens", "ok", ""], "H2Rose": ["Rosa damascena + Rosa alba", "ok", ""], "Helichrysum Hydrosol": ["Helichrysum italicum", "ok", ""], "Lavender Hydrosol": ["Lavandula angustifolia", "ok", ""], "Neroli Hydrosol": ["Citrus × aurantium", "ok", ""], "Rose Otto Hydrosol": ["Rosa damascena", "ok", ""], "Rose, White Hydrosol": ["Rosa alba", "ok", ""]};
@@ -764,8 +825,8 @@ function makeId(size, title, line1, line2){
   return base || ('label-'+Date.now().toString(36));
 }
 function findSaved(title,size){ if(!title) return null; for(const r of Archive.recs.values()) if(r.title===title && r.size===size) return r; return null; }
-function recSpec(r, upc){ const f=r.kind==='formula'; return {line1:r.line1||'',line2:f?'':(r.line2||''),botanical:f?'':(r.botanical||''),origin:f?'':(r.origin||''),uses:r.uses||'',eo:r.eo||'',ingr:f?(r.ingr||''):'',dirs:r.dirs||'',size:r.size||'5ml',upc:upc||'',kind:r.kind||'single',hlayout:r.hlayout||null,nameSize:f&&typeof r.nameSize==='number'?r.nameSize:null}; }
-function recUpc(r){ if(!r.title) return {state:'none'}; return lookupUpc(r.title, r.size); }
+function recSpec(r, upc){ if(r.kind==='hydrosol') return recHydroSpec(r,upc); const f=r.kind==='formula'; return {line1:r.line1||'',line2:f?'':(r.line2||''),botanical:f?'':(r.botanical||''),origin:f?'':(r.origin||''),uses:r.uses||'',eo:r.eo||'',ingr:f?(r.ingr||''):'',dirs:r.dirs||'',size:r.size||'5ml',upc:upc||'',kind:r.kind||'single',hlayout:r.hlayout||null,nameSize:f&&typeof r.nameSize==='number'?r.nameSize:null}; }
+function recUpc(r){ if(r.kind==='hydrosol' && r.newProduct) return {state:'none'}; if(!r.title) return {state:'none'}; return lookupUpc(r.title, r.kind==='hydrosol'?'4oz':r.size); }
 function displayName(r){ return [r.line1,r.line2].filter(Boolean).join(' ') || r.title || 'Untitled label'; }
 function niceDate(iso){ if(!iso) return ''; const d=new Date(iso); if(isNaN(d)) return ''; return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); }
 
@@ -792,6 +853,7 @@ function go(n){
   if(n===2){ const h=st.kind==='honey'; document.querySelectorAll('.tile.hk').forEach(x=>x.classList.toggle('hidden',!h)); document.querySelectorAll('.tile.ok5').forEach(x=>x.classList.toggle('hidden',h)); $('sizeH').textContent=h?'Which jar?':'Which bottle?'; $('sizeBack').dataset.back=h?'ptype':'1'; }
   if(n===3){ $('q').value=st.title||''; search(); if(st.upcState) showPick(); setTimeout(()=>$('q').focus(),60); }
   if(n===4) enterDetails();
+  if(n==='hydro') hEnter();
   if(n===5){ renderChecklist(); saveCurrent(); }
   render();
 }
@@ -912,16 +974,17 @@ function renderMeter(L){
 const NS='http://www.w3.org/2000/svg';
 function drawLabelSvg(svg, sp, note){
   svg.textContent='';
+  const HYD=sp.kind==='hydrosol'; svg.setAttribute('viewBox', HYD?'-4 -4 440 152':'-4 -4 197 80');
   const L=layoutLabel(sp);
   const add=(tag,attrs,text)=>{ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; svg.appendChild(e); return e; };
-  add('rect',{x:0,y:0,width:C.LABEL_W,height:C.LABEL_H,rx:8.64,fill:'#fff',stroke:'#d6cfbe','stroke-width':0.35});
+  add('rect',HYD?{x:0,y:0,width:HY.W,height:HY.H,fill:'#fff',stroke:'#d6cfbe','stroke-width':0.6}:{x:0,y:0,width:C.LABEL_W,height:C.LABEL_H,rx:8.64,fill:'#fff',stroke:'#d6cfbe','stroke-width':0.35});
   for(const o of L.ops){
-    if(o.t==='text'){ const a={x:o.x,y:o.y,'font-size':o.s,'font-family':o.f==='obl'?'MBObl':'MBBook',fill:'#111',style:'font-kerning:none;font-variant-ligatures:none'}; if(o.rot) a.transform=`rotate(-${o.rot} ${o.x} ${o.y})`; add('text',a,o.str); }
+    if(o.t==='text'){ const a={x:o.x,y:o.y,'font-size':o.s,'font-family':FONTCSS[o.f]||'MBBook',fill:o.col?`rgb(${o.col.map(v=>Math.round(v*255)).join(',')})`:'#111',style:'font-kerning:none;font-variant-ligatures:none;white-space:pre'}; if(o.rot) a.transform=`rotate(-${o.rot} ${o.x} ${o.y})`; add('text',a,o.str); }
     else if(o.t==='rect') add('rect',{x:o.x0,y:o.y0,width:o.x1-o.x0,height:o.y1-o.y0,fill:'#111'});
     else if(o.t==='path') add('path',{d:o.d,fill:'none',stroke:'#111','stroke-width':o.w,'stroke-linecap':'round'});
     else if(o.t==='vec'){ const col=c=>`rgb(${c.map(v=>Math.round(v*255)).join(',')})`; const tr=o.dx?{transform:`translate(${o.dx} 0)`}:{}; if(o.fill) add('path',Object.assign({d:o.d,fill:col(o.fill)},tr)); else add('path',Object.assign({d:o.d,fill:'none',stroke:col(o.stroke),'stroke-width':o.w},tr)); }
   }
-  if(!sp.upc && note) add('text',{x:162,y:37,'font-size':3.6,'font-family':'MBBook',fill:'#c9c2b0','text-anchor':'middle'},'no barcode');
+  if(!sp.upc && note && !HYD) add('text',{x:162,y:37,'font-size':3.6,'font-family':'MBBook',fill:'#c9c2b0','text-anchor':'middle'},'no barcode');
   return L;
 }
 function render(){
@@ -998,7 +1061,7 @@ async function saveCurrent(){
   try{ await Archive.put(id, rec); st.editingId=id; setSavedChip(true, existing?'Updated in Saved labels':'Saved to Saved labels'); }
   catch(e){ setSavedChip(false, saveErrorText(e)); }
 }
-function fileName(sp,mode){ const base=[sp.line1,sp.line2].filter(Boolean).join(' ')||'Label'; return (base+' '+sp.size+(mode==='sheet'?' OL875 sheet':' single')).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim()+'.pdf'; }
+function fileName(sp,mode){ if(sp.kind==='hydrosol') return ((sp.name||'Hydrosol')+' hydrosol 4oz'+(mode==='sheet'?' OL2097 sheet':' single')).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim()+'.pdf'; const base=[sp.line1,sp.line2].filter(Boolean).join(' ')||'Label'; return (base+' '+sp.size+(mode==='sheet'?' OL875 sheet':' single')).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim()+'.pdf'; }
 let dlNs; function getDownloads(){ if(dlNs===undefined){ dlNs = (window.claude&&window.claude.use) ? Promise.race([window.claude.use('downloads'), new Promise(r=>setTimeout(()=>r(null),4000))]).catch(()=>null) : Promise.resolve(null); } return dlNs; }
 async function saveFile(name, blob, okMsg){
   const dl=await getDownloads();
@@ -1049,7 +1112,7 @@ function fixedCard(x){
   const sm=document.createElement('div'); sm.className='sm';
   [[x.sizes.join(' · '),'pill'],[FIXED[x.cat].label,'pill'],['Finished design','pill fin']].forEach(([s,c])=>{ const q=document.createElement('span'); q.className=c; q.textContent=s; sm.appendChild(q); });
   meta.append(nm,sm); b.append(th,meta);
-  b.onclick=()=>{ LOT.cat=x.cat; LOT.prod=x.p.id; LOT.size=x.sizes.length===1?x.sizes[0]:null; LOT.from='lib'; go('lotion'); };
+  b.onclick=()=>{ LOT.variant='new'; LOT.cat=x.cat; LOT.prod=x.p.id; LOT.size=x.sizes.length===1?x.sizes[0]:null; LOT.from='lib'; go('lotion'); };
   return b;
 }
 function renderHome(){
@@ -1062,7 +1125,7 @@ function renderHome(){
 const LIB_CATS = [
   {id:'single', name:'EO Singles', kind:'single'},
   {id:'formula', name:'EO Formulas', kind:'formula'},
-  {id:'hydrosol', name:'Hydrosols', fixed:'hydrosol'},
+  {id:'hydrosol', name:'Hydrosols', fixed:'hydrosol', kind:'hydrosol'},
   {id:'honey', name:'Honey', kind:'honey'},
   {id:'painless', name:'P*!N-Less Lotion', fixed:'lotion', prod:'painless'},
   {id:'painless-es', name:'P*!N-Less Extra Strength', fixed:'lotion', prod:'painless-es'},
@@ -1136,8 +1199,9 @@ function openSaved(id){
   $('viewName').textContent=displayName(r);
   $('viewMeta').textContent=[r.size, kindName(r.kind), u.state==='ok'?('UPC '+u.upc):'No barcode', r.printedAt?('Last printed '+niceDate(r.printedAt)):('Saved '+niceDate(r.updatedAt))].join(' · ');
   const vs=$('viewStatus'); vs.innerHTML='';
-  const LL=layoutLabel(sp); const bad=!LL.side.fits || !LL.center.fits;
-  if(bad) vs.appendChild(statusBox('bad','This label needs a quick fix', !LL.side.fits ? 'The side panel text is too long for the label template. Tap “Edit this label” and shorten it.' : 'There\'s too much text in the middle for the label template. Tap “Edit this label” and put the name on one line, or leave out the origin.'));
+  const LL=layoutLabel(sp); const bad=!LL.side.fits || !LL.center.fits; const HYD=r.kind==='hydrosol';
+  $('vSheet').querySelector('span:last-child').textContent = HYD ? 'Download full sheet (5)' : 'Download full sheet (30)';
+  if(bad) vs.appendChild(statusBox('bad','This label needs a quick fix', HYD ? 'The text is too long for the hydrosol label. Tap “Edit this label” and shorten it.' : !LL.side.fits ? 'The side panel text is too long for the label template. Tap “Edit this label” and shorten it.' : 'There\'s too much text in the middle for the label template. Tap “Edit this label” and put the name on one line, or leave out the origin.'));
   $('vSheet').disabled=bad; $('vSingle').disabled=bad;
   if(r.title && u.state==='ok' && r.upc && r.upc!==u.upc) vs.appendChild(statusBox('warn','The UPC list changed',`This label was saved with ${r.upc}. The UPC list now says ${u.upc}, so the new number is used.`));
   else if(r.title && u.state!=='ok') vs.appendChild(statusBox('bad','No barcode right now', u.state==='invalid' ? 'The number for this product on the UPC list fails its check digit, so it prints without a barcode until that\'s fixed.' : 'This product no longer has exactly one number on the UPC list, so it prints without a barcode until the list is fixed.'));
@@ -1149,6 +1213,7 @@ function openSaved(id){
 $('viewBack').onclick=()=>go('lib');
 function editSaved(id){
   const r=Archive.recs.get(id); if(!r) return;
+  if(r.kind==='hydrosol'){ hOpenSaved(id); return; }
   st.kind=r.kind||'single'; st.hlayout=r.hlayout||HONEY_LAYOUT; st.size=r.size; st.title=r.title||null; st.editingId=id; st.nameSize=typeof r.nameSize==='number'?r.nameSize:null;
   if(r.title){ const u=lookupUpc(r.title,r.size); st.upcState=u.state==='gone'?'multi':u.state; st.upc=u.upc||''; st.badCode=u.bad||null; }
   else { st.upcState='none'; st.upc=''; }
@@ -1157,6 +1222,7 @@ function editSaved(id){
   lastPrefill=null; go(4);
 }
 function confirmBox(title, body, onYes){
+  $('mYes').textContent='Remove'; $('mNo').textContent='Cancel';
   $('mTitle').textContent=title; $('mBody').textContent=body; $('modal').classList.add('on');
   $('mNo').onclick=()=>$('modal').classList.remove('on');
   $('mYes').onclick=()=>{ $('modal').classList.remove('on'); onYes(); };
@@ -1176,13 +1242,14 @@ $('restoreFile').onchange=async e=>{
   let n=0;
   for(const x of arr){
     if(!x || typeof x!=='object') continue;
-    if(!['5ml','15ml','1oz','2oz','4oz','6oz'].includes(x.size) || !['single','formula','honey'].includes(x.kind) || typeof x.line1!=='string' || !x.line1) continue;
+    if(!['5ml','15ml','1oz','2oz','4oz','6oz'].includes(x.size) || !['single','formula','honey','hydrosol'].includes(x.kind) || typeof x.line1!=='string' || !x.line1) continue;
     const rec={kind:x.kind,size:x.size,title:typeof x.title==='string'?x.title:null};
     FIELDS.forEach(k=>rec[k]=typeof x[k]==='string'?x[k].slice(0,600):'');
     rec.hlayout = x.hlayout==='oil'||x.hlayout==='center' ? x.hlayout : null;
     rec.nameSize = typeof x.nameSize==='number' && x.nameSize>0 && x.nameSize<40 ? x.nameSize : null;
     rec.origin = typeof x.origin==='string' ? x.origin.slice(0,200) : ['oDist','oRegion','oCountry'].map(k=>rec[k]).filter(Boolean).join(', ');
     rec.upc=typeof x.upc==='string'?x.upc.replace(/\D/g,'').slice(0,12):'';
+    if(x.kind==='hydrosol'){ const h=x.h&&typeof x.h==='object'?x.h:{}; rec.h={}; ['badge','sub1','sub2','size','vol','directions','ingredients','origin','side'].forEach(k=>rec.h[k]=typeof h[k]==='string'?h[k].slice(0,1500):''); rec.preset=typeof x.preset==='string'?x.preset.slice(0,60):null; rec.origName=typeof x.origName==='string'?x.origName.slice(0,120):''; rec.newProduct=!!x.newProduct; rec.title=typeof x.title==='string'?x.title:null; }
     ['createdAt','updatedAt','printedAt'].forEach(k=>rec[k]=typeof x[k]==='string'?x[k].slice(0,40):null);
     const id = (typeof x.id==='string' && /^[A-Za-z0-9_.~:@+-]{1,150}$/.test(x.id) && x.id!=='.' && x.id!=='..') ? x.id : makeId(rec.size,rec.title,rec.line1,rec.line2);
     try{ await Archive.put(id,rec); n++; }catch(err){ toast(saveErrorText(err)); break; }
@@ -1203,12 +1270,12 @@ const FIXED_LOTIONS = [
     '4oz':{file:'labels/lotion/facial-rejuvenation-moisturizer-4oz.pdf', img:'labels/lotion/facial-rejuvenation-moisturizer-4oz.png', sheet:'OnlineLabels OL2097WJ · 6" × 2" · 5 per sheet', upc:'810043582049'} }}
 ];
 /* Finished hydrosol designs (user's Canva file "reose otto smush 87.5", Dec 4 2026), placed at 87.5% on OL2097 sheets. */
-const FIXED_HYDROSOLS = [{"id": "rose-otto", "name": "Rose Otto Hydrosol", "d": "Organic · Enio, Kazanlak Valley, Bulgaria", "sizes": {"4oz": {"file": "labels/hydrosol/rose-otto-hydrosol-4oz.pdf", "img": "labels/hydrosol/rose-otto-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584166"}}}, {"id": "rose-white", "name": "White Rose Hydrosol", "d": "Organic · Rosa alba · Enio, Kazanlak Valley, Bulgaria", "sizes": {"4oz": {"file": "labels/hydrosol/rose-white-hydrosol-4oz.pdf", "img": "labels/hydrosol/rose-white-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584197"}}}, {"id": "geranium-rose", "name": "Rose Geranium Hydrosol", "d": "Organic · Vercheny, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol/geranium-rose-hydrosol-4oz.pdf", "img": "labels/hydrosol/geranium-rose-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584074"}}}, {"id": "frankincense", "name": "Frankincense Hydrosol", "d": "Organic · Dhofar Region, Oman", "sizes": {"4oz": {"file": "labels/hydrosol/frankincense-hydrosol-4oz.pdf", "img": "labels/hydrosol/frankincense-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584012"}}}, {"id": "helichrysum", "name": "Helichrysum Hydrosol", "d": "Wildcrafted · Bastia, Corsica, France", "sizes": {"4oz": {"file": "labels/hydrosol/helichrysum-hydrosol-4oz.pdf", "img": "labels/hydrosol/helichrysum-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584043"}}}, {"id": "lavender-french", "name": "French Lavender Hydrosol", "d": "Organic · Vercheny, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol/lavender-french-hydrosol-4oz.pdf", "img": "labels/hydrosol/lavender-french-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584104"}}}, {"id": "wild-lavender", "name": "Wild Lavender Hydrosol", "d": "Wildcrafted · Drôme Valley, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol/wild-lavender-hydrosol-4oz.pdf", "img": "labels/hydrosol/wild-lavender-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584258", "upcNote": "This number is printed on the label but isn’t on the UPC list yet. Confirm it before selling."}}}, {"id": "neroli", "name": "Neroli Hydrosol", "d": "Organic · Ange, Grasse, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol/neroli-hydrosol-4oz.pdf", "img": "labels/hydrosol/neroli-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584135"}}}, {"id": "trifecta", "name": "Trifecta Hydrosol", "d": "Organic · Rose Otto, Neroli & Lavender", "sizes": {"4oz": {"file": "labels/hydrosol/trifecta-hydrosol-4oz.pdf", "img": "labels/hydrosol/trifecta-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584289", "upcNote": "This number is printed on the label but isn’t on the UPC list yet. Confirm it before selling."}}}, {"id": "trifecta-cocktail", "name": "Trifecta Hydrosol (cocktail)", "d": "Cocktail & mocktail version · Rose Otto, Neroli & Lavender", "sizes": {"4oz": {"file": "labels/hydrosol/trifecta-cocktail-hydrosol-4oz.pdf", "img": "labels/hydrosol/trifecta-cocktail-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584289", "upcNote": "This number is printed on the label but isn’t on the UPC list yet. Confirm it before selling. Same number as the regular Trifecta label."}}}, {"id": "h2rose", "name": "H₂Rose", "d": "Rose Otto & White Rose in Rosa damascena hydrosol", "sizes": {"4oz": {"file": "labels/hydrosol/h2rose-4oz.pdf", "img": "labels/hydrosol/h2rose-4oz.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584227"}}}];
+const FIXED_HYDROSOLS = [{"id": "rose-otto", "name": "Rose Otto Hydrosol", "d": "Organic · Enio, Kazanlak Valley, Bulgaria", "sizes": {"4oz": {"file": "labels/hydrosol-v2/rose-otto-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/rose-otto-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584166", "old": {"file": "labels/hydrosol/rose-otto-hydrosol-4oz.pdf", "img": "labels/hydrosol/rose-otto-hydrosol-4oz.png"}}}}, {"id": "rose-white", "name": "White Rose Hydrosol", "d": "Organic · Rosa alba · Enio, Kazanlak Valley, Bulgaria", "sizes": {"4oz": {"file": "labels/hydrosol-v2/rose-white-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/rose-white-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584197", "old": {"file": "labels/hydrosol/rose-white-hydrosol-4oz.pdf", "img": "labels/hydrosol/rose-white-hydrosol-4oz.png"}}}}, {"id": "geranium-rose", "name": "Rose Geranium Hydrosol", "d": "Organic · Vercheny, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/geranium-rose-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/geranium-rose-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584074", "old": {"file": "labels/hydrosol/geranium-rose-hydrosol-4oz.pdf", "img": "labels/hydrosol/geranium-rose-hydrosol-4oz.png"}}}}, {"id": "frankincense", "name": "Frankincense Hydrosol", "d": "Organic · Dhofar Region, Oman", "sizes": {"4oz": {"file": "labels/hydrosol-v2/frankincense-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/frankincense-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584012", "old": {"file": "labels/hydrosol/frankincense-hydrosol-4oz.pdf", "img": "labels/hydrosol/frankincense-hydrosol-4oz.png"}}}}, {"id": "helichrysum", "name": "Helichrysum Hydrosol", "d": "Wildcrafted · Bastia, Corsica, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/helichrysum-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/helichrysum-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584043", "old": {"file": "labels/hydrosol/helichrysum-hydrosol-4oz.pdf", "img": "labels/hydrosol/helichrysum-hydrosol-4oz.png"}}}}, {"id": "lavender-french", "name": "French Lavender Hydrosol", "d": "Organic · Vercheny, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/lavender-french-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/lavender-french-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584104", "old": {"file": "labels/hydrosol/lavender-french-hydrosol-4oz.pdf", "img": "labels/hydrosol/lavender-french-hydrosol-4oz.png"}}}}, {"id": "wild-lavender", "name": "Wild Lavender Hydrosol", "d": "Wildcrafted · Drôme Valley, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/wild-lavender-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/wild-lavender-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584258", "upcNote": "This number is printed on the label but isn’t on the UPC list yet. Confirm it before selling.", "old": {"file": "labels/hydrosol/wild-lavender-hydrosol-4oz.pdf", "img": "labels/hydrosol/wild-lavender-hydrosol-4oz.png"}}}}, {"id": "neroli", "name": "Neroli Hydrosol", "d": "Organic · Ange, Grasse, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/neroli-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/neroli-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584135", "old": {"file": "labels/hydrosol/neroli-hydrosol-4oz.pdf", "img": "labels/hydrosol/neroli-hydrosol-4oz.png"}}}}, {"id": "trifecta", "name": "Trifecta Hydrosol", "d": "Organic · Rose Otto, Neroli & Lavender", "sizes": {"4oz": {"file": "labels/hydrosol-v2/trifecta-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/trifecta-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584289", "upcNote": "This number is printed on the label but isn’t on the UPC list yet. Confirm it before selling.", "old": {"file": "labels/hydrosol/trifecta-hydrosol-4oz.pdf", "img": "labels/hydrosol/trifecta-hydrosol-4oz.png"}}}}, {"id": "trifecta-cocktail", "name": "Trifecta Hydrosol (cocktail)", "d": "Cocktail & mocktail version · Rose Otto, Neroli & Lavender", "sizes": {"4oz": {"file": "labels/hydrosol-v2/trifecta-cocktail-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/trifecta-cocktail-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584289", "upcNote": "This number is printed on the label but isn’t on the UPC list yet. Confirm it before selling. Same number as the regular Trifecta label.", "old": {"file": "labels/hydrosol/trifecta-cocktail-hydrosol-4oz.pdf", "img": "labels/hydrosol/trifecta-cocktail-hydrosol-4oz.png"}}}}, {"id": "h2rose", "name": "H₂Rose", "d": "Rose Otto & White Rose in Rosa damascena hydrosol", "sizes": {"4oz": {"file": "labels/hydrosol-v2/h2rose-4oz-v2.pdf", "img": "labels/hydrosol-v2/h2rose-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584227", "old": {"file": "labels/hydrosol/h2rose-4oz.pdf", "img": "labels/hydrosol/h2rose-4oz.png"}}}}];
 const FIXED = {
   lotion:{items:FIXED_LOTIONS, sizes:['1oz','2oz','4oz'], h:'Lotion labels', lede:'These are finished designs. Pick the lotion and the bottle size, then download the print sheet.', label:'Lotion', what:'lotion'},
-  hydrosol:{items:FIXED_HYDROSOLS, sizes:['4oz'], h:'Hydrosol labels', lede:'These are finished designs for the 4oz bottles. Pick the hydrosol, then download the print sheet.', label:'Hydrosol', what:'hydrosol'}
+  hydrosol:{items:FIXED_HYDROSOLS, sizes:['4oz'], h:'Hydrosol labels', lede:'Pick a hydrosol to print. The new design opens first, and the old variation is one tap away. You can also start a new hydrosol. All are 4oz bottles.', label:'Hydrosol', what:'hydrosol'}
 };
-const LOT = {prod:null, size:null, cat:'lotion'};
+const LOT = {prod:null, size:null, cat:'lotion', variant:'new'};
 function renderLotion(){
   const F=FIXED[LOT.cat]||FIXED.lotion; $('lotH').textContent=F.h; $('lotLede').textContent=F.lede;
   const box=$('lotProducts'); box.innerHTML='';
@@ -1217,9 +1284,10 @@ function renderLotion(){
     const b=document.createElement(ready?'button':'div'); b.className='tile'+(ready?'':' soon')+(LOT.prod===p.id?' sel':'');
     if(!ready){ const tg=document.createElement('span'); tg.className='tag'; tg.textContent='Label coming'; b.appendChild(tg); }
     const tt=document.createElement('div'); tt.className='t'; tt.textContent=p.name; const dd=document.createElement('div'); dd.className='d'; dd.textContent=ready?(LOT.cat==='hydrosol'?p.d:Object.keys(p.sizes).join(' · ')):'Send the finished PDFs to switch this on.';
-    b.append(tt,dd); if(ready) b.onclick=()=>{ LOT.prod=p.id; const ks=Object.keys(p.sizes); LOT.size=ks.length===1?ks[0]:null; renderLotion(); setTimeout(()=>{ const r=$('lotResult'); if(r.firstChild) r.scrollIntoView({behavior:'smooth',block:'start'}); },50); };
+    b.append(tt,dd); if(ready) b.onclick=()=>{ LOT.prod=p.id; LOT.variant='new'; const ks=Object.keys(p.sizes); LOT.size=ks.length===1?ks[0]:null; renderLotion(); setTimeout(()=>{ const r=$('lotResult'); if(r.firstChild) r.scrollIntoView({behavior:'smooth',block:'start'}); },50); };
     box.appendChild(b);
   });
+  if(LOT.cat==='hydrosol'){ const nb=document.createElement('button'); nb.className='tile'; const a=document.createElement('div'); a.className='t'; a.textContent='New hydrosol'; const c=document.createElement('div'); c.className='d'; c.textContent='Start from the standard layout and type everything yourself.'; nb.append(a,c); nb.onclick=()=>hOpenNew('lotion'); box.appendChild(nb); }
   const p=F.items.find(x=>x.id===LOT.prod);
   $('lotSizeWrap').classList.toggle('hidden',!p || F.sizes.length===1);
   const sz=$('lotSizes'); sz.innerHTML='';
@@ -1227,24 +1295,312 @@ function renderLotion(){
   const res=$('lotResult'); res.innerHTML='';
   const it=p&&LOT.size?p.sizes[LOT.size]:null;
   if(!it) return;
+  const oldOn = LOT.cat==='hydrosol' && !!it.old && LOT.variant==='old';
+  const v = oldOn ? Object.assign({}, it, it.old) : it;
   const card=document.createElement('div'); card.className='card';
-  const pv=document.createElement('div'); pv.className='fixed-prev'; const im=document.createElement('img'); im.alt=p.name+' '+LOT.size; im.src=it.img; pv.appendChild(im);
+  const pv=document.createElement('div'); pv.className='fixed-prev'; const im=document.createElement('img'); im.alt=p.name+' '+LOT.size+(oldOn?' (old variation)':''); im.src=v.img; pv.appendChild(im);
   const ul=document.createElement('ul'); ul.className='checklist'; ul.style.marginTop='18px';
-  [[p.name+' · '+LOT.size,'ok'],['Paper: '+it.sheet,'ok'],it.upcNote?['Barcode '+it.upc+'. '+it.upcNote,'no']:['Barcode '+it.upc+' (matches the UPC list)','ok'],['Finished design. Prints exactly as approved.','ok']].forEach(([txt,c])=>{ const li=document.createElement('li'); li.className=c; const i=document.createElement('span'); i.className='i'; i.textContent=c==='no'?'!':'✓'; const s=document.createElement('span'); s.textContent=txt; li.append(i,s); ul.appendChild(li); });
+  [[p.name+' · '+LOT.size,'ok'],...(LOT.cat==='hydrosol'&&it.old?[[oldOn?'Old variation (the earlier design)':'New design','ok']]:[]),['Paper: '+it.sheet,'ok'],it.upcNote?['Barcode '+it.upc+'. '+it.upcNote,'no']:['Barcode '+it.upc+' (matches the UPC list)','ok'],['Finished design. Prints exactly as approved.','ok']].forEach(([txt,c])=>{ const li=document.createElement('li'); li.className=c; const i=document.createElement('span'); i.className='i'; i.textContent=c==='no'?'!':'✓'; const s=document.createElement('span'); s.textContent=txt; li.append(i,s); ul.appendChild(li); });
   const btn=document.createElement('button'); btn.className='btn accent wide'; const sp=document.createElement('span'); sp.textContent='Download print sheet (PDF)'; btn.appendChild(sp);
   btn.onclick=async()=>{ btn.disabled=true; const old=sp.textContent; sp.textContent='Getting the PDF…';
-    try{ const r=await fetch(it.file); if(!r.ok) throw new Error(r.status); const blob=await r.blob(); await saveFile(it.file.split('/').pop(), blob, 'Downloaded. Print at 100% on '+it.sheet.split(' · ')[0]+'.'); }
+    try{ const r=await fetch(v.file); if(!r.ok) throw new Error(r.status); const blob=await r.blob(); await saveFile(v.file.split('/').pop(), blob, 'Downloaded. Print at 100% on '+it.sheet.split(' · ')[0]+'.'); }
     catch(e){ toast('This label sheet only downloads from the website. Open establishgrowth.github.io/melissas-label-studio'); }
     btn.disabled=false; sp.textContent=old; };
   const tips=document.createElement('div'); tips.className='tips';
   [['1','Open the PDF and print at 100% or “Actual size”. Never “Fit to page.”'],['2','Print one test on plain paper first and hold it against a label sheet.'],['3','Load the '+it.sheet.split(' · ')[0]+' sheet and print. Inkjet printers only.']].forEach(([n,txt])=>{ const r=document.createElement('div'); r.className='row'; const a=document.createElement('span'); a.className='num'; a.textContent=n; const b=document.createElement('span'); b.textContent=txt; r.append(a,b); tips.appendChild(r); });
-  card.append(pv,ul,btn,tips); res.appendChild(card);
+  let sw=null, swNote=null;
+  if(LOT.cat==='hydrosol' && it.old){
+    sw=document.createElement('button'); sw.className='btn wide'; sw.style.marginTop='10px'; sw.textContent=oldOn?'← Back to the new design':'Open old variation';
+    sw.onclick=()=>{ LOT.variant=oldOn?'new':'old'; renderLotion(); setTimeout(()=>{ const r=$('lotResult'); if(r.firstChild) r.scrollIntoView({behavior:'smooth',block:'start'}); },50); };
+    if(!oldOn){ swNote=document.createElement('div'); swNote.className='help'; swNote.style.margin='8px 0 14px'; swNote.textContent='Need to change the text or the barcode? Open the old variation and use Edit this label. The editor does not have the new design yet.'; }
+  }
+  const parts=[pv,ul];
+  if(oldOn && HY_PRESETS.some(x=>x.id===p.id)){ const eb=document.createElement('button'); eb.className='btn wide'; eb.style.marginBottom='10px'; eb.textContent='Edit this label (old design: change the name, text, barcode)'; eb.onclick=()=>hOpenPreset(p.id,LOT.from==='lib'?'lotion':'lotion'); parts.push(eb); }
+  parts.push(btn); if(sw) parts.push(sw); if(swNote) parts.push(swNote); parts.push(tips);
+  card.append(...parts);
+  res.appendChild(card);
 }
-$('ptLotion').onclick=()=>{ LOT.cat='lotion'; LOT.prod=null; LOT.size=null; LOT.from='ptype'; go('lotion'); };
-$('ptHydrosol').onclick=()=>{ LOT.cat='hydrosol'; LOT.prod=null; LOT.size=null; LOT.from='ptype'; go('lotion'); };
+$('ptLotion').onclick=()=>{ LOT.variant='new'; LOT.cat='lotion'; LOT.prod=null; LOT.size=null; LOT.from='ptype'; go('lotion'); };
+$('ptHydrosol').onclick=()=>{ LOT.variant='new'; LOT.cat='hydrosol'; LOT.prod=null; LOT.size=null; LOT.from='ptype'; go('lotion'); };
+/* ================= Hydrosol label: 4oz, OnlineLabels OL2097WJ (6" x 2", 5 per sheet) =================
+   Layout measured from the user's example "frankincense 4oz.pdf" (Dec 5 2026). Everything below is in the
+   example's own units ("DU"). A label is 493.7 x 164.6 DU and prints at 87.5% so it fills the 432 x 144 pt label,
+   exactly the way the finished designs on the website sheets were placed.
+   Fonts: Avenir LT Pro and Futura LT Pro are not free to embed, so open look-alikes are used for typed text:
+   Nunito Sans (for Avenir) and Jost (for Futura). Finished designs still print in the real fonts. */
+const HY = {
+  K:0.875, X0:39.2, Y0:69.74, W:432, H:144,
+  CX:324.15, LX:89.54, LW:150, LWS:[134,142,150],
+  DIR:7.0, ING:6.75, DIR_LEAD:1.044, ING_LEAD:1.0, TOP:81.85, GAP_LINES:2.0, F_MIN:0.86,
+  LIMIT_ORIGIN:163.5, LIMIT_NONE:176.0,
+  RULE1:168.1, ORIGIN_BASE:177.28, ORIGIN_SIZE:7.48, RULE2:180.1, RULE_W:108.5, RULE_H:0.8,
+  GUIDE:189.24, LETTERS:201.19, WEB:211.61, ADDR:219.86, BOT_SIZE:8.44,
+  BADGE_BASE:157.72, BADGE_SIZE:8.0,
+  TITLE_BASE:177.64, TITLE:20.02, TITLE_MIN:11, TITLE_MAXW:150,
+  SUB1_BASE:194.27, SUB1:14.25, SUB1_MIN:8,
+  RULE3:197.9, RULE4:212.0, RULE34_X0:278.3, RULE34_X1:371.5, RULE34_H:0.4, SUB2_BASE:208.06, SUB2:10.8,
+  SIZE_BASE:222.9, SIZE_SIZE:9.28, BAR_X:323.1, BAR_Y0:215.7, BAR_Y1:226.4, BAR_W:0.3, SIZE_GAP:3.5,
+  SIDE_X0:427.25, SIDE_PITCH:6.67, SIDE_SIZE:6.56, SIDE_CY:155.7, SIDE_MAXLINES:5, SIDE_MAXLEN:140,
+  BC_X0:460.69, BC_BAR_H:16.43, BC_GUARD_EXT:3.32, BC_YB:191.62, BC_LEN:74.37, BC_DIGIT:7.3, BC_DX:478.0, BC_BASE_X:483.4, BC_PITCH:5.5
+};
+const HY_RED=[0.698,0.161,0.18];
+const HY_ASSETS = __HY_ASSETS__;
+const hyx = x=>(x-HY.X0)*HY.K, hyy = y=>(y-HY.Y0)*HY.K;
+const FONTCSS = {book:'MBBook', obl:'MBObl', jb:'MBJostBook', jm:'MBJostMed', nr:'MBNunitoR', nm:'MBNunitoM', nbi:'MBNunitoBI'};
+
+/* characters a font can't draw are dropped, and the subscript 2 (as in H₂Rose) is drawn as a small lowered 2 */
+function hySafe(key,str){ const f=FK[key]; let o=''; for(const ch of String(str||'')){ if(ch==='₂'){ o+=ch; continue; } if(f.hasGlyphForCodePoint(ch.codePointAt(0))) o+=ch; } return o; }
+function hySegs(key,str,s){ const out=[]; let buf=''; for(const ch of str){ if(ch==='₂'){ if(buf) out.push({str:buf,s,dy:0}); buf=''; out.push({str:'2',s:s*0.62,dy:s*0.2}); } else buf+=ch; } if(buf) out.push({str:buf,s,dy:0}); return out; }
+function hyW(key,str,s){ return hySegs(key,hySafe(key,str),s).reduce((a,g)=>a+textWidth(key,g.str,g.s),0); }
+function hyText(ops,key,str,x,y,s,col,rot){
+  str=hySafe(key,str); if(!str) return;
+  if(rot){ let off=0; for(const g of hySegs(key,str,s)){ ops.push({t:'text',x:hyx(x+0),y:hyy(y-off),s:g.s*HY.K,f:key,str:g.str,col,rot}); off+=textWidth(key,g.str,g.s); } return; }
+  let cx=x; for(const g of hySegs(key,str,s)){ ops.push({t:'text',x:hyx(cx),y:hyy(y+g.dy),s:g.s*HY.K,f:key,str:g.str,col}); cx+=textWidth(key,g.str,g.s); }
+}
+function hyCentered(ops,key,str,cx,y,s,col){ hyText(ops,key,str,cx-hyW(key,str,s)/2,y,s,col); }
+function hyRect(ops,x0,y0,x1,y1){ ops.push({t:'rect',x0:hyx(x0),y0:hyy(y0),x1:hyx(x1),y1:hyy(y1)}); }
+
+/* wrap text made of runs in different fonts. A word can break after a hyphen. */
+function hyWords(runs){
+  const out=[];
+  for(const r of runs){ for(const tok of String(r.t).split(/\s+/).filter(Boolean)){ const parts=tok.match(/[^-]+-?|-/g)||[tok]; parts.forEach((p,i)=>out.push({w:p,f:r.f,join:i>0})); } }
+  return out;
+}
+function hyWrap(words,size,maxw){
+  const lines=[]; let cur=[],w=0; const sp=textWidth('nr',' ',size);
+  for(const wd of words){
+    const ww=hyW(wd.f,wd.w,size); const gap=cur.length&&!wd.join?sp:0;
+    if(cur.length && w+gap+ww>maxw){ lines.push(cur); cur=[]; w=0; }
+    const g=cur.length&&!wd.join?sp:0; cur.push({w:wd.w,f:wd.f,join:wd.join||!cur.length}); w+=g+ww;
+  }
+  if(cur.length) lines.push(cur); return lines;
+}
+function hyDrawRuns(ops,line,x,y,size){
+  let cx=x, runs=[];
+  line.forEach(it=>{ const str=(it.join?'':' ')+it.w; const last=runs[runs.length-1]; if(last&&last.f===it.f) last.str+=str; else runs.push({f:it.f,str}); });
+  if(runs.length) runs[0].str=runs[0].str.replace(/^ /,'');
+  for(const r of runs){ hyText(ops,r.f,r.str,cx,y,size,null); cx+=hyW(r.f,r.str,size); }
+}
+function hyIngRuns(text){
+  const body=String(text||'').trim(); if(!body) return [];
+  const runs=[{t:'Ingredients:',f:'nm'}];
+  body.split('*').forEach((p,i)=>{ if(p.trim()) runs.push({t:p,f:i%2?'nbi':'nr'}); });
+  return runs;
+}
+function hyLeftBlock(spec){
+  const dirWords=hyWords(spec.directions?[{t:spec.directions,f:'nm'}]:[]);
+  const ingWords=hyWords(hyIngRuns(spec.ingredients));
+  const limit = spec.origin ? HY.LIMIT_ORIGIN : HY.LIMIT_NONE;
+  let best=null;
+  /* biggest text first; at each size try the narrow column first (like the finished designs), then wider */
+  search: for(let f=1.0; f>=HY.F_MIN-1e-9; f=Math.round((f-0.02)*100)/100){
+    for(const W of HY.LWS){
+      const D=HY.DIR*f, I=HY.ING*f; const dl=hyWrap(dirWords,D,W), il=hyWrap(ingWords,I,W);
+      const dirY=[], ingY=[]; let y=HY.TOP;
+      dl.forEach(()=>{ dirY.push(y); y+=D*HY.DIR_LEAD; });
+      let last=dl.length?dirY[dirY.length-1]:HY.TOP;
+      if(il.length){ let iy = dl.length ? last + D*HY.DIR_LEAD*HY.GAP_LINES : HY.TOP; il.forEach(()=>{ ingY.push(iy); iy+=I*HY.ING_LEAD; }); last=ingY[ingY.length-1]; }
+      best={f,D,I,dl,il,dirY,ingY,last,limit,W,fits:last<=limit+1e-6};
+      if(best.fits) break search;
+    }
+  }
+  best.pct = Math.round((best.last-HY.TOP+HY.DIR)/(limit-HY.TOP+HY.DIR)*100);
+  return best;
+}
+function hySideLines(spec){ return String(spec.side||'').split('\n').map(s=>s.replace(/\s+$/,'').replace(/^\s+/,'')).filter(Boolean); }
+function hyFit(key,str,base,min,maxw){ const w=hyW(key,str,1); let s=base; if(w*s>maxw) s=maxw/w; s=Math.floor(s*100)/100; return {s:Math.max(s,min), fits:s>=min-1e-6, shrunk:s<base-0.005}; }
+
+function hydroLayout(spec){
+  const ops=[]; const name=hySafe('nm',spec.name||'');
+  const L=hyLeftBlock(spec);
+  L.dl.forEach((ln,i)=>hyDrawRuns(ops,ln,HY.LX,L.dirY[i],L.D));
+  L.il.forEach((ln,i)=>hyDrawRuns(ops,ln,HY.LX,L.ingY[i],L.I));
+  const origin=hySafe('jm',(spec.origin||'').replace(/\s+/g,' ').trim());
+  const originFits = !origin || hyW('jm',origin,HY.ORIGIN_SIZE)<=HY.LW+20;
+  if(origin){
+    const rw=Math.max(HY.RULE_W,hyW('jm',origin,HY.ORIGIN_SIZE));
+    hyRect(ops,HY.LX,HY.RULE1,HY.LX+rw,HY.RULE1+HY.RULE_H); hyText(ops,'jm',origin,HY.LX,HY.ORIGIN_BASE,HY.ORIGIN_SIZE,null); hyRect(ops,HY.LX,HY.RULE2,HY.LX+rw,HY.RULE2+HY.RULE_H);
+  }
+  hyText(ops,'jm','See Our Aromatherapy Guide.',HY.LX,HY.GUIDE,HY.BOT_SIZE,HY_RED);
+  hyText(ops,'jm','B•C•D•F•I•M•N•P•S•T',HY.LX,HY.LETTERS,HY.BOT_SIZE,HY_RED);
+  hyText(ops,'jb','MelissasBotanicals.com',HY.LX,HY.WEB,HY.BOT_SIZE,null);
+  hyText(ops,'jb','Minneapolis, MN 55438',HY.LX,HY.ADDR,HY.BOT_SIZE,null);
+  const fishDx=(HY.LX+hyW('jb','Minneapolis, MN 55438',HY.BOT_SIZE)+2.8-185.83)*HY.K;   // the fish sits just after the address
+  for(const v of HY_ASSETS.fish) ops.push({t:'vec',d:v.d,fill:v.fill,dx:fishDx});
+  for(const v of HY_ASSETS.logo) ops.push({t:'vec',d:v.d,fill:v.fill,stroke:v.stroke,w:v.w});
+  const badge=hySafe('nm',(spec.badge||'').toUpperCase().trim());
+  if(badge) hyCentered(ops,'nm',badge,HY.CX,HY.BADGE_BASE,HY.BADGE_SIZE,null);
+  const T=hyFit('nm',name,HY.TITLE,HY.TITLE_MIN,HY.TITLE_MAXW);
+  if(name) hyCentered(ops,'nm',name,HY.CX,HY.TITLE_BASE,T.s,null);
+  const sub1=hySafe('nm',(spec.sub1||'').trim()); const S1=hyFit('nm',sub1,HY.SUB1,HY.SUB1_MIN,HY.TITLE_MAXW);
+  if(sub1) hyCentered(ops,'nm',sub1,HY.CX,HY.SUB1_BASE,S1.s,null);
+  const sub2=hySafe('nr',(spec.sub2||'').trim()); const S2=hyFit('nr',sub2,HY.SUB2,6,HY.TITLE_MAXW);
+  if(sub2){ hyRect(ops,HY.RULE34_X0,HY.RULE3,HY.RULE34_X1,HY.RULE3+HY.RULE34_H); hyCentered(ops,'nr',sub2,HY.CX,HY.SUB2_BASE,S2.s,HY_RED); hyRect(ops,HY.RULE34_X0,HY.RULE4,HY.RULE34_X1,HY.RULE4+HY.RULE34_H); }
+  const size=hySafe('jb',(spec.size||'').trim()), vol=hySafe('jb',(spec.vol||'').trim());
+  if(size) hyText(ops,'jb',size,HY.BAR_X-HY.SIZE_GAP-hyW('jb',size,HY.SIZE_SIZE),HY.SIZE_BASE,HY.SIZE_SIZE,null);
+  if(vol) hyText(ops,'jb',vol,HY.BAR_X+HY.BAR_W+HY.SIZE_GAP,HY.SIZE_BASE,HY.SIZE_SIZE,null);
+  if(size&&vol) hyRect(ops,HY.BAR_X,HY.BAR_Y0,HY.BAR_X+HY.BAR_W,HY.BAR_Y1);
+  /* right side text, reading bottom to top, each line centred on the label */
+  const side=hySideLines(spec).map(l=>hySafe('nr',l)); let sideFits=side.length<=HY.SIDE_MAXLINES; let sideSize=HY.SIDE_SIZE;
+  const longest=Math.max(0,...side.map(l=>hyW('nr',l,1)));
+  if(longest*sideSize>HY.SIDE_MAXLEN){ sideSize=HY.SIDE_MAXLEN/longest; if(sideSize<5.4) sideFits=false; }
+  if(spec.upc && side.length>HY.SIDE_MAXLINES-0) { /* already flagged */ }
+  side.slice(0,HY.SIDE_MAXLINES).forEach((l,i)=>{ const w=hyW('nr',l,sideSize); hyText(ops,'nr',l,HY.SIDE_X0+i*HY.SIDE_PITCH,HY.SIDE_CY+w/2,sideSize,null,90); });
+  /* barcode, reading bottom to top, digits on the right (same drawing as the oil labels) */
+  if(spec.upc){
+    const {p,g}=upcModules(spec.upc); const m=HY.BC_LEN/95; const yb=HY.BC_YB;
+    let i=0; while(i<95){ if(p[i]==='1'){ let j=i; while(j<95&&p[j]==='1'&&g[j]===g[i]) j++; const ext=g[i]?HY.BC_GUARD_EXT:0; hyRect(ops,HY.BC_X0,yb-j*m,HY.BC_X0+HY.BC_BAR_H+ext,yb-i*m); i=j; } else i++; }
+    const dig=(ch,cy)=>{ const w=textWidth('nr',ch,HY.BC_DIGIT); ops.push({t:'text',x:hyx(HY.BC_BASE_X),y:hyy(cy+w/2),s:HY.BC_DIGIT*HY.K,f:'nr',str:ch,rot:90}); };
+    const group=(str,u)=>{ const c=yb-u*m; [...str].forEach((ch,j)=>dig(ch,c+(2-j)*HY.BC_PITCH)); };
+    group(spec.upc.slice(1,6),24.8); group(spec.upc.slice(6,11),70.5); dig(spec.upc[0],yb+7.0*m); dig(spec.upc[11],yb-102.3*m);
+  }
+  const fits = L.fits && T.fits && S1.fits && S2.fits && sideFits && originFits;
+  return {ops, side:{fits:L.fits&&sideFits&&originFits, pct:L.pct, f:L.f, sideLines:side.length}, center:{fits:T.fits&&S1.fits&&S2.fits, shrunk:T.shrunk, titleSize:T.s}, nameSize:T.s, hydro:true, fits};
+}
+/* ================= Hydrosol editor ================= */
+const HY_DIR = "Directions: Mist liberally after cleansing & throughout the day to hydrate & plump skin, softening the appearance of fine lines & wrinkles. Lock in hydration with our moisturizers for lasting results.";
+const HY_SIDE = "Store in a cool, dark place.\nOur hydrosols are Preservative-Free,\nUV Treated, and Microfiltered.\nUse within 6 to 12 months.\nCloudiness indicates spoilage.";
+const HY_SUB1 = "Medicinal Hydrosol", HY_SUB2 = "Living Aromatic Water";
+const HY_NOTE_CREST = 'The finished Trifecta design has its own crest under the logo. The editor uses the standard drop and heart. To print the crest, use the finished design.';
+const hyPreset = (id,name,badge,title,origin,ingredients,extra) => Object.assign({id,name,badge,title,origin,ingredients,sub1:HY_SUB1,sub2:HY_SUB2,size:'4oz',vol:'120ml',directions:HY_DIR,side:HY_SIDE},extra||{});
+/* Text copied from the finished designs. `title` is the product's name on the UPC list (null = not on the list). *Stars* print in bold italic. */
+const HY_PRESETS = [
+  hyPreset('rose-otto','Rose Otto','ORGANIC','Rose Otto Hydrosol','Enio · Kazanlak Valley · Bulgaria','100% Organic Bulgarian *Rosa damascena* hydrosol, distilled from hand-picked, eugenol-rich pink roses at critical bloom. Small batch retained E.O. distillation.'),
+  hyPreset('rose-white','Rose, White','ORGANIC','Rose, White Hydrosol','Enio · Kazanlak Valley · Bulgaria','100% Organic Bulgarian *Rosa alba* (rare white rose) hydrosol, distilled from hand-picked roses at critical bloom. Small batch retained E.O. distillation.'),
+  hyPreset('geranium-rose','Geranium, Rose','ORGANIC','Geranium, Rose Hydrosol','Vercheny · Provence · France','100% Organic French *Pelargonium graveolens* hydrosol. Primary distillation. Freshly harvest top flowering 4 inches at critical bloom. Small batch retained E.O. distillation.'),
+  hyPreset('frankincense','Frankincense','ORGANIC','Frankincense Hydrosol','Dhofar Region · Oman','Unparalleled 32-hour hydro-distillation resulting in 5% frankincense essential oil content from hand-picked, pure resin tears only. Organically certified *Boswellia sacra/carterii.*'),
+  hyPreset('helichrysum','Helichrysum','WILDCRAFTED','Helichrysum Hydrosol','Bastia · Corsica · France','100% Ethically Wildcrafted Corsican *Helichrysum italicum var serotinum* (immortelle) hydrosol. Primary distillation.Traditionally hand sickle cut (top flowering 4 inches) at critical bloom. Small batch retained E.O. distillation.'),
+  hyPreset('lavender-french','Lavender, French','ORGANIC','Lavender Hydrosol','Vercheny · Provence · France','100% Organic High-Alps French *Lavandula angustifolia* hydrosol. Primary distillation. Freshly harvest top flowering 4 inches at critical bloom. Small batch retained E.O. distillation.'),
+  hyPreset('wild-lavender','Lavender','WILDCRAFTED',null,'Drôme Valley · Provence · France','100% Ethically Wildcrafted High-Alps French *Lavandula angustifolia* hydrosol. Primary distillation.Traditionally hand sickle cut (top flowering 4 inches)at critical bloom. Small batch retained E.O. distillation.'),
+  hyPreset('neroli','Neroli','ORGANIC','Neroli Hydrosol','Ange · Grasse · Provence · France','100% Organic French *Citrus aurantium* (Neroli / Orange blossom) hydrosol. Primary steam distillation of handpicked blossoms only. Small batch retained E.O. distillation.'),
+  hyPreset('trifecta','Trifecta','ORGANIC',null,'Kazanlak Valley · Grasse · Vercheny','100% Organic Rose Otto, Neroli & High-Alps Lavender hydrosols, expertly formulated. Primary steam distillation. Small batch retained E.O. distillation.'),
+  hyPreset('trifecta-cocktail','Trifecta','ORGANIC',null,'Kazanlak Valley · Grasse · Vercheny','100% Organic Rose Otto, Neroli & High-Alps Lavender hydrosols, expertly formulated. Primary steam distillation. Small batch retained E.O. distillation. Delicious in cocktails & mocktails',{note:HY_NOTE_CREST}),
+  hyPreset('h2rose','H₂Rose','','H2Rose','Enio · Kazanlak Valley · Bulgaria','100% Organic Bulgarian Rose Otto & Rare White Rose essential oils suspended in Rosa damascena hydrosol & flower essences.',{sub1:'complete hydration',sub2:'',note:'The finished H\u2082Rose design uses a special font for the name and a slightly different layout. The editor uses the standard fonts. To print it exactly, use the finished design.'})
+];
+const HY_FIELDS = ['hName','hBadge','hSub1','hSub2','hSize','hVol','hDirs','hIngr','hOrigin','hSide'];
+const HS = {note:'', presetId:null, origName:'', title:null, upcCode:'', upcState:'none', badCode:null, newProduct:false, answeredName:null, editingId:null, from:'lotion', pending:null};
+
+const hv = id => $(id).value.replace(/[ \t]+/g,' ').trim();
+function hBarcodeOn(){ return !!HS.upcCode && HS.upcState==='ok' && !HS.newProduct; }
+function hSpec(){
+  return {kind:'hydrosol', name:hv('hName'), badge:hv('hBadge'), sub1:hv('hSub1'), sub2:hv('hSub2'), size:hv('hSize'), vol:hv('hVol'),
+    directions:$('hDirs').value.replace(/\s+/g,' ').trim(), ingredients:$('hIngr').value.replace(/\s+/g,' ').trim(), origin:hv('hOrigin'), side:$('hSide').value,
+    upc:hBarcodeOn()?HS.upcCode:'', line1:hv('hName'), line2:''};
+}
+function hFill(d){
+  $('hName').value=d.name||''; $('hBadge').value=d.badge||''; $('hSub1').value=d.sub1||''; $('hSub2').value=d.sub2||''; $('hSize').value=d.size||'4oz'; $('hVol').value=d.vol||'120ml';
+  $('hDirs').value=d.directions||''; $('hIngr').value=d.ingredients||''; $('hOrigin').value=d.origin||''; $('hSide').value=d.side||'';
+}
+function hLookup(title){ if(!title) return {state:'none',upc:'',bad:null}; const r=lookupUpc(title,'4oz'); return r.state==='ok'?{state:'ok',upc:r.upc,bad:null}:{state:r.state==='gone'?'multi':r.state,upc:'',bad:r.bad||null}; }
+function hOpenPreset(id,from){
+  const p=HY_PRESETS.find(x=>x.id===id); if(!p) return;
+  const u=hLookup(p.title);
+  Object.assign(HS,{note:p.note||'', presetId:p.id, origName:p.name, title:p.title, upcCode:u.upc, upcState:u.state, badCode:u.bad, newProduct:false, answeredName:p.name, editingId:null, from:from||'lotion'});
+  hFill(p); go('hydro');
+}
+function hOpenNew(from){
+  Object.assign(HS,{note:'', presetId:null, origName:'', title:null, upcCode:'', upcState:'none', badCode:null, newProduct:false, answeredName:'', editingId:null, from:from||'lotion'});
+  hFill({name:'',badge:'ORGANIC',sub1:HY_SUB1,sub2:HY_SUB2,size:'4oz',vol:'120ml',directions:HY_DIR,ingredients:'',origin:'',side:HY_SIDE}); go('hydro');
+}
+function hOpenSaved(id){
+  const r=Archive.recs.get(id); if(!r) return; const h=r.h||{};
+  const u=hLookup(r.title);
+  Object.assign(HS,{note:(HY_PRESETS.find(x=>x.id===r.preset)||{}).note||'', presetId:r.preset||null, origName:r.origName||'', title:r.title||null, upcCode:u.upc, upcState:u.state, badCode:u.bad, newProduct:!!r.newProduct, answeredName:r.line1||'', editingId:id, from:'view'});
+  hFill({name:r.line1,badge:h.badge,sub1:h.sub1,sub2:h.sub2,size:h.size,vol:h.vol,directions:h.directions,ingredients:h.ingredients,origin:h.origin,side:h.side}); go('hydro');
+}
+function hEnter(){ hRender(); }
+
+/* ---- name change: "Is this a new hydrosol?" ---- */
+function askBox(title, body, yesLabel, noLabel){
+  return new Promise(res=>{
+    $('mTitle').textContent=title; $('mBody').textContent=body; $('mYes').textContent=yesLabel; $('mNo').textContent=noLabel; $('modal').classList.add('on');
+    const done=v=>{ $('modal').classList.remove('on'); $('mYes').textContent='Remove'; $('mNo').textContent='Cancel'; res(v); };
+    $('mNo').onclick=()=>done(false); $('mYes').onclick=()=>done(true);
+  });
+}
+function hCommitName(){
+  if(HS.pending) return HS.pending;
+  const name=hv('hName');
+  if(!HS.upcCode || name===HS.answeredName) { if(!HS.upcCode) HS.answeredName=name; return Promise.resolve(); }
+  if(!name) return Promise.resolve();
+  if(name===HS.origName){ HS.newProduct=false; HS.answeredName=name; hRender(); return Promise.resolve(); }
+  HS.pending=askBox('Is this a new hydrosol?', `Changing the name will not make a new barcode. If this is a new hydrosol, the barcode comes off this label, because ${HS.upcCode} belongs to “${HS.origName}”. If you are only fixing the name, the barcode stays.`, 'Yes, it is new', 'No, same hydrosol').then(yes=>{
+    HS.answeredName=name; HS.newProduct=yes; HS.pending=null; hRender();
+    toast(yes?'Barcode removed. This label is a new hydrosol.':'Name changed. The barcode stays.');
+  });
+  return HS.pending;
+}
+
+function hBarcodeBox(){
+  const box=$('hBc'); box.innerHTML='';
+  if(hBarcodeOn()){ box.appendChild(statusBox('ok','Barcode '+HS.upcCode,'From the UPC list for “'+HS.origName+'” (4oz). It prints as long as the name stays the same product.')); return; }
+  if(HS.newProduct && HS.upcCode){
+    const s=statusBox('warn','New hydrosol: barcode removed','The number '+HS.upcCode+' belongs to “'+HS.origName+'”. This label prints without a barcode. To get one, add the new hydrosol to the UPC list first.');
+    const b=document.createElement('button'); b.className='linkbtn'; b.textContent='Undo: it is not a new hydrosol'; b.onclick=()=>{ HS.newProduct=false; HS.answeredName=hv('hName'); hRender(); }; s._body.appendChild(b); box.appendChild(s); return;
+  }
+  if(HS.upcState==='invalid') { box.appendChild(statusBox('bad','No barcode','The number on the UPC list for this product ('+HS.badCode+') fails its check digit, so a barcode can\'t be made from it.')); return; }
+  if(HS.upcState==='multi') { box.appendChild(statusBox('bad','No barcode','The UPC list has more than one number for this product, so no barcode is made until the list is fixed.')); return; }
+  box.appendChild(statusBox('warn','No barcode on this label', HS.presetId ? 'This hydrosol isn\'t on the UPC list yet, so the label prints without a barcode. The finished design carries its own number (flagged “confirm before selling”).' : 'A new hydrosol isn\'t on the UPC list, so the label prints without a barcode. Add it to the UPC list to get one.'));
+}
+function hRender(){
+  const sp=hSpec(); const L=hydroLayout(sp);
+  drawLabelSvg($('hPv'), sp, true);
+  hBarcodeBox(); $('hNote').textContent=HS.note||''; $('hNote').classList.toggle('hidden',!HS.note);
+  $('hTitle').textContent = HS.presetId||HS.editingId ? 'Edit this hydrosol label.' : 'New hydrosol label.';
+  const over=L.side.pct>100||!L.side.fits;
+  $('hMeterFill').style.width=Math.min(100,L.side.pct)+'%'; $('hMeter').classList.toggle('over',over);
+  $('hMeterTxt').textContent = !L.side.fits ? 'Too long. Shorten the directions or ingredients.' : (L.side.f<0.999?'Left side space (text shrinks a little to fit)':'Left side space'); $('hMeterPct').textContent=Math.min(L.side.pct,999)+'%';
+  const msgs={};
+  if(!sp.name) msgs.hName='Type the product name.'; else if(!L.center.fits) msgs.hName='This name is too long for the label. Shorten it.'; else if(L.center.shrunk) msgs.hName='Long name: it prints a little smaller so it fits.';
+  if(L.side.sideLines>HY.SIDE_MAXLINES) msgs.hSide='Only 5 lines fit on the right side.';
+  document.querySelectorAll('[data-hmsg]').forEach(e=>{ const k=e.dataset.hmsg; e.textContent=msgs[k]||''; e.parentElement.classList.toggle('err',!!msgs[k] && !/smaller/.test(msgs[k])); e.parentElement.classList.toggle('note',!!msgs[k] && /smaller/.test(msgs[k])); });
+  const bad=!sp.name||!L.fits; $('hSheet').disabled=bad; $('hSingle').disabled=bad;
+  return {sp,L};
+}
+HY_FIELDS.forEach(id=>$(id).addEventListener('input',hRender));
+$('hName').addEventListener('change',()=>hCommitName());
+$('hName').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('hName').blur(); } });
+document.querySelectorAll('[data-hbadge]').forEach(b=>b.onclick=()=>{ $('hBadge').value=b.dataset.hbadge; hRender(); });
+$('hSideReset').onclick=()=>{ $('hSide').value=HY_SIDE; hRender(); };
+$('hDirsReset').onclick=()=>{ $('hDirs').value=HY_DIR; hRender(); };
+$('hBackBtn').onclick=()=>{ go(HS.from==='view'?'view':'lotion'); };
+
+/* ---- saving + printing ---- */
+function hRecord(sp, existing){
+  const now=new Date().toISOString();
+  return {kind:'hydrosol', size:'4oz', title:HS.title||null, preset:HS.presetId||null, origName:HS.origName||'', newProduct:!!HS.newProduct, line1:sp.name, line2:'', upc:sp.upc||'',
+    h:{badge:sp.badge, sub1:sp.sub1, sub2:sp.sub2, size:sp.size, vol:sp.vol, directions:sp.directions, ingredients:sp.ingredients, origin:sp.origin, side:sp.side},
+    createdAt:(existing&&existing.createdAt)||now, updatedAt:now, printedAt:(existing&&existing.printedAt)||null};
+}
+async function hSave(quiet){
+  await hCommitName(); const sp=hSpec(); if(!sp.name){ toast('Type the product name first.'); return null; }
+  let existing=HS.editingId?Archive.recs.get(HS.editingId):null;
+  const keyTitle=(HS.newProduct||!HS.title)?null:HS.title;
+  let id=existing?existing.id:makeId('4oz', keyTitle, sp.name, '');
+  if(!existing && Archive.recs.has(id)) existing=Archive.recs.get(id);
+  if(Archive.mode==='loading'){ toast('Saved labels are still loading. Try again in a moment.'); return null; }
+  const rec=hRecord(sp,existing);
+  try{ await Archive.put(id,rec); HS.editingId=id; if(!quiet) toast(existing?'Updated in Saved labels.':'Saved to Saved labels.'); return id; }
+  catch(e){ toast(saveErrorText(e)); return null; }
+}
+async function hDownload(mode,btn){
+  await hCommitName(); const {sp,L}=hRender(); if(!sp.name||!L.fits){ toast('A few things need fixing first.'); return; }
+  const id=await hSave(true);
+  await download(mode,btn,sp,id);
+}
+$('hSheet').onclick=()=>hDownload('sheet',$('hSheet'));
+$('hSingle').onclick=()=>hDownload('single',$('hSingle'));
+$('hSaveBtn').onclick=()=>hSave(false);
+
+/* ---- how finished-design page and saved labels reach the editor ---- */
+function recHydroSpec(r,upc){ const h=r.h||{}; return {kind:'hydrosol',name:r.line1||'',badge:h.badge||'',sub1:h.sub1||'',sub2:h.sub2||'',size:h.size||'4oz',vol:h.vol||'',directions:h.directions||'',ingredients:h.ingredients||'',origin:h.origin||'',side:h.side||'',upc:upc||'',line1:r.line1||'',line2:'',sizeKey:'4oz'}; }
+Object.assign(window.MB,{hydroLayout, HY_PRESETS, hySpecFromPreset:(id,upc)=>{ const p=HY_PRESETS.find(x=>x.id===id); return Object.assign({kind:'hydrosol',name:p.name,badge:p.badge,sub1:p.sub1,sub2:p.sub2,size:p.size,vol:p.vol,directions:p.directions,ingredients:p.ingredients,origin:p.origin,side:p.side,upc:upc||''}); }});
+
 function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2800); }
 Archive.on(()=>{ if(st.step==='home') renderHome(); if(st.step==='lib') renderLib(); if(st.step===3 && st.upcState) showPick(); });
 renderSteps(); render(); renderHome(); Archive.init();
 </script>
 </body>
 </html>
+
+</body></html>

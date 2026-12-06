@@ -44,6 +44,12 @@ def main():
         "__FONT_OBL__": b64(P("fonts", "URWGothic-BookOblique.otf")),
         "__LOGO_SVG__": b64(P("logo_2026.svg")),
         "__LOGO_PATHS__": open(P("logo_paths.json")).read(),
+        "__HY_ASSETS__": open(P("hydrosol_assets.json")).read(),
+        "__FONT_JB__": b64(P("fonts", "MBJostBook.ttf")),
+        "__FONT_JM__": b64(P("fonts", "MBJostMed.ttf")),
+        "__FONT_NR__": b64(P("fonts", "MBNunitoR.ttf")),
+        "__FONT_NM__": b64(P("fonts", "MBNunitoM.ttf")),
+        "__FONT_NBI__": b64(P("fonts", "MBNunitoBI.ttf")),
         "__UPC__": json.dumps(out).replace("<", "\\u003c"),
     }.items():
         h = h.replace(k, v)
