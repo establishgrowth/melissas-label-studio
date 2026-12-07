@@ -199,6 +199,14 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .chips.cats,.chips.sizes{width:100%}
 .chip .n{margin-left:6px;font-size:11px;opacity:.6}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:6px}
+.folder{text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);padding:22px 20px;cursor:pointer;display:flex;flex-direction:column;gap:6px;font:inherit;color:inherit}
+.folder:hover{border-color:var(--ink)}
+.folder svg{margin-bottom:6px}
+.folder .fn{font-size:16px;font-weight:600}
+.folder .fc{font-size:13px;color:var(--ink-2)}
+.folder-bar{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.folder-bar h2{margin:0;font-size:20px}
 .lib-head{grid-column:1/-1;font-size:16px;font-weight:600;margin:14px 0 0}
 .lib-head:first-child{margin-top:0}
 .lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
@@ -455,9 +463,11 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
   <section class="screen" data-s="hydro">
     <button class="btn ghost" id="hBackBtn" style="padding-left:0">← Back</button>
     <h1 id="hTitle">Edit this hydrosol label.</h1>
+    <button class="btn wide hidden" id="hVerBtn" style="margin-bottom:10px"><span>View Living Aromatic Water version</span></button>
     <p class="lede">Change anything you like. The preview updates as you type, and the barcode always comes from the UPC list.</p>
     <div class="hprev"><div class="stage"><svg id="hPv" viewBox="-4 -4 440 152" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
     <div id="hBc"></div>
+    <button class="btn ghost wide hidden" id="hOrigBtn" style="margin-bottom:12px"><span>Download the original finished design (exact fonts)</span></button>
     <div class="status warn hidden" id="hNote" style="margin-top:0;margin-bottom:14px;font-size:13.5px"></div>
     <div class="card">
       <h3>Front of the label</h3><p class="sub">The middle, under the logo.</p>
@@ -466,7 +476,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
         <div class="f"><label>Badge <span class="opt">optional</span></label><input id="hBadge" autocomplete="off" placeholder="ORGANIC"><div class="chips-row"><button type="button" class="chip" data-hbadge="ORGANIC">Organic</button><button type="button" class="chip" data-hbadge="WILDCRAFTED">Wildcrafted</button><button type="button" class="chip" data-hbadge="">None</button></div></div>
         <div class="f"><label>Line under the name <span class="opt">optional</span></label><input id="hSub1" autocomplete="off" placeholder="Medicinal Hydrosol"></div>
       </div>
-      <div class="f"><label>Red line <span class="opt">optional</span></label><input id="hSub2" autocomplete="off" placeholder="Living Aromatic Water"><div class="help">Leave it blank to take this line and its two rules off.</div></div>
+      <div class="f"><label>Red line <span class="opt">optional</span></label><input id="hSub2" autocomplete="off" placeholder="Botanical Hydration Concentrate"><div class="help">Leave it blank to take this line and its two rules off.</div></div>
       <div class="grid2">
         <div class="f"><label>Size</label><input id="hSize" autocomplete="off"></div>
         <div class="f"><label>Volume</label><input id="hVol" autocomplete="off"></div>
@@ -499,13 +509,15 @@ h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12;lett
   <!-- LIBRARY -->
   <section class="screen" data-s="lib">
     <h1>Saved labels</h1>
-    <p class="lede">Every label that's been made, plus the finished lotion and hydrosol labels. Tap one to print it again.</p>
-    <div class="lib-tools">
+    <p class="lede">Pick a folder to find a label, then tap it to print it again.</p>
+    <div class="folders" id="libFolders"></div>
+    <div class="folder-bar hidden" id="libBar"><button class="btn ghost" id="libUp" style="padding-left:0">← All folders</button><h2 id="libBarName"></h2></div>
+    <div class="lib-tools" id="libTools">
       <div class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a947f" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="libQ" placeholder="Search saved labels" autocomplete="off">
       </div>
-      <div class="chips cats" id="libChips"></div>
+      <div class="chips cats hidden" id="libChips"></div>
       <div class="chips sizes hidden" id="libSizes">
         <button type="button" class="chip on" data-sz="all">Any size</button>
         <button type="button" class="chip" data-sz="5ml">5ml</button>
@@ -798,6 +810,10 @@ function lookupUpc(title,size){
 
 /* ================= saved labels (archive) ================= */
 const LOCAL_KEY='mb_label_archive_v1';
+// Labels saved in the shared Claude version, built in so the public website shows them too (no shared database there).
+const SEED_LABELS = {"15ml-acne-solution": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Lavender, Yarrow, Frankincense, Clove, Thyme ct thymol & linalool, Blue Tansy, German Chamomile, Helichrysum, Tea Tree, Sandalwood, Rosemary (3 chemotypes)", "kind": "formula", "line1": "Acne Solution", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "15ml", "title": "Acne Solution", "upc": "810043580267", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "15ml-breathe-easy": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Lemon, Peppermint, Lavender, Frankincense, Basil ct linalool, Grapefruit, Rosemary ct cineole", "kind": "formula", "line1": "Breathe Easy", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "15ml", "title": "Breathe Easy", "upc": "810043581127", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "15ml-compound-help": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Lavender, Tea Tree, Blue Tansy, Helichrysum, Frankincense", "kind": "formula", "line1": "Compound Help", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "15ml", "title": "Compound Help", "upc": "810043581035", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "15ml-facial-rejuvenation-serum": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Frankincense, Helichrysum, Rose Geranium, Foraha, Cypress, Cistus, Lavender, Rosemary ct verbenone, Rose Otto, Lemon, Neroli, Carrot Seed, Rose Hip oil", "kind": "formula", "line1": "Facial Rejuvenation Serum", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "15ml", "title": "Facial Rejuvenation Serum", "upc": "810043581103", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "15ml-french-lavender": {"botanical": "Lavandula angustifolia", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "", "kind": "single", "line1": "French Lavender", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "15ml", "title": "French Lavender", "upc": "810043580021", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "15ml-french-peppermint": {"botanical": "Mentha × piperita", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "", "kind": "single", "line1": "French Peppermint", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "15ml", "title": "French Peppermint", "upc": "810043580182", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "15ml-happy-mouth-drops": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Rose Otto, Peppermint, Clove, Oregano, Cinnamon Bark, Tea Tree, Thyme ct linalool, Rose Hip oil, Sea Buckthorn oil", "kind": "formula", "line1": "Happy Mouth Drops", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "15ml", "title": "Happy Mouth Drops", "upc": "810043581165", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "15ml-lemon": {"botanical": "Citrus limon", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "", "kind": "single", "line1": "Lemon", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "15ml", "title": "Lemon", "upc": "810043581080", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "15ml-orange": {"botanical": "Citrus sinensis", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "", "kind": "single", "line1": "Orange", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "15ml", "title": "Orange", "upc": "810043581189", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "15ml-purification-immune-formula": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Lavender, Lemon, Rosemary ct cineole & ct verbenone, Eucalyptus radiata, Tea Tree, Clove, Cinnamon Bark, Frankincense, Myrrh", "kind": "formula", "line1": "Purification & Immune Formula", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "15ml", "title": "Purification & Immune Formula", "upc": "810043580212", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "15ml-rose-otto": {"botanical": "Rosa damascena", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "", "kind": "single", "line1": "Rose Otto", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "15ml", "title": "Rose Otto", "upc": "810043585798", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "15ml-sinus-allergy-relief": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Rosemary ct verbenone & cineole, Peppermint, Thyme ct linalool & thymol, Eucalyptus radiata, Frankincense in vegetable oil", "kind": "formula", "line1": "Sinus & Allergy Relief", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "15ml", "title": "Sinus & Allergy Relief", "upc": "810043581141", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "2oz-x-orange-honey": {"botanical": "", "createdAt": "2026-12-05T03:12:03.343Z", "dirs": "", "eo": "", "hlayout": "center", "ingr": "", "kind": "honey", "line1": "Orange Honey", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "2oz", "title": null, "upc": "", "updatedAt": "2026-12-05T03:12:03.343Z", "uses": ""}, "5ml-acne-solution": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Lavender, Yarrow, Frankincense, Clove, Thyme ct thymol & linalool, Blue Tansy, German Chamomile, Helichrysum, Tea Tree, Sandalwood, Rosemary (3 chemotypes)", "kind": "formula", "line1": "Acne Solution", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "5ml", "title": "Acne Solution", "upc": "810043580250", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "5ml-breathe-easy": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Lemon, Peppermint, Lavender, Frankincense, Basil ct linalool, Grapefruit, Rosemary ct cineole", "kind": "formula", "line1": "Breathe Easy", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "5ml", "title": "Breathe Easy", "upc": "810043581110", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "5ml-compound-help": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Lavender, Tea Tree, Blue Tansy, Helichrysum, Frankincense", "kind": "formula", "line1": "Compound Help", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "5ml", "title": "Compound Help", "upc": "810043581028", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "5ml-facial-rejuvenation-serum": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Frankincense, Helichrysum, Rose Geranium, Foraha, Cypress, Cistus, Lavender, Rosemary ct verbenone, Rose Otto, Lemon, Neroli, Carrot Seed, Rose Hip oil", "kind": "formula", "line1": "Facial Rejuvenation Serum", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "5ml", "title": "Facial Rejuvenation Serum", "upc": "810043581097", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "5ml-french-lavender": {"botanical": "Lavandula angustifolia", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "", "kind": "single", "line1": "French Lavender", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "5ml", "title": "French Lavender", "upc": "810043580014", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "5ml-french-peppermint": {"botanical": "Mentha × piperita", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "", "kind": "single", "line1": "French Peppermint", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "5ml", "title": "French Peppermint", "upc": "810043580175", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "5ml-happy-mouth-drops": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Rose Otto, Peppermint, Clove, Oregano, Cinnamon Bark, Tea Tree, Thyme ct linalool, Rose Hip oil, Sea Buckthorn oil", "kind": "formula", "line1": "Happy Mouth Drops", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "5ml", "title": "Happy Mouth Drops", "upc": "810043581158", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "5ml-helichrysum": {"botanical": "Helichrysum italicum", "createdAt": "2026-12-01T00:00:00.000Z", "eo": "100% Pure Therapeutic Helichrysum E.O.", "kind": "single", "line1": "Corsican Helichrysum", "line2": "", "origin": "SAPAD, Corsica, France", "printedAt": null, "size": "5ml", "title": "Helichrysum", "upc": "810043580137", "updatedAt": "2026-12-04T03:57:00.000Z", "uses": "Uses: Like Arnica, Helichrysum is used for Trauma, Bruising, Swelling, Sprains, Joints, etc. Also used for all facial anti-aging concerns. Prevents Scars."}, "5ml-lemon": {"botanical": "Citrus limon", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "", "kind": "single", "line1": "Lemon", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "5ml", "title": "Lemon", "upc": "810043581073", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "5ml-orange": {"botanical": "Citrus sinensis", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "", "kind": "single", "line1": "Orange", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "5ml", "title": "Orange", "upc": "810043581172", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "5ml-purification-immune-formula": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Lavender, Lemon, Rosemary ct cineole & ct verbenone, Eucalyptus radiata, Tea Tree, Clove, Cinnamon Bark, Frankincense, Myrrh", "kind": "formula", "line1": "Purification & Immune Formula", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "5ml", "title": "Purification & Immune Formula", "upc": "810043580205", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "5ml-rose-otto": {"botanical": "Rosa damascena", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "", "kind": "single", "line1": "Rose Otto", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "5ml", "title": "Rose Otto", "upc": "810043585781", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}, "5ml-sinus-allergy-relief": {"botanical": "", "createdAt": "2026-12-06T22:00:00.000Z", "dirs": "", "eo": "", "hlayout": null, "ingr": "Rosemary ct verbenone & cineole, Peppermint, Thyme ct linalool & thymol, Eucalyptus radiata, Frankincense in vegetable oil", "kind": "formula", "line1": "Sinus & Allergy Relief", "line2": "", "nameSize": null, "oCountry": "", "oDist": "", "oRegion": "", "origin": "", "printedAt": null, "size": "5ml", "title": "Sinus & Allergy Relief", "upc": "810043581134", "updatedAt": "2026-12-06T22:00:00.000Z", "uses": ""}};
+const SEED_KEY = 'mb-label-studio-seed';
+const SEED_VERSION = '2026-12-07';
 const Archive = {
   mode:'loading', loaded:false, slow:false, err:null, db:null, recs:new Map(), listeners:[],
   on(f){ this.listeners.push(f); }, emit(){ this.listeners.forEach(f=>{ try{f();}catch(e){console.error(e);} }); },
@@ -816,6 +832,12 @@ const Archive = {
     } else {
       this.mode = ls ? 'local' : 'memory';
       if(ls){ try{ const o=JSON.parse(ls.getItem(LOCAL_KEY)||'{}'); for(const k in o) this.recs.set(k, Object.assign({}, o[k], {id:k})); }catch(e){} }
+      // Add the built-in saved labels once per SEED_VERSION. Never overwrite a label this browser already has.
+      let seedDone=false; if(ls){ try{ seedDone = ls.getItem(SEED_KEY)===SEED_VERSION; }catch(e){} }
+      if(!seedDone){
+        let added=0; for(const k in SEED_LABELS){ if(!this.recs.has(k)){ this.recs.set(k, Object.assign({}, SEED_LABELS[k], {id:k})); added++; } }
+        if(ls){ try{ if(added) this.saveLocal(); ls.setItem(SEED_KEY, SEED_VERSION); }catch(e){} }
+      }
       this.loaded=true; this.emit();
     }
   },
@@ -1101,7 +1123,7 @@ $('dlSheet').onclick=()=>download('sheet',$('dlSheet'),spec());
 $('dlSingle').onclick=()=>download('single',$('dlSingle'),spec());
 function newLabel(){ Object.assign(st,{kind:null,size:null,title:null,upc:'',upcState:null,badCode:null,editingId:null,nameSize:null}); lastPrefill=null; document.querySelectorAll('.tile').forEach(t=>t.classList.remove('sel')); $('pickStatus').innerHTML=''; FIELDS.forEach(f=>{$(f).value=''; { const w=$('f-'+f); if(w) delete w.dataset.touched; } delete $('f-origin').dataset.touched;}); go('method'); }
 $('again').onclick=newLabel; $('newBtn').onclick=newLabel; $('goNew').onclick=newLabel; $('mType').onclick=()=>go('ptype'); $('ptOil').onclick=()=>go(1); $('ptHoney').onclick=()=>{ if(st.kind!=='honey'){ st.title=null; st.upc=''; st.upcState=null; st.size=null; st.nameSize=null; $('pickStatus').innerHTML=''; } st.kind='honey'; go(2); };
-$('goLib').onclick=()=>go('lib'); $('libBtn').onclick=()=>go('lib'); $('homeLogo').onclick=()=>go('home');
+$('goLib').onclick=()=>{ libFilter=null; go('lib'); }; $('libBtn').onclick=()=>{ libFilter=null; go('lib'); }; $('homeLogo').onclick=()=>go('home');
 
 /* ================= home + library ================= */
 function labelCard(r){
@@ -1129,7 +1151,7 @@ function fixedCard(x){
   const sm=document.createElement('div'); sm.className='sm';
   [[x.sizes.join(' · '),'pill'],[FIXED[x.cat].label,'pill'],['Finished design','pill fin']].forEach(([s,c])=>{ const q=document.createElement('span'); q.className=c; q.textContent=s; sm.appendChild(q); });
   meta.append(nm,sm); b.append(th,meta);
-  b.onclick=()=>{ LOT.variant='new'; LOT.cat=x.cat; LOT.prod=x.p.id; LOT.size=x.sizes.length===1?x.sizes[0]:null; LOT.from='lib'; go('lotion'); };
+  b.onclick=()=>{ if(x.cat==='hydrosol' && HY_PRESETS.some(h=>h.id===x.p.id)){ LOT.cat='hydrosol'; LOT.prod=x.p.id; LOT.size=x.sizes.length===1?x.sizes[0]:null; hOpenPreset(x.p.id,'lib'); return; } LOT.cat=x.cat; LOT.prod=x.p.id; LOT.size=x.sizes.length===1?x.sizes[0]:null; LOT.from='lib'; go('lotion'); };
   return b;
 }
 function renderHome(){
@@ -1151,25 +1173,40 @@ const LIB_CATS = [
 ];
 const inCatSaved = (c,r) => !!c.kind && r.kind===c.kind;
 const inCatFixed = (c,x) => !!c.fixed && x.cat===c.fixed && (!c.prod || x.p.id===c.prod);
-let libFilter='all', libSize='all';
+let libFilter=null, libSize='all';
 function renderCats(){
-  const box=$('libChips'); box.innerHTML='';
+  const box=$('libFolders'); box.innerHTML='';
   const saved=Archive.list(), fixed=fixedItems();
-  [{id:'all', name:'All'}, ...LIB_CATS].forEach(c=>{
-    const n = c.id==='all' ? saved.length+fixed.length : saved.filter(r=>inCatSaved(c,r)).length+fixed.filter(x=>inCatFixed(c,x)).length;
-    const b=document.createElement('button'); b.type='button'; b.className='chip'+(libFilter===c.id?' on':''); b.dataset.f=c.id; b.setAttribute('aria-pressed',String(libFilter===c.id));
-    b.textContent=c.name; const k=document.createElement('span'); k.className='n'; k.textContent=n; b.appendChild(k);
-    b.onclick=()=>{ libFilter=c.id; libSize='all'; renderLib(); };
-    box.appendChild(b);
-  });
+  const inFolder=!!libFilter;
+  box.classList.toggle('hidden',inFolder); $('libBar').classList.toggle('hidden',!inFolder); $('libTools').classList.toggle('hidden',!inFolder);
+  const cur=LIB_CATS.find(c=>c.id===libFilter); if(cur) $('libBarName').textContent=cur.name;
+  if(!inFolder){
+    LIB_CATS.forEach(c=>{
+      const n=saved.filter(r=>inCatSaved(c,r)).length+fixed.filter(x=>inCatFixed(c,x)).length;
+      const b=document.createElement('button'); b.type='button'; b.className='folder'; b.dataset.f=c.id;
+      b.innerHTML='<svg width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 5a2 2 0 012-2h8l3 4h15a2 2 0 012 2v14a2 2 0 01-2 2H4a2 2 0 01-2-2z"/></svg>';
+      const a=document.createElement('span'); a.className='fn'; a.textContent=c.name; const k=document.createElement('span'); k.className='fc'; k.textContent=n+(n===1?' label':' labels');
+      b.append(a,k); b.onclick=()=>{ libFilter=c.id; libSize='all'; $('libQ').value=''; renderLib(); window.scrollTo(0,0); };
+      box.appendChild(b);
+    });
+  }
   $('libSizes').classList.toggle('hidden', libFilter!=='single' && libFilter!=='formula');
   document.querySelectorAll('#libSizes .chip').forEach(x=>x.classList.toggle('on',x.dataset.sz===libSize));
 }
+$('libUp').onclick=()=>{ libFilter=null; libSize='all'; renderLib(); };
 document.querySelectorAll('#libSizes .chip').forEach(c=>c.onclick=()=>{ libSize=c.dataset.sz; renderLib(); });
 $('libQ').addEventListener('input',()=>renderLib());
+function updWhere(){
+  const where=$('whereNote'), wt=$('whereTxt');
+  where.classList.toggle('local', Archive.mode!=='shared');
+  wt.textContent = Archive.mode==='shared' ? (Archive.err ? 'Saved labels can\'t be reached right now.' : Archive.slow ? 'Can\'t reach saved labels yet. Still trying…' : 'Shared: everyone with this page sees the same saved labels.')
+    : Archive.mode==='local' ? 'Saved on this computer only. Download a backup to move them to another computer.'
+    : Archive.mode==='memory' ? 'This browser can\'t keep saved labels. Download a backup before you close it.' : 'Loading saved labels…';
+}
 function renderLib(){
   renderCats();
   const g=$('libGrid'); g.innerHTML='';
+  if(!libFilter){ g.classList.add('hidden'); updWhere(); return; } g.classList.remove('hidden');
   const q=norm($('libQ').value);
   const cat=LIB_CATS.find(c=>c.id===libFilter);
   const catName=(test)=>{ const c=LIB_CATS.find(test); return c?c.name:''; };
@@ -1200,9 +1237,9 @@ function renderLib(){
     if(!cat){ const h=document.createElement('h2'); h.className='lib-head'; h.textContent=c.name; g.appendChild(h); }
     f.forEach(x=>g.appendChild(fixedCard(x))); l.forEach(r=>g.appendChild(labelCard(r)));
   });
-  const waiting = !Archive.loaded && !Archive.recs.size && (!cat || !!cat.kind);
+  const waiting = !!cat && !Archive.loaded && !Archive.recs.size && (!cat || !!cat.kind);
   if(waiting){ note('', 'Loading saved labels…'); return; }
-  if(g.firstChild) return;
+  if(!cat || g.firstChild) return;
   if(q || libSize!=='all') note('Nothing matches.', 'Try a different word, size or category.');
   else if(cat && cat.id==='moisturizer') note('No labels yet.', 'The moisturizer template is still coming.');
   else if(cat && cat.fixed) note('No labels yet.', 'The finished design for this one hasn\'t been added.');
@@ -1287,12 +1324,12 @@ const FIXED_LOTIONS = [
     '4oz':{file:'labels/lotion/facial-rejuvenation-moisturizer-4oz.pdf', img:'labels/lotion/facial-rejuvenation-moisturizer-4oz.png', sheet:'OnlineLabels OL2097WJ · 6" × 2" · 5 per sheet', upc:'810043582049'} }}
 ];
 /* Finished hydrosol designs (user's Canva file "reose otto smush 87.5", Dec 4 2026), placed at 87.5% on OL2097 sheets. */
-const FIXED_HYDROSOLS = [{"id": "rose-otto", "name": "Rose Otto Hydrosol", "d": "Organic · Enio, Kazanlak Valley, Bulgaria", "sizes": {"4oz": {"file": "labels/hydrosol-v2/rose-otto-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/rose-otto-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584166", "old": {"file": "labels/hydrosol/rose-otto-hydrosol-4oz.pdf", "img": "labels/hydrosol/rose-otto-hydrosol-4oz.png"}}}}, {"id": "rose-white", "name": "White Rose Hydrosol", "d": "Organic · Rosa alba · Enio, Kazanlak Valley, Bulgaria", "sizes": {"4oz": {"file": "labels/hydrosol-v2/rose-white-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/rose-white-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584197", "old": {"file": "labels/hydrosol/rose-white-hydrosol-4oz.pdf", "img": "labels/hydrosol/rose-white-hydrosol-4oz.png"}}}}, {"id": "geranium-rose", "name": "Rose Geranium Hydrosol", "d": "Organic · Vercheny, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/geranium-rose-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/geranium-rose-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584074", "old": {"file": "labels/hydrosol/geranium-rose-hydrosol-4oz.pdf", "img": "labels/hydrosol/geranium-rose-hydrosol-4oz.png"}}}}, {"id": "frankincense", "name": "Frankincense Hydrosol", "d": "Organic · Dhofar Region, Oman", "sizes": {"4oz": {"file": "labels/hydrosol-v2/frankincense-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/frankincense-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584012", "old": {"file": "labels/hydrosol/frankincense-hydrosol-4oz.pdf", "img": "labels/hydrosol/frankincense-hydrosol-4oz.png"}}}}, {"id": "helichrysum", "name": "Helichrysum Hydrosol", "d": "Wildcrafted · Bastia, Corsica, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/helichrysum-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/helichrysum-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584043", "old": {"file": "labels/hydrosol/helichrysum-hydrosol-4oz.pdf", "img": "labels/hydrosol/helichrysum-hydrosol-4oz.png"}}}}, {"id": "lavender-french", "name": "French Lavender Hydrosol", "d": "Organic · Vercheny, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/lavender-french-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/lavender-french-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584104", "old": {"file": "labels/hydrosol/lavender-french-hydrosol-4oz.pdf", "img": "labels/hydrosol/lavender-french-hydrosol-4oz.png"}}}}, {"id": "wild-lavender", "name": "Wild Lavender Hydrosol", "d": "Wildcrafted · Drôme Valley, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/wild-lavender-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/wild-lavender-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584258", "upcNote": "This number is printed on the label but isn’t on the UPC list yet. Confirm it before selling.", "old": {"file": "labels/hydrosol/wild-lavender-hydrosol-4oz.pdf", "img": "labels/hydrosol/wild-lavender-hydrosol-4oz.png"}}}}, {"id": "neroli", "name": "Neroli Hydrosol", "d": "Organic · Ange, Grasse, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/neroli-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/neroli-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584135", "old": {"file": "labels/hydrosol/neroli-hydrosol-4oz.pdf", "img": "labels/hydrosol/neroli-hydrosol-4oz.png"}}}}, {"id": "trifecta", "name": "Trifecta Hydrosol", "d": "Organic · Rose Otto, Neroli & Lavender", "sizes": {"4oz": {"file": "labels/hydrosol-v2/trifecta-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/trifecta-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584289", "upcNote": "This number is printed on the label but isn’t on the UPC list yet. Confirm it before selling.", "old": {"file": "labels/hydrosol/trifecta-hydrosol-4oz.pdf", "img": "labels/hydrosol/trifecta-hydrosol-4oz.png"}}}}, {"id": "trifecta-cocktail", "name": "Trifecta Hydrosol (cocktail)", "d": "Cocktail & mocktail version · Rose Otto, Neroli & Lavender", "sizes": {"4oz": {"file": "labels/hydrosol-v2/trifecta-cocktail-hydrosol-4oz-v2.pdf", "img": "labels/hydrosol-v2/trifecta-cocktail-hydrosol-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584289", "upcNote": "This number is printed on the label but isn’t on the UPC list yet. Confirm it before selling. Same number as the regular Trifecta label.", "old": {"file": "labels/hydrosol/trifecta-cocktail-hydrosol-4oz.pdf", "img": "labels/hydrosol/trifecta-cocktail-hydrosol-4oz.png"}}}}, {"id": "h2rose", "name": "H₂Rose", "d": "Rose Otto & White Rose in Rosa damascena hydrosol", "sizes": {"4oz": {"file": "labels/hydrosol-v2/h2rose-4oz-v2.pdf", "img": "labels/hydrosol-v2/h2rose-4oz-v2.png", "sheet": "OnlineLabels OL2097WJ · 6\" × 2\" · 5 per sheet", "upc": "810043584227", "old": {"file": "labels/hydrosol/h2rose-4oz.pdf", "img": "labels/hydrosol/h2rose-4oz.png"}}}}];
+const FIXED_HYDROSOLS = [{"id": "rose-otto", "name": "Rose Otto Hydrosol", "d": "Organic \u00b7 Enio, Kazanlak Valley, Bulgaria", "sizes": {"4oz": {"file": "labels/hydrosol-v2/rose-otto-hydrosol-4oz.pdf", "img": "labels/hydrosol-v2/rose-otto-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ \u00b7 6\" \u00d7 2\" \u00b7 5 per sheet", "upc": "810043584166", "v1file": "labels/hydrosol/rose-otto-hydrosol-4oz.pdf", "v1img": "labels/hydrosol/rose-otto-hydrosol-4oz.png"}}}, {"id": "rose-white", "name": "White Rose Hydrosol", "d": "Organic \u00b7 Rosa alba \u00b7 Enio, Kazanlak Valley, Bulgaria", "sizes": {"4oz": {"file": "labels/hydrosol-v2/rose-white-hydrosol-4oz.pdf", "img": "labels/hydrosol-v2/rose-white-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ \u00b7 6\" \u00d7 2\" \u00b7 5 per sheet", "upc": "810043584197", "v1file": "labels/hydrosol/rose-white-hydrosol-4oz.pdf", "v1img": "labels/hydrosol/rose-white-hydrosol-4oz.png"}}}, {"id": "geranium-rose", "name": "Rose Geranium Hydrosol", "d": "Organic \u00b7 Vercheny, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/geranium-rose-hydrosol-4oz.pdf", "img": "labels/hydrosol-v2/geranium-rose-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ \u00b7 6\" \u00d7 2\" \u00b7 5 per sheet", "upc": "810043584074", "v1file": "labels/hydrosol/geranium-rose-hydrosol-4oz.pdf", "v1img": "labels/hydrosol/geranium-rose-hydrosol-4oz.png"}}}, {"id": "frankincense", "name": "Frankincense Hydrosol", "d": "Organic \u00b7 Dhofar Region, Oman", "sizes": {"4oz": {"file": "labels/hydrosol-v2/frankincense-hydrosol-4oz.pdf", "img": "labels/hydrosol-v2/frankincense-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ \u00b7 6\" \u00d7 2\" \u00b7 5 per sheet", "upc": "810043584012", "v1file": "labels/hydrosol/frankincense-hydrosol-4oz.pdf", "v1img": "labels/hydrosol/frankincense-hydrosol-4oz.png"}}}, {"id": "helichrysum", "name": "Helichrysum Hydrosol", "d": "Wildcrafted \u00b7 Bastia, Corsica, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/helichrysum-hydrosol-4oz.pdf", "img": "labels/hydrosol-v2/helichrysum-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ \u00b7 6\" \u00d7 2\" \u00b7 5 per sheet", "upc": "810043584043", "v1file": "labels/hydrosol/helichrysum-hydrosol-4oz.pdf", "v1img": "labels/hydrosol/helichrysum-hydrosol-4oz.png"}}}, {"id": "lavender-french", "name": "French Lavender Hydrosol", "d": "Organic \u00b7 Vercheny, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/lavender-french-hydrosol-4oz.pdf", "img": "labels/hydrosol-v2/lavender-french-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ \u00b7 6\" \u00d7 2\" \u00b7 5 per sheet", "upc": "810043584104", "v1file": "labels/hydrosol/lavender-french-hydrosol-4oz.pdf", "v1img": "labels/hydrosol/lavender-french-hydrosol-4oz.png"}}}, {"id": "wild-lavender", "name": "Wild Lavender Hydrosol", "d": "Wildcrafted \u00b7 Dr\u00f4me Valley, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/wild-lavender-hydrosol-4oz.pdf", "img": "labels/hydrosol-v2/wild-lavender-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ \u00b7 6\" \u00d7 2\" \u00b7 5 per sheet", "upc": "810043584258", "upcNote": "This number is printed on the label but isn\u2019t on the UPC list yet. Confirm it before selling.", "v1file": "labels/hydrosol/wild-lavender-hydrosol-4oz.pdf", "v1img": "labels/hydrosol/wild-lavender-hydrosol-4oz.png"}}}, {"id": "neroli", "name": "Neroli Hydrosol", "d": "Organic \u00b7 Ange, Grasse, Provence, France", "sizes": {"4oz": {"file": "labels/hydrosol-v2/neroli-hydrosol-4oz.pdf", "img": "labels/hydrosol-v2/neroli-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ \u00b7 6\" \u00d7 2\" \u00b7 5 per sheet", "upc": "810043584135", "v1file": "labels/hydrosol/neroli-hydrosol-4oz.pdf", "v1img": "labels/hydrosol/neroli-hydrosol-4oz.png"}}}, {"id": "trifecta", "name": "Trifecta Hydrosol", "d": "Organic \u00b7 Rose Otto, Neroli & Lavender", "sizes": {"4oz": {"file": "labels/hydrosol-v2/trifecta-hydrosol-4oz.pdf", "img": "labels/hydrosol-v2/trifecta-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ \u00b7 6\" \u00d7 2\" \u00b7 5 per sheet", "upc": "810043584289", "upcNote": "This number is printed on the label but isn\u2019t on the UPC list yet. Confirm it before selling.", "v1file": "labels/hydrosol/trifecta-hydrosol-4oz.pdf", "v1img": "labels/hydrosol/trifecta-hydrosol-4oz.png"}}}, {"id": "trifecta-cocktail", "name": "Trifecta Hydrosol (cocktail)", "d": "Cocktail & mocktail version \u00b7 Rose Otto, Neroli & Lavender", "sizes": {"4oz": {"file": "labels/hydrosol-v2/trifecta-cocktail-hydrosol-4oz.pdf", "img": "labels/hydrosol-v2/trifecta-cocktail-hydrosol-4oz.png", "sheet": "OnlineLabels OL2097WJ \u00b7 6\" \u00d7 2\" \u00b7 5 per sheet", "upc": "810043584289", "upcNote": "This number is printed on the label but isn\u2019t on the UPC list yet. Confirm it before selling. Same number as the regular Trifecta label.", "v1file": "labels/hydrosol/trifecta-cocktail-hydrosol-4oz.pdf", "v1img": "labels/hydrosol/trifecta-cocktail-hydrosol-4oz.png"}}}, {"id": "h2rose", "name": "H\u2082Rose", "d": "Rose Otto & White Rose in Rosa damascena hydrosol", "sizes": {"4oz": {"file": "labels/hydrosol-v2/h2rose-4oz.pdf", "img": "labels/hydrosol-v2/h2rose-4oz.png", "sheet": "OnlineLabels OL2097WJ \u00b7 6\" \u00d7 2\" \u00b7 5 per sheet", "upc": "810043584227", "v1file": "labels/hydrosol/h2rose-4oz.pdf", "v1img": "labels/hydrosol/h2rose-4oz.png"}}}];
 const FIXED = {
   lotion:{items:FIXED_LOTIONS, sizes:['1oz','2oz','4oz'], h:'Lotion labels', lede:'These are finished designs. Pick the lotion and the bottle size, then download the print sheet.', label:'Lotion', what:'lotion'},
-  hydrosol:{items:FIXED_HYDROSOLS, sizes:['4oz'], h:'Hydrosol labels', lede:'Pick a hydrosol to print. The new design opens first, and the old variation is one tap away. You can also start a new hydrosol. All are 4oz bottles.', label:'Hydrosol', what:'hydrosol'}
+  hydrosol:{items:FIXED_HYDROSOLS, sizes:['4oz'], h:'Hydrosol labels', lede:'Pick a finished design to print as it is or to edit, or start a new hydrosol. All are 4oz bottles.', label:'Hydrosol', what:'hydrosol'}
 };
-const LOT = {prod:null, size:null, cat:'lotion', variant:'new'};
+const LOT = {prod:null, size:null, cat:'lotion'};
 function renderLotion(){
   const F=FIXED[LOT.cat]||FIXED.lotion; $('lotH').textContent=F.h; $('lotLede').textContent=F.lede;
   const box=$('lotProducts'); box.innerHTML='';
@@ -1301,7 +1338,7 @@ function renderLotion(){
     const b=document.createElement(ready?'button':'div'); b.className='tile'+(ready?'':' soon')+(LOT.prod===p.id?' sel':'');
     if(!ready){ const tg=document.createElement('span'); tg.className='tag'; tg.textContent='Label coming'; b.appendChild(tg); }
     const tt=document.createElement('div'); tt.className='t'; tt.textContent=p.name; const dd=document.createElement('div'); dd.className='d'; dd.textContent=ready?(LOT.cat==='hydrosol'?p.d:Object.keys(p.sizes).join(' · ')):'Send the finished PDFs to switch this on.';
-    b.append(tt,dd); if(ready) b.onclick=()=>{ LOT.prod=p.id; LOT.variant='new'; const ks=Object.keys(p.sizes); LOT.size=ks.length===1?ks[0]:null; renderLotion(); setTimeout(()=>{ const r=$('lotResult'); if(r.firstChild) r.scrollIntoView({behavior:'smooth',block:'start'}); },50); };
+    b.append(tt,dd); if(ready) b.onclick=()=>{ if(LOT.cat==='hydrosol' && HY_PRESETS.some(h=>h.id===p.id)){ LOT.prod=p.id; hOpenPreset(p.id,'lotion'); return; } LOT.prod=p.id; const ks=Object.keys(p.sizes); LOT.size=ks.length===1?ks[0]:null; renderLotion(); setTimeout(()=>{ const r=$('lotResult'); if(r.firstChild) r.scrollIntoView({behavior:'smooth',block:'start'}); },50); };
     box.appendChild(b);
   });
   if(LOT.cat==='hydrosol'){ const nb=document.createElement('button'); nb.className='tile'; const a=document.createElement('div'); a.className='t'; a.textContent='New hydrosol'; const c=document.createElement('div'); c.className='d'; c.textContent='Start from the standard layout and type everything yourself.'; nb.append(a,c); nb.onclick=()=>hOpenNew('lotion'); box.appendChild(nb); }
@@ -1312,33 +1349,22 @@ function renderLotion(){
   const res=$('lotResult'); res.innerHTML='';
   const it=p&&LOT.size?p.sizes[LOT.size]:null;
   if(!it) return;
-  const oldOn = LOT.cat==='hydrosol' && !!it.old && LOT.variant==='old';
-  const v = oldOn ? Object.assign({}, it, it.old) : it;
   const card=document.createElement('div'); card.className='card';
-  const pv=document.createElement('div'); pv.className='fixed-prev'; const im=document.createElement('img'); im.alt=p.name+' '+LOT.size+(oldOn?' (old variation)':''); im.src=v.img; pv.appendChild(im);
+  const pv=document.createElement('div'); pv.className='fixed-prev'; const im=document.createElement('img'); im.alt=p.name+' '+LOT.size; im.src=it.img; pv.appendChild(im);
   const ul=document.createElement('ul'); ul.className='checklist'; ul.style.marginTop='18px';
-  [[p.name+' · '+LOT.size,'ok'],...(LOT.cat==='hydrosol'&&it.old?[[oldOn?'Old variation (the earlier design)':'New design','ok']]:[]),['Paper: '+it.sheet,'ok'],it.upcNote?['Barcode '+it.upc+'. '+it.upcNote,'no']:['Barcode '+it.upc+' (matches the UPC list)','ok'],['Finished design. Prints exactly as approved.','ok']].forEach(([txt,c])=>{ const li=document.createElement('li'); li.className=c; const i=document.createElement('span'); i.className='i'; i.textContent=c==='no'?'!':'✓'; const s=document.createElement('span'); s.textContent=txt; li.append(i,s); ul.appendChild(li); });
+  [[p.name+' · '+LOT.size,'ok'],['Paper: '+it.sheet,'ok'],it.upcNote?['Barcode '+it.upc+'. '+it.upcNote,'no']:['Barcode '+it.upc+' (matches the UPC list)','ok'],['Finished design. Prints exactly as approved.','ok']].forEach(([txt,c])=>{ const li=document.createElement('li'); li.className=c; const i=document.createElement('span'); i.className='i'; i.textContent=c==='no'?'!':'✓'; const s=document.createElement('span'); s.textContent=txt; li.append(i,s); ul.appendChild(li); });
   const btn=document.createElement('button'); btn.className='btn accent wide'; const sp=document.createElement('span'); sp.textContent='Download print sheet (PDF)'; btn.appendChild(sp);
   btn.onclick=async()=>{ btn.disabled=true; const old=sp.textContent; sp.textContent='Getting the PDF…';
-    try{ const r=await fetch(v.file); if(!r.ok) throw new Error(r.status); const blob=await r.blob(); await saveFile(v.file.split('/').pop(), blob, 'Downloaded. Print at 100% on '+it.sheet.split(' · ')[0]+'.'); }
+    try{ const r=await fetch(it.file); if(!r.ok) throw new Error(r.status); const blob=await r.blob(); await saveFile(it.file.split('/').pop(), blob, 'Downloaded. Print at 100% on '+it.sheet.split(' · ')[0]+'.'); }
     catch(e){ toast('This label sheet only downloads from the website. Open establishgrowth.github.io/melissas-label-studio'); }
     btn.disabled=false; sp.textContent=old; };
   const tips=document.createElement('div'); tips.className='tips';
   [['1','Open the PDF and print at 100% or “Actual size”. Never “Fit to page.”'],['2','Print one test on plain paper first and hold it against a label sheet.'],['3','Load the '+it.sheet.split(' · ')[0]+' sheet and print. Inkjet printers only.']].forEach(([n,txt])=>{ const r=document.createElement('div'); r.className='row'; const a=document.createElement('span'); a.className='num'; a.textContent=n; const b=document.createElement('span'); b.textContent=txt; r.append(a,b); tips.appendChild(r); });
-  let sw=null, swNote=null;
-  if(LOT.cat==='hydrosol' && it.old){
-    sw=document.createElement('button'); sw.className='btn wide'; sw.style.marginTop='10px'; sw.textContent=oldOn?'← Back to the new design':'Open old variation';
-    sw.onclick=()=>{ LOT.variant=oldOn?'new':'old'; renderLotion(); setTimeout(()=>{ const r=$('lotResult'); if(r.firstChild) r.scrollIntoView({behavior:'smooth',block:'start'}); },50); };
-    if(!oldOn){ swNote=document.createElement('div'); swNote.className='help'; swNote.style.margin='8px 0 14px'; swNote.textContent='Need to change the text or the barcode? Open the old variation and use Edit this label. The editor does not have the new design yet.'; }
-  }
-  const parts=[pv,ul];
-  if(oldOn && HY_PRESETS.some(x=>x.id===p.id)){ const eb=document.createElement('button'); eb.className='btn wide'; eb.style.marginBottom='10px'; eb.textContent='Edit this label (old design: change the name, text, barcode)'; eb.onclick=()=>hOpenPreset(p.id,LOT.from==='lib'?'lotion':'lotion'); parts.push(eb); }
-  parts.push(btn); if(sw) parts.push(sw); if(swNote) parts.push(swNote); parts.push(tips);
-  card.append(...parts);
+  if(LOT.cat==='hydrosol' && HY_PRESETS.some(x=>x.id===p.id)){ const eb=document.createElement('button'); eb.className='btn wide'; eb.style.marginBottom='10px'; eb.textContent='Edit this label (change the name, text, barcode)'; eb.onclick=()=>hOpenPreset(p.id,LOT.from==='lib'?'lotion':'lotion'); card.append(pv,ul,eb,btn,tips); } else card.append(pv,ul,btn,tips);
   res.appendChild(card);
 }
-$('ptLotion').onclick=()=>{ LOT.variant='new'; LOT.cat='lotion'; LOT.prod=null; LOT.size=null; LOT.from='ptype'; go('lotion'); };
-$('ptHydrosol').onclick=()=>{ LOT.variant='new'; LOT.cat='hydrosol'; LOT.prod=null; LOT.size=null; LOT.from='ptype'; go('lotion'); };
+$('ptLotion').onclick=()=>{ LOT.cat='lotion'; LOT.prod=null; LOT.size=null; LOT.from='ptype'; go('lotion'); };
+$('ptHydrosol').onclick=()=>{ LOT.cat='hydrosol'; LOT.prod=null; LOT.size=null; LOT.from='ptype'; go('lotion'); };
 /* ================= Hydrosol label: 4oz, OnlineLabels OL2097WJ (6" x 2", 5 per sheet) =================
    Layout measured from the user's example "frankincense 4oz.pdf" (Dec 5 2026). Everything below is in the
    example's own units ("DU"). A label is 493.7 x 164.6 DU and prints at 87.5% so it fills the 432 x 144 pt label,
@@ -1477,7 +1503,7 @@ function hydroLayout(spec){
 /* ================= Hydrosol editor ================= */
 const HY_DIR = "Directions: Mist liberally after cleansing & throughout the day to hydrate & plump skin, softening the appearance of fine lines & wrinkles. Lock in hydration with our moisturizers for lasting results.";
 const HY_SIDE = "Store in a cool, dark place.\nOur hydrosols are Preservative-Free,\nUV Treated, and Microfiltered.\nUse within 6 to 12 months.\nCloudiness indicates spoilage.";
-const HY_SUB1 = "Medicinal Hydrosol", HY_SUB2 = "Living Aromatic Water";
+const HY_SUB1 = "Medicinal Hydrosol", HY_SUB2 = "Botanical Hydration Concentrate", HY_SUB2_V1 = "Living Aromatic Water";
 const HY_NOTE_CREST = 'The finished Trifecta design has its own crest under the logo. The editor uses the standard drop and heart. To print the crest, use the finished design.';
 const hyPreset = (id,name,badge,title,origin,ingredients,extra) => Object.assign({id,name,badge,title,origin,ingredients,sub1:HY_SUB1,sub2:HY_SUB2,size:'4oz',vol:'120ml',directions:HY_DIR,side:HY_SIDE},extra||{});
 /* Text copied from the finished designs. `title` is the product's name on the UPC list (null = not on the list). *Stars* print in bold italic. */
@@ -1509,23 +1535,41 @@ function hFill(d){
   $('hDirs').value=d.directions||''; $('hIngr').value=d.ingredients||''; $('hOrigin').value=d.origin||''; $('hSide').value=d.side||'';
 }
 function hLookup(title){ if(!title) return {state:'none',upc:'',bad:null}; const r=lookupUpc(title,'4oz'); return r.state==='ok'?{state:'ok',upc:r.upc,bad:null}:{state:r.state==='gone'?'multi':r.state,upc:'',bad:r.bad||null}; }
-function hOpenPreset(id,from){
-  const p=HY_PRESETS.find(x=>x.id===id); if(!p) return;
+function hOpenPreset(id,from,ver){
+  const p=HY_PRESETS.find(x=>x.id===id); if(!p) return; ver=ver||'v2';
   const u=hLookup(p.title);
-  Object.assign(HS,{note:p.note||'', presetId:p.id, origName:p.name, title:p.title, upcCode:u.upc, upcState:u.state, badCode:u.bad, newProduct:false, answeredName:p.name, editingId:null, from:from||'lotion'});
-  hFill(p); go('hydro');
+  Object.assign(HS,{note:p.note||'', presetId:p.id, origName:p.name, title:p.title, upcCode:u.upc, upcState:u.state, badCode:u.bad, newProduct:false, answeredName:p.name, editingId:null, ver, from:from||'lotion'});
+  hFill(ver==='v1'?Object.assign({},p,{sub2:HY_SUB2_V1}):p); go('hydro');
 }
 function hOpenNew(from){
-  Object.assign(HS,{note:'', presetId:null, origName:'', title:null, upcCode:'', upcState:'none', badCode:null, newProduct:false, answeredName:'', editingId:null, from:from||'lotion'});
+  Object.assign(HS,{note:'', presetId:null, origName:'', title:null, upcCode:'', upcState:'none', badCode:null, newProduct:false, answeredName:'', editingId:null, ver:'v2', from:from||'lotion'});
   hFill({name:'',badge:'ORGANIC',sub1:HY_SUB1,sub2:HY_SUB2,size:'4oz',vol:'120ml',directions:HY_DIR,ingredients:'',origin:'',side:HY_SIDE}); go('hydro');
 }
 function hOpenSaved(id){
   const r=Archive.recs.get(id); if(!r) return; const h=r.h||{};
   const u=hLookup(r.title);
-  Object.assign(HS,{note:(HY_PRESETS.find(x=>x.id===r.preset)||{}).note||'', presetId:r.preset||null, origName:r.origName||'', title:r.title||null, upcCode:u.upc, upcState:u.state, badCode:u.bad, newProduct:!!r.newProduct, answeredName:r.line1||'', editingId:id, from:'view'});
+  Object.assign(HS,{note:(HY_PRESETS.find(x=>x.id===r.preset)||{}).note||'', presetId:r.preset||null, origName:r.origName||'', title:r.title||null, upcCode:u.upc, upcState:u.state, badCode:u.bad, newProduct:!!r.newProduct, answeredName:r.line1||'', editingId:id, ver:r.ver||'v2', from:'view'});
   hFill({name:r.line1,badge:h.badge,sub1:h.sub1,sub2:h.sub2,size:h.size,vol:h.vol,directions:h.directions,ingredients:h.ingredients,origin:h.origin,side:h.side}); go('hydro');
 }
-function hEnter(){ hRender(); }
+function hVerUi(){
+  const pr=!!HS.presetId, v1=HS.ver==='v1';
+  $('hVerBtn').classList.toggle('hidden',!pr); $('hOrigBtn').classList.toggle('hidden',!pr);
+  $('hVerBtn').firstChild.textContent = v1 ? 'View Botanical Hydration Concentrate version' : 'View Living Aromatic Water version';
+}
+function hEnter(){ hVerUi(); hRender(); }
+$('hVerBtn').onclick=()=>{
+  HS.ver = HS.ver==='v1' ? 'v2' : 'v1';
+  $('hSub2').value = HS.ver==='v1' ? HY_SUB2_V1 : HY_SUB2;
+  hVerUi(); hRender(); window.scrollTo(0,0);
+};
+$('hOrigBtn').onclick=async()=>{
+  const x=FIXED_HYDROSOLS.find(f=>f.id===HS.presetId); if(!x) return; const z=x.sizes['4oz']; const v1=HS.ver==='v1';
+  const url=v1?z.v1file:z.file; const btn=$('hOrigBtn'); btn.disabled=true;
+  try{ const r=await fetch(url); if(!r.ok) throw new Error(r.status); const blob=await r.blob();
+    await saveFile(x.name+(v1?' Living Aromatic Water':' Botanical Hydration Concentrate')+' 4oz sheet.pdf', blob, 'Downloaded. Print at 100% on OnlineLabels OL2097WJ.'); }
+  catch(e){ toast('The finished design only downloads from the website. Open establishgrowth.github.io/melissas-label-studio'); }
+  btn.disabled=false;
+};
 
 /* ---- name change: "Is this a new hydrosol?" ---- */
 function askBox(title, body, yesLabel, noLabel){
@@ -1563,7 +1607,7 @@ function hRender(){
   const sp=hSpec(); const L=hydroLayout(sp);
   drawLabelSvg($('hPv'), sp, true);
   hBarcodeBox(); $('hNote').textContent=HS.note||''; $('hNote').classList.toggle('hidden',!HS.note);
-  $('hTitle').textContent = HS.presetId||HS.editingId ? 'Edit this hydrosol label.' : 'New hydrosol label.';
+  $('hTitle').textContent = HS.presetId||HS.editingId ? (HS.presetId&&HS.ver==='v1' ? 'Edit this hydrosol label (Living Aromatic Water version).' : 'Edit this hydrosol label.') : 'New hydrosol label.';
   const over=L.side.pct>100||!L.side.fits;
   $('hMeterFill').style.width=Math.min(100,L.side.pct)+'%'; $('hMeter').classList.toggle('over',over);
   $('hMeterTxt').textContent = !L.side.fits ? 'Too long. Shorten the directions or ingredients.' : (L.side.f<0.999?'Left side space (text shrinks a little to fit)':'Left side space'); $('hMeterPct').textContent=Math.min(L.side.pct,999)+'%';
@@ -1580,20 +1624,20 @@ $('hName').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault
 document.querySelectorAll('[data-hbadge]').forEach(b=>b.onclick=()=>{ $('hBadge').value=b.dataset.hbadge; hRender(); });
 $('hSideReset').onclick=()=>{ $('hSide').value=HY_SIDE; hRender(); };
 $('hDirsReset').onclick=()=>{ $('hDirs').value=HY_DIR; hRender(); };
-$('hBackBtn').onclick=()=>{ go(HS.from==='view'?'view':'lotion'); };
+$('hBackBtn').onclick=()=>{ go(HS.from==='view'?'view':HS.from==='lib'?'lib':'lotion'); };
 
 /* ---- saving + printing ---- */
 function hRecord(sp, existing){
   const now=new Date().toISOString();
   return {kind:'hydrosol', size:'4oz', title:HS.title||null, preset:HS.presetId||null, origName:HS.origName||'', newProduct:!!HS.newProduct, line1:sp.name, line2:'', upc:sp.upc||'',
-    h:{badge:sp.badge, sub1:sp.sub1, sub2:sp.sub2, size:sp.size, vol:sp.vol, directions:sp.directions, ingredients:sp.ingredients, origin:sp.origin, side:sp.side},
+    ver:HS.ver||'v2', h:{badge:sp.badge, sub1:sp.sub1, sub2:sp.sub2, size:sp.size, vol:sp.vol, directions:sp.directions, ingredients:sp.ingredients, origin:sp.origin, side:sp.side},
     createdAt:(existing&&existing.createdAt)||now, updatedAt:now, printedAt:(existing&&existing.printedAt)||null};
 }
 async function hSave(quiet){
   await hCommitName(); const sp=hSpec(); if(!sp.name){ toast('Type the product name first.'); return null; }
   let existing=HS.editingId?Archive.recs.get(HS.editingId):null;
   const keyTitle=(HS.newProduct||!HS.title)?null:HS.title;
-  let id=existing?existing.id:makeId('4oz', keyTitle, sp.name, '');
+  let id=existing?existing.id:makeId('4oz', keyTitle, sp.name, '')+(HS.ver==='v1'?'-v1':'');
   if(!existing && Archive.recs.has(id)) existing=Archive.recs.get(id);
   if(Archive.mode==='loading'){ toast('Saved labels are still loading. Try again in a moment.'); return null; }
   const rec=hRecord(sp,existing);

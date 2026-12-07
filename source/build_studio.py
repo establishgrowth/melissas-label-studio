@@ -45,6 +45,7 @@ def main():
         "__LOGO_SVG__": b64(P("logo_2026.svg")),
         "__LOGO_PATHS__": open(P("logo_paths.json")).read(),
         "__HY_ASSETS__": open(P("hydrosol_assets.json")).read(),
+        "__SEED_LABELS__": json.dumps(json.load(open(P("saved_labels.json"), encoding="utf-8")), ensure_ascii=False).replace("<", "\\u003c"),
         "__FONT_JB__": b64(P("fonts", "MBJostBook.ttf")),
         "__FONT_JM__": b64(P("fonts", "MBJostMed.ttf")),
         "__FONT_NR__": b64(P("fonts", "MBNunitoR.ttf")),
